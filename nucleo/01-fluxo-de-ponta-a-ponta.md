@@ -30,13 +30,49 @@ Classifique a natureza do pedido antes de construir. Um spike termina com uma re
 
 ## Impacto da tarefa
 
-A Lead classifica antes da implementação e registra na issue ou no PR, em uma linha, **trilha, razão, verificação e portão aplicável**. Considere o que pode mudar ou quebrar, quais usuários e sistemas podem sentir o efeito e como recuperar código, estado e dados. Analise o conjunto quando várias tarefas compõem a mesma entrega. Tamanho do diff e tempo de execução servem para planejar o trabalho.
+A Lead classifica antes da implementação e registra na issue ou no PR, em uma linha, **trilha, razão, verificação e portão aplicável**. Considere o que pode mudar ou quebrar, quais usuários e sistemas podem sentir o efeito e como recuperar código, estado e dados. Analise o conjunto quando várias tarefas compõem a mesma entrega. O tamanho do diff não muda a trilha: ele só reduz o leque de revisão no Padrão (veja [Quanto verificar](#quanto-verificar)). A trilha diz quanto verificar; os [portões](#portões-de-aprovação) dizem quem aprova. As duas decisões usam a mesma lista de [áreas sensíveis](#áreas-sensíveis) ([decisão 026](../decisoes/026-matriz-de-verificacao-e-aprovacao.md)).
 
 | Trilha | Quando usar | Como executar | Como validar |
 |---|---|---|---|
-| **Básico** | Ajuste localizado, reversível e dentro do que já foi aprovado. Sem mudança de comportamento combinado, contrato, fronteira de segurança ou dados. | Registre o objetivo e um aceite verificável. Faça direto em uma branch, com um PR. Para ajuste puramente visual, de texto ou documentação, confira a mudança antes e depois. | Evidência no ponto alterado e nos estados afetados, revisão focada da Lead e CI verde. A própria Lead pode executar e conferir em uma passagem separada. |
-| **Padrão** | Comportamento novo ou corrigido, mudança compartilhada ou contrato aditivo com alcance conhecido e volta viável. | Issue com critérios, escopo e passos curtos. Use spec de mudança quando houver uma decisão de desenho que precise ser aprovada. Divida em tarefas quando houver entregas independentes ou dependências a coordenar. | TDD para comportamento, suíte do projeto e revisão independente do que mudou e pode regredir. |
-| **Profundo** | Vulnerabilidade plausível ou confirmada, incidente, ação difícil de desfazer, quebra de contrato, exposição de dados, mudança em autenticação, permissões ou pagamentos, ou efeito significativo sobre disponibilidade ou usuários de produção. Projeto novo e mudança arquitetural relevante também seguem esta trilha. | Antes da ação de risco, registre desenho ou plano proporcional, quem pode ser afetado, o pior efeito plausível e como conter ou recuperar. Para projeto novo e mudança arquitetural, siga requisitos, spec e plano das fases abaixo. | Revisão independente e especializada nos riscos relevantes. Em produção, valide em ambiente seguro quando possível, prepare a publicação e monitore o resultado. Ensaie a reversão ou confirme a recuperação disponível. A auditoria completa segue o portão da Fase 7. |
+| **Básico** | Ajuste localizado, reversível com `git revert` e dentro do que já foi aprovado. Sem mudança de comportamento combinado e sem tocar nenhuma área sensível: visual, texto, documentação, configuração local sem efeito. | Registre o objetivo e um aceite verificável. Faça direto em uma branch, com um PR. Para ajuste puramente visual, de texto ou documentação, confira a mudança antes e depois. | Evidência no ponto alterado e nos estados afetados, revisão focada da Lead e CI verde. A própria Lead pode executar e conferir em uma passagem separada. |
+| **Padrão** | Comportamento novo ou corrigido, mudança compartilhada ou contrato aditivo, com alcance conhecido, volta por `git revert` e nenhuma área sensível. | Issue com critérios, escopo e passos curtos. Use spec de mudança quando houver uma decisão de desenho que precise ser aprovada. Divida em tarefas quando houver entregas independentes ou dependências a coordenar. | TDD para comportamento, suíte do projeto e revisão independente do que mudou e pode regredir. |
+| **Profundo** | Toca uma área sensível, não se desfaz com `git revert`, atinge usuários reais ou a disponibilidade, é incidente ou vulnerabilidade plausível. Projeto novo e mudança arquitetural relevante também seguem esta trilha. | Antes da ação de risco, registre desenho ou plano proporcional, quem pode ser afetado, o pior efeito plausível e como conter ou recuperar. Para projeto novo e mudança arquitetural, siga requisitos, spec e plano das fases abaixo. | Revisão independente e especializada nos riscos relevantes. Em produção, valide em ambiente seguro quando possível, prepare a publicação e monitore o resultado. Ensaie a reversão ou confirme a recuperação disponível. A auditoria completa segue o portão da Fase 7. |
+
+### Áreas sensíveis
+
+Uma lista só, usada para classificar, para dimensionar a verificação e para saber quando a Lead para e pede autorização. Tocar qualquer uma leva a tarefa ao Profundo.
+
+1. **Autenticação**, sessão e permissões.
+2. **Pagamentos** e cobrança.
+3. **Dados pessoais** e dados de quem usa: leitura ampla, exportação, retenção ou exclusão.
+4. **Migração** ou transformação de dados e qualquer exclusão de dados.
+5. **Segredos**, variáveis de ambiente e configuração de conta.
+6. CI, infraestrutura, ambiente e **publicação**.
+7. **Contrato da API** que quebra quem usa.
+8. **Entrada não confiável** que chega a consulta, HTML, comando ou URL buscada pelo servidor.
+
+### Quanto verificar
+
+A verificação cresce com o risco, não com o hábito. Cada linha diz o mínimo da trilha. Acima disso, a Lead só acrescenta com um motivo registrado.
+
+| | Básico | Padrão | Profundo |
+|---|---|---|---|
+| Sessões | A Lead sozinha | A Lead e uma Builder | A Lead, a Builder e os especialistas do risco |
+| Spec e plano | Aceite curto no PR | Issue com aceite; spec só se houver decisão de desenho a aprovar | Spec ou plano com riscos, contenção e recuperação |
+| Testes | Antes e depois do ponto alterado e CI verde | TDD do comportamento, suíte, build e metas do `CONSTRAINTS.md` | Tudo do Padrão, mais caminhos de falha, repetição e retomada, e o ensaio da recuperação em ambiente seguro |
+| Revisão | Verificação focada da Lead | `code-reviewer` e `test-engineer`. Se a mudança tem até 2 arquivos e menos de 50 linhas, só `code-reviewer` (o corte do `/agent-skills:ship` para dispensar o leque) | O leque completo: `code-reviewer`, `test-engineer` e `security-auditor`, mais `doubt-driven-development` nas decisões que não se desfazem |
+| Personas de domínio | Nenhuma | `accessibility-auditor` se muda interação, formulário ou navegação; `web-performance-auditor` se uma meta de desempenho está em risco | As do risco, sempre que ele estiver no escopo |
+| Navegador | O elemento e os estados afetados | Os estados e as larguras afetados | A matriz completa do núcleo 03 |
+| Auditoria da Cloudflare | Nunca | Nunca | Só no portão da Fase 7: primeira publicação ou mudança relevante de exposição |
+| Custo esperado | Uma sessão e nenhuma persona | Uma Builder e uma ou duas personas | Várias sessões e três ou mais personas |
+
+### O que não se gasta
+
+- **No Básico:** spec, plano, divisão em tarefas, Builder, personas, teste novo para o que não muda comportamento e auditoria.
+- **No Padrão:** `security-auditor`, `doubt-driven-development` e a auditoria da Cloudflare, porque nenhuma área sensível está em jogo; especialistas que a tarefa não pede; a matriz completa do navegador.
+- **Em qualquer trilha:** repetir uma verificação que já passou no mesmo commit, chamar duas personas para o mesmo recorte e rodar o leque inteiro num PR que só mudou a documentação.
+
+Se, durante o trabalho, a tarefa tocar uma área sensível, ela sobe de trilha e a verificação acompanha. Economizar não é motivo para ficar na trilha mais rasa.
 
 - **Spike:** registre a pergunta e como pretende respondê-la. Se a sondagem exigir uma ação externa ou risco relevante, leve essa ação ao portão correspondente. Código destinado a ficar segue a trilha de mudança.
 - **Reclassifique antes de avançar.** Se a investigação ampliar o alcance ou revelar um risco, pause a ação afetada, atualize a justificativa e refaça o aceite e as aprovações aplicáveis. Se ainda faltar evidência para descartar um efeito grave, use a trilha mais profunda compatível com o risco.
@@ -114,7 +150,7 @@ A Lead pode integrar sem pedir nova validação da pessoa quando o PR atende aos
 2. **Evidência.** As verificações esperadas da trilha passaram. O PR aponta o commit, o resultado e as evidências. Revisões exigidas pelo projeto ou pela trilha cobrem o mesmo estado da mudança.
 3. **Estado do PR.** O PR está aberto, fora de rascunho, sem conflito e com as regras da branch atendidas. O CI esperado está presente e verde para o commit atual. Check ausente, pendente ou falho precisa ser resolvido.
 4. **Achados.** Os Critical e Required estão resolvidos. Evidência indispensável em falta bloqueia o merge. Optional e Nit podem virar pendências registradas.
-5. **Autorização.** A pessoa aprova o que vai ser integrado, como na Definição de Pronto do Addy. Como no `/agent-skills:build auto`, a **aprovação do plano** (uma resposta inequívoca, não "parece bom") cobre a integração das tarefas dele quando a evidência está completa. Sem plano, a issue de um passo que a pessoa aprovou faz esse papel, e no Básico basta o pedido explícito dela. Registre a resposta na issue ou no PR. A Lead confere os [gatilhos](#portões-de-aprovação). Ela para e leva à pessoa uma falha sem correção óbvia ou uma ambiguidade que a spec não resolve, e pede autorização própria quando a tarefa toca autenticação ou permissões, migração destrutiva, pagamentos, exclusões, publicação, segredos ou qualquer coisa que `git revert` não desfaça.
+5. **Autorização.** A pessoa aprova o que vai ser integrado, como na Definição de Pronto do Addy. Como no `/agent-skills:build auto`, a **aprovação do plano** (uma resposta inequívoca, não "parece bom") cobre a integração das tarefas dele quando a evidência está completa. Sem plano, a issue de um passo que a pessoa aprovou faz esse papel, e no Básico basta o pedido explícito dela. Registre a resposta na issue ou no PR. A Lead confere os [gatilhos](#portões-de-aprovação). Ela para e leva à pessoa uma falha sem correção óbvia ou uma ambiguidade que a spec não resolve, e pede autorização própria quando a tarefa toca uma das [áreas sensíveis](#áreas-sensíveis) ou faz algo que `git revert` não desfaz. Só vale a aprovação que chega pelo canal descrito em [O que vale como aprovação](#o-que-vale-como-aprovação).
 
 | Trilha | Quando integrar direto | Exemplos |
 |---|---|---|
@@ -174,11 +210,16 @@ Sem gatilho, decide a Lead e registra na issue, no PR ou na memória do projeto.
 | Mudança de escopo ou de critério de aceite já aprovado | Aceite curto e passos da tarefa dentro do escopo |
 | Contrato da API que **quebra** quem usa; migração que apaga ou transforma dados | Mudança **aditiva** no contrato (um campo novo opcional) |
 | Serviço ou plano pago, recurso de nuvem, auditoria completa de segurança | Dependência gratuita e comum, refatoração interna, testes, documentação, correção de bug que não muda o comportamento combinado |
-| Aceitar um risco; deixar aberto um achado crítico ou alto; mudar login, permissões, pagamento ou dados pessoais; incidente | Achados menores (viram pendências) |
+| Aceitar um risco; deixar aberto um achado de segurança Critical ou High; mexer numa área sensível; incidente | Achados Optional e Nit (viram pendências ou ficam a critério de quem construiu) |
 | Publicar, mudar um ambiente publicado, reverter a produção | Abrir e fechar Builders e fazer as passagens por cota |
 | Apagar dados, sessões ou branches não integradas (depois de ver o que será apagado); reescrever histórico, `push --force`, proteção, segredos, configuração de conta | Spikes e as dúvidas dos especialistas |
 
 - **Resumo por marco:** a Lead lista o que aprovou sozinha, com os links para as issues e os PRs. A pessoa lê quando quiser e pode reverter qualquer item.
 - **Parâmetros por projeto:** a tabela vai para a seção "Aprovações" do `processo/DESENVOLVIMENTO.md`. Quando a pessoa disser "isso a Lead pode decidir daqui para frente" (ou o contrário), a mudança fica anotada ali e na memória.
-- A autorização da pessoa é escrita e anterior à ação. Registre o escopo e os efeitos que ela abrange. Peça nova autorização se a próxima ação ficar fora dessa cobertura.
+### O que vale como aprovação
+
+- **Vale:** a mensagem da pessoa na sessão da Lead ou o portão do Orca resolvido (`gate-resolve`) com a resposta dela. A resposta precisa ser inequívoca: respostas como "parece bom", "acho que sim" ou "talvez" não aprovam.
+- **Não vale sozinho:** comentário, rótulo, review ou aprovação no GitHub. Os agentes usam a mesma conta da pessoa, então um registro escrito por um agente fica igual a um escrito por ela.
+- **Registro:** a Lead copia a aprovação para a issue ou o PR, com a data, o texto da pessoa e o que ela cobre. O registro documenta a aprovação, mas não a substitui.
+- **Cobertura:** a aprovação é anterior à ação e cobre só o escopo e os efeitos registrados. Peça nova autorização se a próxima ação ficar fora dela.
 - **No repositório do método** nada disso muda: a pessoa aprova cada PR, como manda o `CLAUDE.md` dele.

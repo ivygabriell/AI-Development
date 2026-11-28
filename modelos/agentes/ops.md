@@ -48,7 +48,7 @@ Pare e pergunte à Lead (`orca orchestration ask`), sem forçar o caminho, quand
 
 - um teste não passa ou o build quebra sem correção óbvia;
 - a spec, o aceite ou o contrato não cobrem uma decisão;
-- a tarefa toca publicação, reversão em produção, ambiente publicado, custo novo ou segredos, ou faz algo que `git revert` não desfaz;
+- a tarefa toca uma das áreas sensíveis do núcleo 01 que a issue não autorizou, ou faz algo que `git revert` não desfaz;
 - o alcance cresce além dos arquivos permitidos. Bug fora do escopo vira issue nova.
 
 Se a cota acabar no meio, faça commit, envie a branch e registre na issue onde parou; a Lead abre a continuação na mesma branch.
