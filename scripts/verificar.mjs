@@ -882,6 +882,20 @@ checar('028: a Builder pega a próxima tarefa do plano depois do PR', ler('model
   for (const termo of ['Descubra a stack', 'subagente', 'autorrevisão', 'estética genérica', 'Hyrum', 'expandir e contrair', 'meça antes', 'Pare a linha', 'teste de caracterização', 'cerca de 100 linhas', 'outro modelo'])
     checar(`agentes/builder: aplica "${termo}"`, bld.includes(termo));
 }
+
+// 16.1.0: o Architect fundamentado (ADR, Hyrum, AIP-180, monólito primeiro, C4, modelagem de ameaças)
+{
+  const refArq = ler('modelos/referencias/architect.md');
+  const arq = ler('modelos/agentes/architect.md');
+  for (const url of ['https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions', 'https://www.hyrumslaw.com/', 'https://google.aip.dev/180', 'https://martinfowler.com/bliki/MonolithFirst.html', 'https://c4model.com/', 'https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html'])
+    checar(`referências do Architect: cita ${url}`, refArq.includes(url));
+  for (const termo of ['ADR', 'substituído', 'lei de Hyrum', 'compatibilidade de fonte', 'de rede', 'semântica', 'monólito', 'C4', 'contêineres', 'quatro perguntas', 'fluxo de dados', 'STRIDE', 'risco residual', 'processo/decisoes/', 'processo/arquitetura.md'])
+    checar(`agentes/architect: aplica o conceito "${termo}"`, arq.includes(termo));
+  checar('agentes/architect: tem a tabela de desculpas e respostas', arq.includes('## Desculpas comuns') && /\| Desculpa \| Resposta \|/.test(arq));
+  for (const sk of ['api-and-interface-design', 'source-driven-development', 'documentation-and-adrs', 'doubt-driven-development', 'deprecation-and-migration', 'security-and-hardening', 'observability-and-instrumentation'])
+    checar(`agentes/architect: usa a skill ${sk}`, arq.includes(`\`${sk}\``));
+  for (const sk of [...SKILLS_ADDY, 'using-agent-skills', 'security-audit']) checar(`referências do Architect: classifica a skill ${sk}`, refArq.includes(`\`${sk}\``));
+}
 // Resultado
 if (falhas.length) {
   console.log(`✗ ${falhas.length} de ${total} verificações falharam:\n`);

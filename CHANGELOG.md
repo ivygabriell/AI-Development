@@ -2,6 +2,20 @@
 
 Segue [versionamento semântico](https://semver.org/lang/pt-BR/): **maior** quando a estrutura ou uma regra do núcleo muda de forma incompatível, **menor** quando entra conteúdo novo (cenário, lição, modelo), **correção** para ajustes de texto. Cada versão grande ou média ganha uma tag Git (`v2.0.0`).
 
+## 16.1.0 (2026-11-28)
+
+O Architect passa a se apoiar em conceitos consagrados de arquitetura e de modelagem de ameaças, como a Lead e o Product. [Plano e fontes](planos/2026-11-28-architect-fundamentado.md)
+
+- **Fontes lidas:** os ADRs de Michael Nygard, a lei de Hyrum, a AIP-180 do Google, o "Monolith First" de Martin Fowler, o modelo C4 e a cartilha de modelagem de ameaças da OWASP.
+- **Auditoria das skills:** entram 7, e as outras ficam com o papel dono.
+- **No guia:**
+  - o monólito modular primeiro;
+  - a estrutura em `processo/arquitetura.md` pelos níveis do C4;
+  - no contrato, a lei de Hyrum e a compatibilidade de fonte, de rede e semântica;
+  - o mapa de riscos pelas quatro perguntas, o fluxo de dados, STRIDE em cada fronteira e o risco residual (aceitar é decisão da pessoa);
+  - os ADRs em `processo/decisoes/`, que não se editam depois de aceitos;
+  - a tabela de desculpas comuns.
+
 ## 16.0.0 (2026-11-28)
 
 Menos agentes, uma Builder por padrão e o Penpot no Designer. [Decisão 028](decisoes/028-agentes-enxutos-e-penpot.md)
