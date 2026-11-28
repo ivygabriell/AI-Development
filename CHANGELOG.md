@@ -2,6 +2,16 @@
 
 Segue [versionamento semântico](https://semver.org/lang/pt-BR/): **maior** quando a estrutura ou uma regra do núcleo muda de forma incompatível, **menor** quando entra conteúdo novo (cenário, lição, modelo), **correção** para ajustes de texto. Cada versão grande ou média ganha uma tag Git (`v2.0.0`).
 
+## 13.0.0 (2026-11-28)
+
+Os oito agentes passam a seguir a anatomia das personas do Agent Skills. [Decisão 025](decisoes/025-agentes-como-personas.md) · [Auditoria](planos/2026-11-28-agentes-como-personas.md)
+
+- Cada harness tem: identidade ("Você é ..."), abordagem em passos com perguntas verificáveis, modelo de resposta em markdown, regras numeradas e composição com as três linhas do Addy.
+- Modelo, esforço e worktree saem dos harnesses e vão para a tabela de sessões da Lead, que funciona como adaptador.
+- Backend, Frontend e Ops seguem o ciclo do `/agent-skills:build` e param nos pontos de risco do `/agent-skills:build auto`. Quem atualiza o `tasks/todo.md` é a Lead.
+- A Lead revisa em leque com as personas e junta os relatórios como no `/agent-skills:ship`. O Security fica com o mapa de riscos e a auditoria da Cloudflare, e a revisão de PR passa ao `security-auditor`.
+- Os achados usam Critical, Required, Optional e Nit, e na segurança Critical, High, Medium, Low e Info.
+
 ## 12.0.0 (2026-11-28)
 
 O método usa só o Claude Code. [Decisão 024](decisoes/024-so-claude-code.md)

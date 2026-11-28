@@ -93,9 +93,9 @@ A Lead classifica antes da implementação e registra na issue ou no PR, em uma 
 ## Fase 5 · Validar
 
 - **Entrada:** branch com as verificações previstas para a trilha verdes.
-- **Passos:** confira os critérios de aceite, a referência e as evidências da trilha. Use revisão focada no Básico, revisão independente no Padrão e revisão independente com especialistas pertinentes no Profundo. Explore o navegador ou ambiente real nos pontos em que o risco pede.
-- **Resultado:** lista de achados classificados (crítico, importante, menor). Críticos e importantes são corrigidos com teste que falha antes; menores viram pendências registradas.
-- **Portão:** nenhum crítico ou importante em aberto.
+- **Passos:** confira os critérios de aceite, a referência e as evidências da trilha. No Básico, a revisão é a verificação focada da Lead. No Padrão e no Profundo, a Lead chama em paralelo as personas `code-reviewer` e `test-engineer`, mais `security-auditor`, `accessibility-auditor` ou `web-performance-auditor` conforme o risco, e junta os relatórios. Explore o navegador ou ambiente real nos pontos em que o risco pede.
+- **Resultado:** os relatórios das personas, juntados pela Lead, com os rótulos de `code-review-and-quality`: **Critical** (bloqueia o merge), **Required** (corrigir antes do merge), **Optional** e **Nit**. Critical e Required são corrigidos com teste que falha antes; Optional e Nit viram pendências registradas ou ficam a critério de quem construiu.
+- **Portão:** nenhum Critical ou Required em aberto.
 
 ## Fase 6 · Integrar
 
@@ -113,7 +113,7 @@ A Lead pode integrar sem pedir nova validação da pessoa quando o PR atende aos
 1. **Escopo.** O PR resolve o aceite registrado, toca os arquivos permitidos e informa a trilha. O efeito do merge, inclusive eventual publicação, foi conferido.
 2. **Evidência.** As verificações esperadas da trilha passaram. O PR aponta o commit, o resultado e as evidências. Revisões exigidas pelo projeto ou pela trilha cobrem o mesmo estado da mudança.
 3. **Estado do PR.** O PR está aberto, fora de rascunho, sem conflito e com as regras da branch atendidas. O CI esperado está presente e verde para o commit atual. Check ausente, pendente ou falho precisa ser resolvido.
-4. **Achados.** Críticos e importantes estão resolvidos. Evidência indispensável em falta bloqueia o merge. Achados menores podem virar pendências registradas.
+4. **Achados.** Os Critical e Required estão resolvidos. Evidência indispensável em falta bloqueia o merge. Optional e Nit podem virar pendências registradas.
 5. **Autorização.** A pessoa aprova o que vai ser integrado, como na Definição de Pronto do Addy. Como no `/agent-skills:build auto`, a **aprovação do plano** (uma resposta inequívoca, não "parece bom") cobre a integração das tarefas dele quando a evidência está completa. Sem plano, a issue de um passo que a pessoa aprovou faz esse papel, e no Básico basta o pedido explícito dela. Registre a resposta na issue ou no PR. A Lead confere os [gatilhos](#portões-de-aprovação). Ela para e leva à pessoa uma falha sem correção óbvia ou uma ambiguidade que a spec não resolve, e pede autorização própria quando a tarefa toca autenticação ou permissões, migração destrutiva, pagamentos, exclusões, publicação, segredos ou qualquer coisa que `git revert` não desfaça.
 
 | Trilha | Quando integrar direto | Exemplos |

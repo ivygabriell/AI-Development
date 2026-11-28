@@ -73,6 +73,7 @@ const OBRIGATORIOS = [
   'modelos/prompt-lead-orca.md',
   'decisoes/006-desenvolvimento-orquestrado-com-o-orca.md',
   'decisoes/024-so-claude-code.md',
+  'decisoes/025-agentes-como-personas.md',
   'decisoes/007-back-com-codex-e-front-com-claude.md',
   'decisoes/008-agentes-especialistas.md',
   'modelos/agentes/_modelo-harness.md',
@@ -185,7 +186,8 @@ checar('decisão 007 substituída pela 010', ler('decisoes/007-back-com-codex-e-
 checar('decisão 008: a ferramenta por tema substituída pela 010', ler('decisoes/008-agentes-especialistas.md').includes('decisão 010'));
 
 // Cada papel usa a estrutura das personas do Agent Skills e acrescenta os limites do método.
-const HARNESS_PARTES = ['## Entradas', '## Abordagem', '## Verificação', '## Formato da resposta', '## Regras', '## Composição'];
+// Decisão 025: a anatomia das personas do Addy (abordagem, resposta, regras numeradas e composição)
+const HARNESS_PARTES = ['## Abordagem', '## Formato da resposta', '## Regras', '## Composição'];
 const HARNESSES = ['lead', 'architect', 'backend', 'frontend', 'designer', 'security', 'product', 'ops'];
 const HARNESS_PROPRIO = {
   architect: ['contrato da API', 'portão'],
@@ -198,9 +200,9 @@ const HARNESS_PROPRIO = {
   lead: ['gate-create', 'gate-resolve', 'code-reviewer', 'test-engineer', 'Básico', 'Padrão', 'Profundo'],
 };
 const partesEmOrdem = (texto) =>
-  JSON.stringify(texto.match(/^## .+$/gm)) === JSON.stringify(HARNESS_PARTES);
+  JSON.stringify((texto.match(/^## .+$/gm) || []).filter((h) => HARNESS_PARTES.includes(h))) === JSON.stringify(HARNESS_PARTES);
 const modeloHarness = ler('modelos/agentes/_modelo-harness.md');
-checar('agentes: modelo segue a estrutura de persona', partesEmOrdem(modeloHarness) && modeloHarness.startsWith('---\nname:'));
+checar('agentes: modelo segue a estrutura de persona', partesEmOrdem(modeloHarness) && modeloHarness.startsWith('---\nname:') && modeloHarness.includes('Você é') && modeloHarness.includes('**Chame diretamente quando:**'));
 checar('agentes: modelo cita as personas de referência', modeloHarness.includes('github.com/addyosmani/agent-skills/'));
 function checarHarness(nome) {
   const arquivo = `modelos/agentes/${nome}.md`;
@@ -209,10 +211,17 @@ function checarHarness(nome) {
   checar(`agentes/${nome}: seções de persona em ordem`, partesEmOrdem(texto));
   checar(`agentes/${nome}: frontmatter com nome, descrição e gatilho`, new RegExp(`^---\\nname: ${nome}\\ndescription: [^\\n]+\\n---\\n`).test(texto));
   checar(`agentes/${nome}: sem selo de rascunho (decisão 011)`, !texto.includes('**Maturidade:**'));
-  for (const termo of ['**Ferramenta:**', '**Esforço:**', '## Regras', '## Composição', `processo/referencias/${nome}.md`])
+  for (const termo of ['## Regras', '## Composição', `processo/referencias/${nome}.md`])
     checar(`agentes/${nome}: ${termo}`, texto.includes(termo));
   const cabecalho = texto.split('\n## ')[0];
-  checar(`agentes/${nome}: roda no Claude Code com claude-opus-5-5 (decisão 024)`, cabecalho.includes('**Ferramenta:** Claude Code') && cabecalho.includes('claude-opus-5-5') && !/codex|gpt-6/i.test(texto));
+  checar(`agentes/${nome}: sem Codex e sem cabeçalho de ferramenta (modelo e esforço ficam no adaptador da Lead)`, !/codex|gpt-6/i.test(texto) && !texto.includes('**Ferramenta:**') && !texto.includes('**Esforço:**'));
+  checar(`agentes/${nome}: abre com um parágrafo de identidade (Você é ...)`, /\n# [^\n]+\n\nVocê é /.test(texto));
+  const resposta = (texto.split('## Formato da resposta')[1] || '').split('\n## ')[0];
+  checar(`agentes/${nome}: o formato da resposta traz um modelo em markdown`, resposta.includes('```markdown'));
+  const regrasNum = (texto.split('## Regras')[1] || '').split('\n## ')[0];
+  checar(`agentes/${nome}: regras numeradas`, /^1\. /m.test(regrasNum) && /^2\. /m.test(regrasNum));
+  const compo = (texto.split('## Composição')[1] || '');
+  checar(`agentes/${nome}: composição no formato do Addy (chame diretamente, chame por, não chame de outra sessão)`, ['**Chame diretamente quando:**', '**Chame por:**', '**Não chame de outra sessão.**'].every((t) => compo.includes(t)));
   checar(`agentes/${nome}: lê o CLAUDE.md do projeto`, texto.includes('CLAUDE.md') && !texto.includes('AGENTS.md'));
   const comandos = texto.split('\n').filter((l) => l.includes('worker-start --') || /^\s*\| .* \| `--agent/.test(l));
   checar(`agentes/${nome}: abre sessões no Claude Code (--agent claude --model claude-opus-5-5)`, comandos.every((l) => l.includes('--agent claude --model claude-opus-5-5')), comandos.find((l) => !l.includes('--agent claude')) || '');
@@ -224,8 +233,8 @@ function checarHarness(nome) {
   const composicao = (texto.split('## Composição')[1] || '').split('\n## ')[0];
   if (nome !== 'lead') {
     checar(`agentes/${nome}: nunca integra segundo as regras`, /nunca integra/i.test(regras));
-    const ondeEsperado = ['backend', 'frontend', 'ops'].includes(nome) ? `**Onde trabalha:** na worktree da tarefa (\`${nome}-<N>-<slug>\`), filha da worktree principal` : `**Onde trabalha:** na sua worktree \`${nome}\`, filha da worktree principal`;
-    checar(`agentes/${nome}: aparece no Orca na sua worktree, filha da principal (sem --worktree current nem new-top-level)`, texto.includes(ondeEsperado) && !texto.includes('--worktree current') && !texto.includes('new-top-level'));
+
+    checar(`agentes/${nome}: a tabela de sessões da Lead dá o esforço e a worktree do papel`, new RegExp(`^\\| ${nome[0].toUpperCase() + nome.slice(1)} \\| [^|]+ \\| [^|]+ \\| \`${nome}(-<N>-<slug>)?\` \\|$`, 'm').test(lead));
     checar(`agentes/${nome}: não abre sessões (orquestração de um nível, decisão 023)`, !texto.includes('worker-start'));
     checar(`agentes/${nome}: sobe a decisão com orca orchestration send --type escalation`, composicao.includes('--type escalation'));
     checar(`agentes/${nome}: manda memória e consumo à Lead (--type status), sem escrever na memória do projeto`, texto.includes('--type status') && !/grava o estado na memória|Anota o consumo/.test(texto));
@@ -642,6 +651,17 @@ checar('024: nada de Codex, ferramenta por papel, --agente ou revisão cruzada f
 checar('024: sai o modelo de AGENTS.md do projeto', !existsSync(join(RAIZ, 'modelos/AGENTS-projeto.md')));
 checar('024: o núcleo 02 diz que todas as sessões rodam no Claude Code', sessoes.includes('Todas as sessões rodam no Claude Code'));
 checar('024: VERSION é 12.0.0 ou maior', Number(versao.split('.')[0]) >= 12, versao);
+
+// Decisão 025: os oito agentes no formato das personas do Addy, e os rótulos de achado dele
+const fase5 = (fluxo.split('## Fase 5')[1] || '').split('## Fase 6')[0];
+checar('025: a Fase 5 usa os rótulos do Addy (Critical, Required, Optional, Nit)', ['Critical', 'Required', 'Optional', 'Nit'].every((t) => fase5.includes(t)) && !/crítico, importante, menor/i.test(fase5));
+const rotuloVelho = vivos.filter(([, t]) => /cr[ií]ticos? (e|ou) importantes?/i.test(t)).map(([n]) => n);
+checar('025: sem o rótulo antigo "crítico ou importante" fora do histórico', rotuloVelho.length === 0, rotuloVelho.join(', '));
+checar('025: a Lead não revisa a qualidade sozinha no Padrão e no Profundo', lead.includes('você não revisa a qualidade sozinha'));
+checar('025: o Security deixa a revisão de PR para a persona security-auditor', ler('modelos/agentes/security.md').includes('A revisão de segurança de cada PR é da persona `security-auditor`'));
+for (const nome of ['backend', 'frontend', 'ops'])
+  checar(`025: agentes/${nome} segue o ciclo do /agent-skills:build e para nos pontos de risco`, ler(`modelos/agentes/${nome}.md`).includes('/agent-skills:build') && ler(`modelos/agentes/${nome}.md`).includes('git revert') && ler(`modelos/agentes/${nome}.md`).includes('tasks/todo.md'));
+checar('025: VERSION é 13.0.0 ou maior', Number(versao.split('.')[0]) >= 13, versao);
 // Resultado
 if (falhas.length) {
   console.log(`✗ ${falhas.length} de ${total} verificações falharam:\n`);
