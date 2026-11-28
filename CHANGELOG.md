@@ -2,6 +2,19 @@
 
 Segue [versionamento semântico](https://semver.org/lang/pt-BR/): **maior** quando a estrutura ou uma regra do núcleo muda de forma incompatível, **menor** quando entra conteúdo novo (cenário, lição, modelo), **correção** para ajustes de texto. Cada versão grande ou média ganha uma tag Git (`v2.0.0`).
 
+## 17.1.0 (2026-11-28)
+
+A Lead passa a se apoiar só nas fontes em que o Agent Skills se apoia. É o primeiro passo do [plano](planos/2026-11-28-fundamentos-do-addy.md) que refaz os fundamentos de cada agente.
+
+- **Fontes novas:** os capítulos 5 (liderar uma equipe), 6 (liderar em escala), 2 (trabalhar bem em equipe) e 24 (entrega contínua) do *Software Engineering at Google*. Continuam o guia de práticas de engenharia do Google e a DORA, que as skills citam.
+- **Saem as fontes de fora:** as decisões tipo 1 e 2, o Tech Lead de Larson, a qualidade interna de Fowler e os capítulos do SRE.
+- **No harness:**
+  - a Lead decide com os trade-offs à vista e itera;
+  - a equipe anda sem ela;
+  - mais rápido é mais seguro, com lotes pequenos e chaves liga/desliga;
+  - o postmortem sem culpa segue o roteiro do capítulo 2.
+- **`fontes.json` (`conceitos`)** lista as fontes aprovadas, com o motivo de cada uma. O verificador falha se a referência de um agente revisto citar uma fonte de fora. O `atualizar-fontes.mjs` ignora essa lista.
+
 ## 17.0.0 (2026-11-28)
 
 Os agentes alinhados: uma fonte de regra por papel e o que vale quando uma skill do Addy diz outra coisa. [Decisão 029](decisoes/029-alinhamento-dos-agentes.md)

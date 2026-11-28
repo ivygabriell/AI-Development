@@ -10,5 +10,63 @@
     "ramo": "main",
     "sha": "c1c8a8c1471069fb0e188eeaff69b8e8db6564a8",
     "versao": null
-  }
+  },
+  "conceitos": [
+    {
+      "prefixo": "https://github.com/addyosmani/agent-skills",
+      "por": "fonte de skills do método (decisão 023)"
+    },
+    {
+      "prefixo": "https://github.com/cloudflare/security-audit-skill",
+      "por": "fonte de skills do método (decisão 023)"
+    },
+    {
+      "prefixo": "https://abseil.io/resources/swe-book",
+      "por": "Software Engineering at Google, a base que o README do Addy cita"
+    },
+    {
+      "prefixo": "https://google.github.io/eng-practices",
+      "por": "guia de práticas de engenharia do Google, citado no README do Addy"
+    },
+    {
+      "prefixo": "https://dora.dev",
+      "por": "pesquisa DORA, citada em git-workflow-and-versioning"
+    },
+    {
+      "prefixo": "https://www.hyrumslaw.com",
+      "por": "lei de Hyrum, citada em api-and-interface-design e deprecation-and-migration"
+    },
+    {
+      "prefixo": "https://owasp.org",
+      "por": "OWASP Top 10, citado em security-and-hardening e security-auditor"
+    },
+    {
+      "prefixo": "https://cheatsheetseries.owasp.org",
+      "por": "cartilhas da OWASP, a mesma fonte do Top 10 e do STRIDE que o Addy usa"
+    },
+    {
+      "prefixo": "https://genai.owasp.org",
+      "por": "OWASP Top 10 para LLM, citado em security-auditor"
+    },
+    {
+      "prefixo": "https://www.w3.org/WAI",
+      "por": "WCAG 2.2 e ARIA APG, citados nas skills de acessibilidade e de interface"
+    },
+    {
+      "prefixo": "https://web.dev",
+      "por": "Core Web Vitals, citados em performance-optimization"
+    },
+    {
+      "prefixo": "https://opentelemetry.io",
+      "por": "OpenTelemetry, citado em observability-and-instrumentation"
+    },
+    {
+      "prefixo": "https://help.penpot.app",
+      "por": "ferramenta do Designer (decisão 028)"
+    },
+    {
+      "prefixo": "https://penpot.app",
+      "por": "ferramenta do Designer (decisão 028)"
+    }
+  ]
 }

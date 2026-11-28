@@ -644,15 +644,14 @@ const FONTES_LEAD = [
   'https://google.github.io/eng-practices/review/reviewer/standard.html',
   'https://google.github.io/eng-practices/review/reviewer/speed.html',
   'https://google.github.io/eng-practices/review/developer/small-cls.html',
-  'https://www.sec.gov/Archives/edgar/data/1018724/000119312516530910/d168744dex991.htm',
-  'https://staffeng.com/guides/staff-archetypes/',
-  'https://sre.google/sre-book/reliable-product-launches/',
-  'https://sre.google/sre-book/postmortem-culture/',
+  'https://abseil.io/resources/swe-book/html/ch05.html',
+  'https://abseil.io/resources/swe-book/html/ch06.html',
+  'https://abseil.io/resources/swe-book/html/ch02.html',
+  'https://abseil.io/resources/swe-book/html/ch24.html',
   'https://dora.dev/guides/dora-metrics-four-keys/',
-  'https://martinfowler.com/articles/is-quality-worth-cost.html',
 ];
 for (const url of FONTES_LEAD) checar(`referências da Lead: cita ${url}`, refLead.includes(url));
-for (const termo of ['porta de mão única', 'porta de mão dupla', 'saúde do código', 'Nit', 'dividir', 'desbloquear', 'postmortem sem culpa', 'DORA', 'Goodhart', 'qualidade interna', 'portão de lançamento'])
+for (const termo of ['servir a equipe', 'decida', 'trade-offs', 'saúde do código', 'Nit', 'dividir', 'remover obstáculos', 'postmortem sem culpa', 'linha do tempo', 'mais rápido é mais seguro', 'chave liga/desliga', 'DORA', 'Goodhart'])
   checar(`agentes/lead: aplica o conceito "${termo}"`, lead.includes(termo));
 checar('agentes/lead: tem a tabela de desculpas e respostas, como as skills do Addy', lead.includes('## Desculpas comuns') && /\| Desculpa \| Resposta \|/.test(lead));
 
@@ -885,6 +884,20 @@ checar('028: a Builder pega a próxima tarefa do plano depois do PR', ler('model
   checar('029: a Lead pula a segunda opinião de outro modelo', lead.includes('outro modelo'));
   checar('029: o README não fala mais em --especialistas', !readme.includes('--especialistas'));
   checar('029: VERSION é 17.0.0 ou maior', Number(versao.split('.')[0]) >= 17, versao);
+}
+
+// Fundamentos do Addy: os conceitos das referências vêm só das fontes aprovadas em fontes.json (conceitos)
+{
+  const aprovadas = (fontes.conceitos || []).map((c) => c.prefixo);
+  checar('fontes.json: lista as fontes de conceitos aprovadas, com o motivo', aprovadas.length >= 5 && (fontes.conceitos || []).every((c) => c.prefixo?.startsWith('https://') && c.por));
+  checar('fontes.json: o livro Software Engineering at Google e o guia de práticas estão entre as fontes', aprovadas.some((a) => a.includes('abseil.io/resources/swe-book')) && aprovadas.some((a) => a.includes('google.github.io/eng-practices')));
+  const REVISTOS = ['lead'];
+  for (const papel of REVISTOS) {
+    const texto = ler(`modelos/referencias/${papel}.md`);
+    const fora = [...texto.matchAll(/\]\((https?:\/\/[^)\s]+)\)/g)].map(([, u]) => u).filter((u) => !aprovadas.some((a) => u.startsWith(a)));
+    checar(`referências do ${papel}: só citam fontes aprovadas (as do Addy e as ferramentas)`, fora.length === 0, fora.join(', '));
+  }
+  checar('agentes/lead: sem conceitos de fora das fontes aprovadas', !/mão única|mão dupla|Larson|Fowler|tipo 1|tipo 2/.test(lead));
 }
 // Resultado
 if (falhas.length) {
