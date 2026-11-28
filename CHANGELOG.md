@@ -2,6 +2,21 @@
 
 Segue [versionamento semântico](https://semver.org/lang/pt-BR/): **maior** quando a estrutura ou uma regra do núcleo muda de forma incompatível, **menor** quando entra conteúdo novo (cenário, lição, modelo), **correção** para ajustes de texto. Cada versão grande ou média ganha uma tag Git (`v2.0.0`).
 
+## 13.1.0 (2026-11-28)
+
+A Lead passa a se apoiar em conceitos consagrados da engenharia, como as skills do Addy fazem. É o primeiro agente montado assim. [Plano e fontes](planos/2026-11-28-lead-fundamentado.md)
+
+- A base `modelos/referencias/lead.md` reúne nove fontes lidas: o padrão, a velocidade e o tamanho das revisões do Google, as decisões tipo 1 e tipo 2 da Amazon, o Tech Lead de Will Larson, a qualidade interna de Martin Fowler, os lançamentos e o postmortem do Google SRE e as métricas DORA.
+- O harness da Lead aplica cada conceito:
+  - portas de mão única e de mão dupla na classificação;
+  - PRs de uma coisa só, perto de 100 linhas;
+  - delegação e desbloqueio;
+  - aprovação pela saúde do código, com Nit;
+  - revisão logo que o PR fica pronto;
+  - divergência por consenso ou escalada;
+  - portão de lançamento, postmortem sem culpa e DORA sem virar meta.
+- A Lead ganha uma tabela de desculpas comuns e respostas, no estilo das skills do Addy.
+
 ## 13.0.0 (2026-11-28)
 
 Os oito agentes passam a seguir a anatomia das personas do Agent Skills. [Decisão 025](decisoes/025-agentes-como-personas.md) · [Auditoria](planos/2026-11-28-agentes-como-personas.md)

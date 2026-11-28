@@ -662,6 +662,24 @@ checar('025: o Security deixa a revisão de PR para a persona security-auditor',
 for (const nome of ['backend', 'frontend', 'ops'])
   checar(`025: agentes/${nome} segue o ciclo do /agent-skills:build e para nos pontos de risco`, ler(`modelos/agentes/${nome}.md`).includes('/agent-skills:build') && ler(`modelos/agentes/${nome}.md`).includes('git revert') && ler(`modelos/agentes/${nome}.md`).includes('tasks/todo.md'));
 checar('025: VERSION é 13.0.0 ou maior', Number(versao.split('.')[0]) >= 13, versao);
+
+// 13.1.0: a Lead fundamentada em conceitos de engenharia, com as fontes lidas na base de referências
+const refLead = ler('modelos/referencias/lead.md');
+const FONTES_LEAD = [
+  'https://google.github.io/eng-practices/review/reviewer/standard.html',
+  'https://google.github.io/eng-practices/review/reviewer/speed.html',
+  'https://google.github.io/eng-practices/review/developer/small-cls.html',
+  'https://www.sec.gov/Archives/edgar/data/1018724/000119312516530910/d168744dex991.htm',
+  'https://staffeng.com/guides/staff-archetypes/',
+  'https://sre.google/sre-book/reliable-product-launches/',
+  'https://sre.google/sre-book/postmortem-culture/',
+  'https://dora.dev/guides/dora-metrics-four-keys/',
+  'https://martinfowler.com/articles/is-quality-worth-cost.html',
+];
+for (const url of FONTES_LEAD) checar(`referências da Lead: cita ${url}`, refLead.includes(url));
+for (const termo of ['porta de mão única', 'porta de mão dupla', 'saúde do código', 'Nit', 'dividir', 'desbloquear', 'postmortem sem culpa', 'DORA', 'Goodhart', 'qualidade interna', 'portão de lançamento'])
+  checar(`agentes/lead: aplica o conceito "${termo}"`, lead.includes(termo));
+checar('agentes/lead: tem a tabela de desculpas e respostas, como as skills do Addy', lead.includes('## Desculpas comuns') && /\| Desculpa \| Resposta \|/.test(lead));
 // Resultado
 if (falhas.length) {
   console.log(`✗ ${falhas.length} de ${total} verificações falharam:\n`);
