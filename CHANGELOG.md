@@ -2,6 +2,27 @@
 
 Segue [versionamento semântico](https://semver.org/lang/pt-BR/): **maior** quando a estrutura ou uma regra do núcleo muda de forma incompatível, **menor** quando entra conteúdo novo (cenário, lição, modelo), **correção** para ajustes de texto. Cada versão grande ou média ganha uma tag Git (`v2.0.0`).
 
+## 18.0.0 (2026-11-28)
+
+O método é um plugin do Claude Code ([decisão 030](decisoes/030-metodo-como-plugin.md), [plano](planos/2026-11-28-metodo-como-plugin.md)). A versão maior sobe porque muda a forma de instalar e de consultar o método.
+
+- **Marketplace `metodo-de-desenvolvimento`**, com três plugins:
+  - `metodo`;
+  - `agent-skills`, no SHA `e997ac5`;
+  - `security-audit`, no SHA `c1c8a8c`.
+
+  O `metodo` depende dos outros dois, então `/plugin install metodo@metodo-de-desenvolvimento` instala os três.
+- **Quatro skills do método:** `/metodo:novo-projeto`, `/metodo:lead`, `/metodo:atualizar-projeto` e `metodo:consultar`. Todas só apontam para o gerador, o harness e o núcleo. As 28 skills antigas não voltam.
+- **Projeto gerado:** o `CLAUDE.md` manda consultar o método pela `metodo:consultar`, e o `DESENVOLVIMENTO.md` registra o plugin no lugar do caminho da cópia local.
+- **`atualizar-fontes`:** passa a trocar o SHA também no marketplace e a subir a versão do plugin junto com o `VERSION`.
+- **README técnico:**
+  - instalação pelo plugin e o caminho sem plugin;
+  - os três repositórios com os SHAs fixados;
+  - o que o gerador cria;
+  - as 27 skills, quem usa cada uma, as 5 personas e os comandos do Addy;
+  - as três camadas da política de integração.
+- A [decisão 018](decisoes/018-reduzir-skills-e-plugins.md) fica marcada como substituída na parte do plugin.
+
 ## 17.6.0 (2026-11-28)
 
 O README fica simples e ganha imagens do fluxo. [Plano](planos/2026-11-28-readme-simples.md)

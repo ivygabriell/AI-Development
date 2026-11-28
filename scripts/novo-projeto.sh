@@ -176,7 +176,7 @@ Use o ciclo do núcleo 01, só com o Agent Skills e a \`security-audit\` da Clou
 
 ## Comandos do projeto
 
-- Cópia local do método: (preencha o caminho para consultar o núcleo e os modelos)
+- Método: plugin \`metodo\` do Claude Code (a skill \`metodo:consultar\` dá o caminho do núcleo e dos modelos)
 
 - Testes: (preencha)
 - Tipos / lint: (preencha)
@@ -204,4 +204,4 @@ echo "Próximos passos:"
 echo "  1. Faça o primeiro push da main, deixe o CI rodar e só depois ative a proteção da main."
 echo "  2. Preencha processo/DESENVOLVIMENTO.md (comandos) e processo/memoria-do-projeto.md."
 echo "  3. Ajuste os caminhos das áreas sensíveis em processo/aprovacoes.json à stack, e torne obrigatório o check Política de integração."
-echo "  4. Defina o alvo da primeira entrega e abra a primeira issue com o formulário de tarefa."
+echo "  4. Abra a Lead com /metodo:lead (plugin metodo) e defina com ela o alvo da primeira entrega."

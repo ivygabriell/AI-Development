@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Atualiza as duas fontes de skills do método (decisão 023): o Agent Skills do Addy e a security-audit da Cloudflare.
-// O SHA de cada uma fica em fontes.json; os links fixados no fluxo ativo usam o mesmo SHA.
+// O SHA de cada uma fica em fontes.json; os links fixados no fluxo ativo e o marketplace do plugin usam o mesmo SHA.
 //
 // Uso:
 //   node scripts/atualizar-fontes.mjs --verificar               diz o que mudou nas fontes, sem tocar em nada
@@ -8,7 +8,7 @@
 //                                                               registra no CHANGELOG e escreve o corpo do PR
 // Opções: --raiz <pasta> (padrão: a raiz do repositório). FONTES_GH troca o executável do gh (testes).
 // Decisões, planos e as entradas antigas do CHANGELOG são histórico e não mudam.
-import { readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { join, dirname, resolve, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -84,6 +84,14 @@ for (const rel of arquivosAtivos()) {
 for (const m of mudancas) Object.assign(fontes[m.nome], { sha: m.para, versao: m.versao });
 writeFileSync(join(RAIZ, 'fontes.json'), `${JSON.stringify(fontes, null, 2)}\n`);
 
+// O marketplace do plugin (decisão 030) instala as fontes no mesmo SHA de fontes.json
+const MKT = join(RAIZ, '.claude-plugin/marketplace.json');
+if (existsSync(MKT)) {
+  const mkt = JSON.parse(readFileSync(MKT, 'utf8'));
+  for (const m of mudancas) for (const p of mkt.plugins || []) if (p.source?.repo === m.repo) p.source.sha = m.para;
+  writeFileSync(MKT, `${JSON.stringify(mkt, null, 2)}\n`);
+}
+
 // Caminhos citados que não existem mais na versão nova
 for (const m of mudancas) {
   const arvore = gh(`repos/${m.repo}/git/trees/${m.para}?recursive=1`);
@@ -95,6 +103,12 @@ for (const m of mudancas) {
 const versaoAntiga = readFileSync(join(RAIZ, 'VERSION'), 'utf8').trim();
 const versaoNova = versaoAntiga.replace(/\.(\d+)$/, (_, n) => `.${Number(n) + 1}`);
 writeFileSync(join(RAIZ, 'VERSION'), `${versaoNova}\n`);
+const PLUGIN = join(RAIZ, '.claude-plugin/plugin.json');
+if (existsSync(PLUGIN)) {
+  const plugin = JSON.parse(readFileSync(PLUGIN, 'utf8'));
+  plugin.version = versaoNova;
+  writeFileSync(PLUGIN, `${JSON.stringify(plugin, null, 2)}\n`);
+}
 const hoje = new Date().toISOString().slice(0, 10);
 const entrada = [`## ${versaoNova} (${hoje})`, '', 'Fontes de skills atualizadas pela rotina semanal.', ''];
 for (const m of mudancas) entrada.push(`- ${m.repo}: ${m.de.slice(0, 7)} → ${m.para.slice(0, 7)}${m.versao ? ` (${m.versao})` : ''}.`);

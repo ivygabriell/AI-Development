@@ -4,7 +4,7 @@ Este arquivo é lido automaticamente por qualquer sessão do Claude Code aberta 
 
 ## Objetivo deste repositório
 
-Este repositório mantém o fluxo de desenvolvimento do AI Development para o Claude Code ([decisão 024](decisoes/024-so-claude-code.md)). O método usa só duas fontes de skills: o Agent Skills do Addy Osmani, que fornece as práticas de execução, e a `security-audit` da Cloudflare, na auditoria completa de segurança ([decisão 023](decisoes/023-addy-e-cloudflare-como-fontes.md)). O núcleo define as trilhas, os responsáveis e os portões. Aqui mantemos apenas o método, os modelos e os scripts de apoio.
+Este repositório mantém o fluxo de desenvolvimento do AI Development para o Claude Code ([decisão 024](decisoes/024-so-claude-code.md)). O método usa só duas fontes de skills: o Agent Skills do Addy Osmani, que fornece as práticas de execução, e a `security-audit` da Cloudflare, na auditoria completa de segurança ([decisão 023](decisoes/023-addy-e-cloudflare-como-fontes.md)). O núcleo define as trilhas, os responsáveis e os portões. Aqui mantemos apenas o método, os modelos, os scripts de apoio e o plugin que os distribui ([decisão 030](decisoes/030-metodo-como-plugin.md)).
 
 ## Como esta sessão trabalha
 
@@ -22,13 +22,15 @@ Este repositório mantém o fluxo de desenvolvimento do AI Development para o Cl
 ## Estrutura
 
 ```text
+.claude-plugin/  o plugin `metodo` e o marketplace que também traz as duas fontes fixadas (decisão 030)
+skills/      as quatro skills do plugin: novo-projeto, lead, atualizar-projeto, consultar
 nucleo/      o método base (fluxo, sessões, testes, referências, Git e CI); muda raramente
 decisoes/    por que uma regra do método mudou (NNN-slug.md)
 modelos/     o que se copia para um projeto: issue, PR, CI, CLAUDE.md do projeto, scripts de worktree, prompts, gabaritos
 planos/      os planos de implementação das mudanças do método (AAAA-MM-DD-slug.md)
 scripts/     verificar.mjs, novo-projeto.sh, atualizar-fontes.mjs
 imagens/     as figuras do README (SVG, tema claro e escuro)
-fontes.json  o SHA fixado das duas fontes de skills (Agent Skills e security-audit)
+fontes.json  o SHA fixado das duas fontes de skills (Agent Skills e security-audit), o mesmo do marketplace
 CHANGELOG.md e VERSION   versão do método (semver)
 ```
 
@@ -36,7 +38,8 @@ CHANGELOG.md e VERSION   versão do método (semver)
 
 - **Retrospectiva (Fase 9):** se a pessoa passar o caminho de um projeto, consulte-o em modo leitura. Quando houver aprendizado reutilizável, proponha um ajuste verificável no núcleo, em um PR.
 - **Decisão (uma regra mudou):** crie `decisoes/NNN-slug.md` a partir do modelo, atualize os arquivos afetados e o `CHANGELOG.md`; mexeu na estrutura ou numa regra do núcleo: suba a versão maior; conteúdo novo: versão menor.
-- **Fontes de skills:** o SHA fica em `fontes.json`, e todo link fixado usa o mesmo SHA (o verificador confere). A rotina `.github/workflows/atualizar-fontes.yml` abre um PR toda segunda-feira quando uma fonte muda; ele passa pela aprovação da pessoa como qualquer PR. Antes de aprovar, leia a comparação: uma skill que mudou pode pedir ajuste nos harnesses.
+- **Fontes de skills:** o SHA fica em `fontes.json`, e todo link fixado e o `.claude-plugin/marketplace.json` usam o mesmo SHA (o verificador confere). A rotina `.github/workflows/atualizar-fontes.yml` abre um PR toda segunda-feira quando uma fonte muda; ele passa pela aprovação da pessoa como qualquer PR. Antes de aprovar, leia a comparação: uma skill que mudou pode pedir ajuste nos harnesses.
+- **Plugin:** a versão de `.claude-plugin/plugin.json` é sempre a do `VERSION`. As skills de `skills/` só apontam para o que já existe (harness, gerador, núcleo); regra nova vai no núcleo ou no harness, nunca na skill. Antes do PR, rode `claude plugin validate .`.
 - **Modelo ou script novo:** cubra com uma verificação em `scripts/verificar.mjs` (veja a existente para os scripts de worktree) antes de escrever o script.
 - Antes de abrir o PR: `node scripts/verificar.mjs` verde e o modelo de PR (`.github/pull_request_template.md`) preenchido.
 
@@ -46,4 +49,5 @@ CHANGELOG.md e VERSION   versão do método (semver)
 node scripts/verificar.mjs                  # confere estrutura, links, modelos e scripts
 scripts/novo-projeto.sh <pasta>             # prepara um projeto novo com os modelos
 node scripts/atualizar-fontes.mjs --verificar   # diz se o Addy ou a Cloudflare mudaram (a rotina semanal abre o PR)
+claude plugin validate .                    # confere o plugin e o marketplace
 ```

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "metodo-de-desenvolvimento",
+  "description": "O método AI Development e as duas fontes de skills que ele usa, fixadas pelo SHA de fontes.json.",
+  "owner": {
+    "name": "ivygabriell"
+  },
+  "plugins": [
+    {
+      "name": "metodo",
+      "source": "./",
+      "description": "Comandos do método: /metodo:novo-projeto, /metodo:lead, /metodo:atualizar-projeto e a skill metodo:consultar."
+    },
+    {
+      "name": "agent-skills",
+      "source": {
+        "source": "github",
+        "repo": "addyosmani/agent-skills",
+        "sha": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74"
+      },
+      "description": "Agent Skills, do Addy Osmani: as 26 skills, as 5 personas e os comandos /agent-skills:*, no SHA que o método usa."
+    },
+    {
+      "name": "security-audit",
+      "source": {
+        "source": "github",
+        "repo": "cloudflare/security-audit-skill",
+        "sha": "c1c8a8c1471069fb0e188eeaff69b8e8db6564a8"
+      },
+      "description": "A skill security-audit, da Cloudflare, para a auditoria completa de segurança, no SHA que o método usa."
+    }
+  ]
+}

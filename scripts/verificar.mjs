@@ -94,10 +94,12 @@ for (const arquivo of ANTIGOS) checar(`nome antigo não existe: ${arquivo}`, !ex
 // Decisão 013: fora do histórico, os papéis só têm os nomes novos (Lead, Builders, Architect, Backend, Frontend...)
 const HISTORICO = /\/(planos|decisoes)\/|\/CHANGELOG\.md$/;
 const ARQUIVOS_VIVOS = [...todosMd(), ...['scripts/novo-projeto.sh', 'modelos/nova-tarefa.sh', 'modelos/remover-tarefa.sh', 'modelos/issue-tarefa.yml', 'modelos/issue-bug.yml', 'modelos/ci-node.yml', '.github/workflows/verificar.yml'].map((f) => join(RAIZ, f))].filter((f) => existsSync(f) && !HISTORICO.test(f));
-const integracoesRemovidas = /\b(?:metodo|engineering|design|figma):[a-z-]+|\b(?:superpowers|ponytail|reverse-engineer-anything|security-review|rea-agents)\b|\borca skills\b|\bfigma-(?:use|generate-[a-z-]+)\b|(?:^|\s)\/?plugin\s+(?:install|marketplace|add)\b/i;
+// Decisão 030: o plugin volta, só com as quatro skills do método; as skills antigas metodo:* continuam proibidas
+const SKILLS_METODO = ['novo-projeto', 'lead', 'atualizar-projeto', 'consultar'];
+const integracoesRemovidas = /\bmetodo:(?!(?:novo-projeto|lead|atualizar-projeto|consultar)\b)[a-z-]+|\b(?:engineering|design|figma):[a-z-]+|\b(?:superpowers|ponytail|reverse-engineer-anything|security-review|rea-agents)\b|\borca skills\b|\bfigma-(?:use|generate-[a-z-]+)\b/i;
 const comDependenciasRemovidas = ARQUIVOS_VIVOS.filter((f) => integracoesRemovidas.test(readFileSync(f, 'utf8')));
 checar('018: o fluxo ativo não reintroduz as integrações removidas', comDependenciasRemovidas.length === 0, comDependenciasRemovidas.map((f) => relative(RAIZ, f)).join(', '));
-checar('018: o método encerrou a distribuição de skills e do seu plugin', !existsSync(join(RAIZ, 'skills')) && !existsSync(join(RAIZ, '.claude-plugin/marketplace.json')));
+checar('030: o plugin só distribui as skills do método (as 28 antigas não voltam)', existsSync(join(RAIZ, 'skills')) && readdirSync(join(RAIZ, 'skills')).sort().join(',') === [...SKILLS_METODO].sort().join(','), existsSync(join(RAIZ, 'skills')) ? readdirSync(join(RAIZ, 'skills')).join(', ') : 'sem skills/');
 // Decisão 023: só duas fontes de skills, o Agent Skills do Addy e a security-audit da Cloudflare
 const FONTES = /^(?:https:\/\/github\.com\/)?(?:addyosmani\/agent-skills|cloudflare\/security-audit-skill)\b/;
 const foraDasFontes = ARQUIVOS_VIVOS.filter((f) => [...readFileSync(f, 'utf8').matchAll(/npx\s+skills\s+add\s+(\S+)/g)].some(([, alvo]) => !FONTES.test(alvo)));
@@ -133,7 +135,7 @@ const readme = ler('README.md');
     for (const termo of termos) checar(`${cam}: mostra "${termo}"`, t.includes(termo));
   }
   const linhasReadme = readme.split('\n').length;
-  checar('README: curto, com até 120 linhas', linhasReadme <= 120, `${linhasReadme} linhas`);
+  checar('README: enxuto, com até 200 linhas', linhasReadme <= 200, `${linhasReadme} linhas`);
   for (const sec of ['## Como funciona', '## Quanto cuidado cada tarefa recebe', '## Quem faz o quê', '## Quem aprova o quê'])
     checar(`README: seção "${sec.slice(3)}"`, readme.includes(sec));
   checar('README: sem diagramas Mermaid (as imagens os substituem)', !readme.includes('```mermaid'));
@@ -528,8 +530,8 @@ for (const termo of ['Impacto e motivo:', '## Aceite e evidências', '## Valida�
     checar('novo-projeto.sh: CLAUDE.md gerado sem as integrações removidas', !integracoesRemovidas.test(claudeProj));
     checar('novo-projeto.sh: CLAUDE.md carimba a versão do método', claudeProj.includes(`Versão do método: ${versao}`));
     checar('novo-projeto.sh: CLAUDE.md importa o DESENVOLVIMENTO.md e a memória', claudeProj.includes('@processo/DESENVOLVIMENTO.md') && claudeProj.includes('@processo/memoria-do-projeto.md'));
-    checar('novo-projeto.sh: o projeto consulta a cópia local do método', claudeProj.includes('cópia local de AI Development') && dev.includes('Cópia local do método:'));
-    checar('novo-projeto.sh: CLAUDE.md explica o modo Orca e a atualização do projeto', claudeProj.includes('Orca') && claudeProj.includes('CHANGELOG.md'));
+    checar('novo-projeto.sh: o projeto consulta o método pelo plugin (decisão 030)', claudeProj.includes('metodo:consultar') && dev.includes('plugin `metodo`'));
+    checar('novo-projeto.sh: CLAUDE.md explica o modo Orca e a atualização do projeto', claudeProj.includes('Orca') && claudeProj.includes('/metodo:atualizar-projeto'));
     checar('novo-projeto.sh: CLAUDE.md usa só o Claude Code (--agent claude)', claudeProj.includes('--agent claude') && !/codex|Ferramenta por papel/i.test(claudeProj) && !(claudeProj.split('## Quando uma skill do Addy diz outra coisa')[0]).includes('AGENTS.md'));
     checar('novo-projeto.sh: CLAUDE.md sem marcadores nem caminhos de pasta', claudeProj.length > 0 && !claudeProj.includes('{{') && !claudeProj.includes(RAIZ));
     const alvo_com_claude = join(base, 'projeto-com-claude');
@@ -824,6 +826,10 @@ checar('atualizar-fontes: o verificador aceita workflow_dispatch', ler('.github/
     const decisaoCopia = readFileSync(join(copia, 'decisoes/023-addy-e-cloudflare-como-fontes.md'), 'utf8');
     checar('atualizar-fontes --aplicar não reescreve o histórico (decisões, planos, CHANGELOG antigo)', decisaoCopia === ler('decisoes/023-addy-e-cloudflare-como-fontes.md'));
     const v = readFileSync(join(copia, 'VERSION'), 'utf8').trim();
+    const mktCopia = existsSync(join(copia, '.claude-plugin/marketplace.json')) ? JSON.parse(readFileSync(join(copia, '.claude-plugin/marketplace.json'), 'utf8')) : {};
+    checar('atualizar-fontes --aplicar fixa o novo SHA também no marketplace do plugin', (mktCopia.plugins || []).find((p) => p.name === 'agent-skills')?.source?.sha === NOVO_ADDY);
+    const plugCopia = existsSync(join(copia, '.claude-plugin/plugin.json')) ? JSON.parse(readFileSync(join(copia, '.claude-plugin/plugin.json'), 'utf8')) : {};
+    checar('atualizar-fontes --aplicar sobe a versão do plugin junto com o VERSION', plugCopia.version === readFileSync(join(copia, 'VERSION'), 'utf8').trim(), plugCopia.version);
     checar('atualizar-fontes --aplicar sobe a versão de correção e registra no CHANGELOG', v === versao.replace(/\.(\d+)$/, (m, n) => `.${Number(n) + 1}`) && readFileSync(join(copia, 'CHANGELOG.md'), 'utf8').includes(`## ${v}`), v);
     const corpoTxt = existsSync(corpo) ? readFileSync(corpo, 'utf8') : '';
     checar('atualizar-fontes: o corpo do PR traz o que mudou e os links que deixaram de existir', ['compare/x', 'feat: nova skill', 'skills/code-review-and-quality/SKILL.md', 'interview-me', 'não existem mais'].every((t) => corpoTxt.includes(t)), corpoTxt.slice(0, 300));
@@ -956,6 +962,46 @@ checar('028: a Builder pega a próxima tarefa do plano depois do PR', ler('model
   checar('agentes/builder: tem a tabela de desculpas e respostas', bld2.includes('## Desculpas comuns') && /\| Desculpa \| Resposta \|/.test(bld2));
   checar('agentes/builder: o tamanho do PR é o do Addy (~100 linhas), sem a régua de 200', bld2.includes('cerca de 100 linhas') && !/200 linhas/.test(bld2 + refBld2));
 }
+// 18.0.0 (decisão 030): o método é um plugin do Claude Code, num marketplace que traz as duas fontes fixadas
+{
+  const lerJson = (c) => { try { return JSON.parse(ler(c)); } catch { return null; } };
+  const plugin = existsSync(join(RAIZ, '.claude-plugin/plugin.json')) ? lerJson('.claude-plugin/plugin.json') : null;
+  const mkt = existsSync(join(RAIZ, '.claude-plugin/marketplace.json')) ? lerJson('.claude-plugin/marketplace.json') : null;
+  const fontesJ = lerJson('fontes.json') || {};
+  checar('030: plugin.json válido, com o nome metodo', plugin?.name === 'metodo');
+  checar('030: a versão do plugin é a do VERSION', plugin?.version === ler('VERSION').trim(), plugin?.version);
+  checar('030: o plugin depende do Agent Skills e da security-audit', ['agent-skills', 'security-audit'].every((d) => (plugin?.dependencies || []).includes(d)));
+  checar('030: marketplace com o nome metodo-de-desenvolvimento', mkt?.name === 'metodo-de-desenvolvimento' && !!mkt?.owner?.name);
+  const entrada = (n) => (mkt?.plugins || []).find((p) => p.name === n);
+  checar('030: o marketplace publica o plugin metodo a partir da raiz', entrada('metodo')?.source === './');
+  for (const [nome, chave] of [['agent-skills', 'agent-skills'], ['security-audit', 'security-audit']]) {
+    const e = entrada(nome);
+    checar(`030: o marketplace fixa ${nome} no SHA de fontes.json`, e?.source?.source === 'github' && e?.source?.repo === fontesJ[chave]?.repo && e?.source?.sha === fontesJ[chave]?.sha, JSON.stringify(e?.source));
+  }
+  checar('030: só três plugins no marketplace', (mkt?.plugins || []).length === 3);
+  for (const pasta of ['commands', 'agents', 'hooks', '.mcp.json']) checar(`030: a raiz do plugin não carrega ${pasta} por acidente`, !existsSync(join(RAIZ, pasta)));
+  const skill = (n) => (existsSync(join(RAIZ, `skills/${n}/SKILL.md`)) ? ler(`skills/${n}/SKILL.md`) : '');
+  for (const n of SKILLS_METODO) {
+    const t = skill(n);
+    checar(`030: skills/${n}/SKILL.md com descrição`, /^---\n(?:[\s\S]*?\n)?description: .{40,}\n[\s\S]*?---\n/.test(t));
+    checar(`030: skills/${n} é curta e só aponta (até 40 linhas)`, t !== '' && t.split('\n').length <= 40, `${t.split('\n').length} linhas`);
+  }
+  for (const n of ['novo-projeto', 'lead', 'atualizar-projeto']) checar(`030: /metodo:${n} só roda quando a pessoa chama`, /\ndisable-model-invocation: true\n/.test(skill(n)));
+  checar('030: consultar pode ser usada pelas sessões', !/disable-model-invocation: true/.test(skill('consultar')) && skill('consultar').includes('${CLAUDE_PLUGIN_ROOT}'));
+  for (const n of ['novo-projeto', 'atualizar-projeto']) checar(`030: /metodo:${n} roda o gerador do plugin`, skill(n).includes('"${CLAUDE_PLUGIN_ROOT}/scripts/novo-projeto.sh"'));
+  checar('030: /metodo:lead aponta para o harness da Lead', skill('lead').includes('processo/agentes/lead.md') && skill('lead').includes('/metodo:novo-projeto'));
+  checar('030: /metodo:atualizar-projeto compara versões e não sobrescreve sem aprovação', ['Versão do método', 'CHANGELOG.md', 'branch'].every((t) => skill('atualizar-projeto').includes(t)));
+  checar('030: o CLAUDE.md do projeto manda consultar o método pela skill metodo:consultar', ler('modelos/CLAUDE-projeto.md').includes('metodo:consultar'));
+  checar('030: o prompt da Lead cita /metodo:lead', ler('modelos/prompt-lead.md').includes('/metodo:lead'));
+  checar('030: decisão registrada', existsSync(join(RAIZ, 'decisoes/030-metodo-como-plugin.md')));
+  // README técnico: instalação pelo plugin, as fontes e todas as skills usadas
+  for (const t of ['/plugin marketplace add ivygabriell/AI-Development', '/plugin install metodo@metodo-de-desenvolvimento', '/metodo:novo-projeto', '/metodo:lead', '/metodo:atualizar-projeto', 'metodo:consultar', 'https://code.claude.com/docs/en/plugins', 'git clone https://github.com/ivygabriell/AI-Development'])
+    checar(`README técnico: cita ${t}`, readme.includes(t));
+  for (const sk of [...SKILLS_ADDY, 'using-agent-skills', 'security-audit']) checar(`README técnico: lista a skill ${sk}`, readme.includes(`\`${sk}\``));
+  for (const pe of ['code-reviewer', 'test-engineer', 'security-auditor', 'accessibility-auditor', 'web-performance-auditor']) checar(`README técnico: lista a persona ${pe}`, readme.includes(`\`${pe}\``));
+  checar('README técnico: mostra os SHAs fixados das duas fontes', readme.includes(fontesJ['agent-skills']?.sha?.slice(0, 7)) && readme.includes(fontesJ['security-audit']?.sha?.slice(0, 7)));
+}
+
 // Resultado
 if (falhas.length) {
   console.log(`✗ ${falhas.length} de ${total} verificações falharam:\n`);
