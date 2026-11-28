@@ -5,7 +5,7 @@
 #   --agente            põe todos os papéis, inclusive a Lead, numa ferramenta só: claude ou codex (decisão 013);
 #                       sem ele, a Lead e Product, Architect, Frontend e Designer ficam no Claude Code, e Backend, Security e Ops no Codex
 #   --especialistas     modo com agentes especialistas: copia os harnesses para processo/agentes/
-# Copia: formulário de tarefa, modelo de PR, CI, scripts de worktree, e cria CLAUDE.md, AGENTS.md (para o Codex),
+# Copia: formulários de tarefa e de bug (com o config.yml que desliga a issue em branco), modelo de PR, CI, scripts de worktree, e cria CLAUDE.md, AGENTS.md (para o Codex),
 # processo/DESENVOLVIMENTO.md e processo/memoria-do-projeto.md carimbados com a versão do método. Nunca sobrescreve arquivos existentes.
 # Se o projeto já tem CLAUDE.md ou AGENTS.md, não os toca: só avisa.
 set -euo pipefail
@@ -67,6 +67,7 @@ versao="$(tr -d '[:space:]' < "$raiz/VERSION")"
 copias=(
   "modelos/issue-tarefa.yml|.github/ISSUE_TEMPLATE/tarefa.yml"
   "modelos/issue-bug.yml|.github/ISSUE_TEMPLATE/bug.yml"
+  "modelos/issue-config.yml|.github/ISSUE_TEMPLATE/config.yml"
   "modelos/pull_request_template.md|.github/pull_request_template.md"
   "modelos/ci-node.yml|.github/workflows/ci.yml"
   "modelos/nova-tarefa.sh|processo/scripts/nova-tarefa.sh"

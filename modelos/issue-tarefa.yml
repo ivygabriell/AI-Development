@@ -1,4 +1,4 @@
-# Copie para .github/ISSUE_TEMPLATE/tarefa.yml (e crie ao lado um config.yml com `blank_issues_enabled: false`).
+# Copie para .github/ISSUE_TEMPLATE/tarefa.yml, ao lado do config.yml (modelo: issue-config.yml).
 name: Tarefa
 description: Uma tarefa para uma sessão Builder (veja o documento de desenvolvimento do projeto)
 title: "[tarefa] "

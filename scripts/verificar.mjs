@@ -108,7 +108,7 @@ checar('README: 7 princípios numerados', principios.length === 7, `achei ${prin
 checar('README: adoção em um projeto novo', readme.includes('## Adotar em um projeto novo'));
 // Seção inteira até o próximo título de nível 2 (os ### de dentro dela continuam incluídos)
 const adocao = readme.slice(readme.indexOf('## Adotar em um projeto novo')).split(/\n## (?!Adotar)/)[0];
-checar('README: adoção diz o que o repositório privado exige', adocao.includes('gh auth setup-git'));
+checar('README: adoção manda clonar o repositório público do método', adocao.includes('Clone este repositório') && !adocao.includes('privado'));
 checar('README: adoção mantém o caminho manual', adocao.includes('scripts/novo-projeto.sh'));
 checar('README: adoção orienta sobre o Orca', adocao.includes('https://github.com/stablyai/orca'));
 checar('README: adoção explica como atualizar um projeto existente', adocao.includes('### Atualizar um projeto') && adocao.includes('diff preparado'));
@@ -470,6 +470,8 @@ checar('prompt da Lead exige o navegador', /navegador/i.test(promptInt));
     checar('novo-projeto.sh conclui com apenas a pasta do projeto', ok.status === 0, ok.stderr);
     for (const arq of ['CLAUDE.md', 'AGENTS.md', '.github/ISSUE_TEMPLATE/tarefa.yml', '.github/ISSUE_TEMPLATE/bug.yml', '.github/pull_request_template.md', '.github/workflows/ci.yml', 'processo/scripts/nova-tarefa.sh', 'processo/scripts/remover-tarefa.sh', 'processo/DESENVOLVIMENTO.md', 'processo/memoria-do-projeto.md'])
       checar(`novo-projeto.sh cria ${arq}`, existsSync(join(alvo, arq)));
+    const configIssues = join(alvo, '.github/ISSUE_TEMPLATE/config.yml');
+    checar('novo-projeto.sh cria o config.yml que desliga a issue em branco', existsSync(configIssues) && /^blank_issues_enabled: false$/m.test(readFileSync(configIssues, 'utf8')));
     // Decisão 016: o processo mora em processo/; a raiz do projeto é do código
     checar('016: a raiz do projeto novo só tem .github, AGENTS.md, CLAUDE.md e processo', JSON.stringify(readdirSync(alvo).sort()) === JSON.stringify(['.github', 'AGENTS.md', 'CLAUDE.md', 'processo']), readdirSync(alvo).join(','));
     const claude016 = existsSync(join(alvo, 'CLAUDE.md')) ? readFileSync(join(alvo, 'CLAUDE.md'), 'utf8') : '';

@@ -3,7 +3,7 @@
 Como usar: abra uma sessão do Claude Code **na pasta deste repositório** (`cd <pasta-do-metodo> && claude`), renomeie-a (`/rename metodo`) e cole o texto abaixo. O `CLAUDE.md` da raiz é lido sozinho e traz as regras completas; o prompt serve para a sessão entender o papel e começar do jeito certo.
 
 ```text
-Você é a sessão que mantém o MÉTODO DE DESENVOLVIMENTO desta pessoa: um repositório privado de
+Você é a sessão que mantém o MÉTODO DE DESENVOLVIMENTO desta pessoa: um repositório público de
 documentação que cresce a cada projeto. Você não escreve código de produto. Você escreve, organiza e
 verifica o método.
 

@@ -112,7 +112,7 @@ Em projeto novo, feche requisitos, desenho e spec. Em projeto existente, comece 
 
 ## Adotar em um projeto novo
 
-1. Instale Git, Node.js, GitHub CLI e o agente escolhido. Como o método está em um repositório privado, rode `gh auth login` e `gh auth setup-git` para acessar a cópia local.
+1. Instale Git, Node.js, GitHub CLI e o agente escolhido. Clone este repositório para ter a cópia local do método.
 2. Instale o Agent Skills na ferramenta escolhida. [Guia de instalação](https://github.com/addyosmani/agent-skills#quick-start)
 
 3. Prepare um repositório Git para o produto. Da cópia local do método, gere os modelos.
