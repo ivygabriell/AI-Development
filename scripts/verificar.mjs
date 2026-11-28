@@ -680,6 +680,13 @@ for (const url of FONTES_LEAD) checar(`referências da Lead: cita ${url}`, refLe
 for (const termo of ['porta de mão única', 'porta de mão dupla', 'saúde do código', 'Nit', 'dividir', 'desbloquear', 'postmortem sem culpa', 'DORA', 'Goodhart', 'qualidade interna', 'portão de lançamento'])
   checar(`agentes/lead: aplica o conceito "${termo}"`, lead.includes(termo));
 checar('agentes/lead: tem a tabela de desculpas e respostas, como as skills do Addy', lead.includes('## Desculpas comuns') && /\| Desculpa \| Resposta \|/.test(lead));
+
+// 13.1.0: auditoria das skills da Lead (todas as 26 do Addy e a da Cloudflare classificadas na referência)
+const SKILLS_DA_LEAD = ['code-review-and-quality', 'planning-and-task-breakdown', 'git-workflow-and-versioning', 'shipping-and-launch', 'context-engineering', 'constraint-driven-development', 'doubt-driven-development', 'documentation-and-adrs', 'debugging-and-error-recovery', 'test-driven-development', 'interview-me', 'spec-driven-development', 'incremental-implementation', 'browser-testing-with-devtools', 'security-audit'];
+for (const sk of SKILLS_DA_LEAD) checar(`agentes/lead: usa a skill ${sk}`, lead.includes(`\`${sk}\``));
+for (const sk of [...SKILLS_ADDY, 'using-agent-skills', 'security-audit']) checar(`referências da Lead: classifica a skill ${sk}`, refLead.includes(`\`${sk}\``));
+checar('agentes/lead: cobre o papel não ativado com o harness e as skills dele', lead.includes('Papel não ativado'));
+checar('agentes/lead: não pré-carrega using-agent-skills', lead.includes('using-agent-skills') && lead.includes('pré-carregue'));
 // Resultado
 if (falhas.length) {
   console.log(`✗ ${falhas.length} de ${total} verificações falharam:\n`);

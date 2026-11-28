@@ -16,6 +16,10 @@ A Lead passa a se apoiar em conceitos consagrados da engenharia, como as skills 
   - divergência por consenso ou escalada;
   - portão de lançamento, postmortem sem culpa e DORA sem virar meta.
 - A Lead ganha uma tabela de desculpas comuns e respostas, no estilo das skills do Addy.
+- **Auditoria das skills da Lead.** As 26 skills do Addy e a da Cloudflare foram classificadas na referência da Lead.
+  - **Entram 15:** `code-review-and-quality`, `planning-and-task-breakdown`, `context-engineering`, `constraint-driven-development`, `doubt-driven-development`, `git-workflow-and-versioning`, `shipping-and-launch`, `documentation-and-adrs`, `debugging-and-error-recovery`, `test-driven-development`, `interview-me`, `spec-driven-development`, `incremental-implementation`, `browser-testing-with-devtools` e a `security-audit` (no portão e na triagem).
+  - **Ficam com outro papel 11**, que a Lead cobre quando o papel não está ativo.
+  - **Não se pré-carrega** `using-agent-skills`.
 
 ## 13.0.0 (2026-11-28)
 

@@ -23,4 +23,5 @@ A página do Amazon em aboutamazon.com voltou 404; a carta foi lida no registro 
 - [x] Verificações primeiro: as nove fontes na referência da Lead e cada conceito aplicado no harness (20 falhas vistas antes).
 - [x] Base de conhecimento em `modelos/referencias/lead.md`, com as palavras do método e o link de cada fonte.
 - [x] Harness da Lead: identidade de Tech Lead, portas de mão única e dupla na classificação, mudanças pequenas no plano, delegação e desbloqueio, padrão e velocidade da revisão, publicação e aprendizado (passo 7) e a tabela de desculpas comuns.
+- [x] Auditoria das skills: as 27 classificadas em `modelos/referencias/lead.md` (15 entram, 11 ficam com outro papel, `using-agent-skills` não se pré-carrega), e o harness usa cada uma no passo certo (35 verificações vistas falhar antes).
 - [ ] Próximos agentes, um por vez, pelo mesmo processo, na ordem que a pessoa escolher.

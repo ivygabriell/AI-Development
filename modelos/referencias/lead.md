@@ -16,10 +16,42 @@ A Lead é a sessão principal: dimensiona, delega, junta os pareceres, decide a 
 | Postmortem sem culpa | [Postmortem Culture, Google SRE](https://sre.google/sre-book/postmortem-culture/) | Depois de incidente, perda de dados, reversão ou falha de monitoramento, registra impacto, ação, causa raiz e o que evita a repetição, sem culpar pessoa ou sessão. Corrige o sistema e o processo. Os critérios de quando escrever um vêm combinados antes. |
 | Métricas de entrega | [DORA](https://dora.dev/guides/dora-metrics-four-keys/) | Na Fase 9, observa vazão (tempo de mudança, frequência de publicação, tempo de recuperação) e instabilidade (taxa de falha e de retrabalho de publicação). Lotes pequenos melhoram as duas. Métrica não vira meta, por causa da lei de Goodhart. |
 
-## Agent Skills
+## Skills da Lead
 
-| Quando | Skill | O que registrar |
+Auditoria das 26 skills do Agent Skills e da `security-audit` da Cloudflare: o que a Lead usa, quando e para quê.
+
+| Skill | Quando | Para quê |
 |---|---|---|
-| Dividir a entrega | [`planning-and-task-breakdown`](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/planning-and-task-breakdown/SKILL.md) e [`incremental-implementation`](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/incremental-implementation/SKILL.md) | Uma tarefa com aceite verificável, dependências e evidência prevista. |
-| Validar o PR | [`code-review-and-quality`](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/code-review-and-quality/SKILL.md) e as personas `code-reviewer` e `test-engineer` | Comece pelo aceite e pelos testes. Junte os relatórios. |
-| Integrar e publicar | [`git-workflow-and-versioning`](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/git-workflow-and-versioning/SKILL.md) e [`shipping-and-launch`](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/shipping-and-launch/SKILL.md) | Verifique o commit e o CI. Confira os portões antes de qualquer ação autorizada. |
+| [`code-review-and-quality`](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/code-review-and-quality/SKILL.md) | Sempre, ao julgar um PR | Os rótulos Critical, Required, Optional e Nit, o tamanho da mudança, a hierarquia para divergências (fatos e dados, guia de estilo, princípios de projeto, consistência) e o "não aceite arrumar depois": a limpeza vira issue. |
+| [`planning-and-task-breakdown`](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/planning-and-task-breakdown/SKILL.md) | Ao dividir a entrega | `tasks/plan.md` e `tasks/todo.md`, uma issue por tarefa, e o que pode correr em paralelo: fatias independentes sim; migração, estado compartilhado e cadeias de dependência em sequência; contrato compartilhado primeiro. |
+| [`context-engineering`](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/context-engineering/SKILL.md) | Ao abrir cada sessão e em toda passagem | O `--spec` leva só o contexto da tarefa (issue, arquivos, regras, comandos), não a conversa. A passagem por cota segue os limites de sessão reiniciáveis: escopo, estado, arquivos, verificações e pendências gravados antes. |
+| [`constraint-driven-development`](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/constraint-driven-development/SKILL.md) | No projeto novo e ao revisar | A Lead escreve o `CONSTRAINTS.md` com a pessoa e vigia o diff contra a meta enfraquecida: supressões novas, testes pulados ou apagados, asserções retiradas. |
+| [`doubt-driven-development`](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/doubt-driven-development/SKILL.md) | No Profundo | Revisão adversária, com contexto limpo, das decisões de porta de mão única antes de seguir. |
+| [`git-workflow-and-versioning`](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/git-workflow-and-versioning/SKILL.md) | Ao integrar | Commit de merge do SHA verificado, branches curtas, versão e trabalho paralelo em worktrees. |
+| [`shipping-and-launch`](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/shipping-and-launch/SKILL.md) | No portão de lançamento | Lista de verificação, publicação gradual, chaves reversíveis e plano de volta. |
+| [`documentation-and-adrs`](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/documentation-and-adrs/SKILL.md) | Ao fechar fase e marco | Memória do projeto, resumo por marco e decisões que a pessoa tomou. Os ADRs técnicos são do Architect. |
+| [`debugging-and-error-recovery`](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/debugging-and-error-recovery/SKILL.md) | Na triagem de bugs e incidentes | Parar a linha quando algo quebra, confirmar que a reprodução existe e encaminhar a correção à Builder do tema. |
+| [`test-driven-development`](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/test-driven-development/SKILL.md) | Ao validar | Confirmar que o teste novo falhava pelo motivo certo antes da correção. |
+| [`interview-me`](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/interview-me/SKILL.md) | Na Fase 0, com pedido vago | A Lead conduz a entrevista com a pessoa, uma pergunta por vez. O Product prepara as perguntas quando está ativo. |
+| [`spec-driven-development`](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/spec-driven-development/SKILL.md) | Na aprovação da spec | A Lead leva o `SPEC.md` ao portão da pessoa. Quem redige é o Product. |
+| [`incremental-implementation`](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/incremental-implementation/SKILL.md) | No Básico que ela mesma executa | Uma fatia pequena, verificada e commitada. |
+| [`browser-testing-with-devtools`](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/browser-testing-with-devtools/SKILL.md) | Na verificação focada do Básico com interface | Conferir o elemento e os estados afetados no navegador. |
+| [`security-audit`](https://github.com/cloudflare/security-audit-skill/tree/c1c8a8c) | No portão da auditoria completa | A Lead leva escopo e custo à pessoa e faz a triagem do relatório com o Security: `confirmed` crítico ou alto bloqueia. Quem roda é o Security. |
+
+**Ficam com outro papel.** Quando o papel não está ativo, a Lead o cobre com o harness e as skills dele e registra isso na issue.
+
+| Skill | Papel |
+|---|---|
+| [`idea-refine`](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/idea-refine/SKILL.md) | Product |
+| [`source-driven-development`](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/source-driven-development/SKILL.md) | Architect e Builders |
+| [`api-and-interface-design`](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/api-and-interface-design/SKILL.md) | Architect e Backend |
+| [`frontend-ui-engineering`](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/frontend-ui-engineering/SKILL.md) | Designer e Frontend |
+| [`accessibility-engineering`](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/accessibility-engineering/SKILL.md) | Designer e Frontend; a Lead chama a persona `accessibility-auditor` |
+| [`performance-optimization`](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/performance-optimization/SKILL.md) | Frontend; a Lead chama a persona `web-performance-auditor` |
+| [`security-and-hardening`](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/security-and-hardening/SKILL.md) | Security; a Lead chama a persona `security-auditor` |
+| [`ci-cd-and-automation`](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/ci-cd-and-automation/SKILL.md) | Ops |
+| [`observability-and-instrumentation`](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/observability-and-instrumentation/SKILL.md) | Ops |
+| [`deprecation-and-migration`](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/deprecation-and-migration/SKILL.md) | Architect e Backend |
+| [`code-simplification`](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/code-simplification/SKILL.md) | A Builder do tema, numa tarefa que a Lead abre quando o `code-reviewer` aponta complexidade |
+
+**Não se pré-carrega.** `using-agent-skills` é o roteador do Addy. O Claude Code já escolhe as skills pela descrição, e carregá-lo nas instruções duplicaria o roteamento.
