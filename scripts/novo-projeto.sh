@@ -164,7 +164,7 @@ Consulte o núcleo e os modelos na cópia local do método. Este documento regis
 
 ## Ferramenta por papel
 
-Cada sessão usa a ferramenta do seu papel; a Builder usa a do papel de quem a abre e vai para a outra quando a cota aperta (com passagem pela issue). No Orca: \`--agent claude --model claude-opus-5-5\` (Claude Code) ou \`--agent codex --model gpt-6.1-sol\` (Codex). Mudar esta tabela é uma decisão da pessoa, registrada na memória.
+Cada sessão usa a ferramenta do seu papel; a Builder usa a do papel da tarefa (a Lead a abre com o harness desse papel) e vai para a outra quando a cota aperta (com passagem pela issue). No Orca: \`--agent claude --model claude-opus-5-5\` (Claude Code) ou \`--agent codex --model gpt-6.1-sol\` (Codex). Mudar esta tabela é uma decisão da pessoa, registrada na memória.
 
 | Papel | Ferramenta padrão |
 |---|---|

@@ -7,7 +7,7 @@ Versão do método: {{VERSAO}}
 @processo/DESENVOLVIMENTO.md
 @processo/memoria-do-projeto.md
 
-Tudo o que é do processo (regras, requisitos, telas, harnesses, memória, scripts de worktree) fica em `processo/`: a raiz é do código. A documentação do produto usa a própria pasta (`docs/`), que não é do método.
+Tudo o que é do processo (regras, requisitos, telas, harnesses, memória, scripts de worktree) fica em `processo/`: a raiz é do código. As exceções são os artefatos que os comandos do Agent Skills procuram em caminho fixo: `SPEC.md`, `SPEC-<mudança>.md`, `CONSTRAINTS.md` e `tasks/`. A documentação do produto usa a própria pasta (`docs/`), que não é do método.
 
 ## Como as sessões trabalham aqui
 

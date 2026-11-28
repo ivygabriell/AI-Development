@@ -114,7 +114,7 @@ Em projeto novo, feche requisitos, desenho e spec. Em projeto existente, comece 
 1. Instale Git, Node.js, GitHub CLI e o agente escolhido. Clone este repositório para ter a cópia local do método.
 2. Instale as duas fontes de skills do método, e só elas ([decisão 023](decisoes/023-addy-e-cloudflare-como-fontes.md)). Desligue outros plugins de skills nas sessões do projeto.
    - O [Agent Skills](https://github.com/addyosmani/agent-skills) em cada ferramenta. No Claude Code, use o plugin, que traz as personas e os comandos `/agent-skills:`. [Guia de instalação](https://github.com/addyosmani/agent-skills#quick-start)
-   - A [`security-audit` da Cloudflare](https://github.com/cloudflare/security-audit-skill) na ferramenta do Security. [Instalação](https://github.com/cloudflare/security-audit-skill#installation)
+   - A [`security-audit` da Cloudflare](https://github.com/cloudflare/security-audit-skill/tree/c1c8a8c), fixada em `c1c8a8c`, na ferramenta de quem conduz a auditoria: o Security no modo com especialistas, a Lead nos outros. [Instalação](https://github.com/cloudflare/security-audit-skill#installation)
 
 3. Prepare um repositório Git para o produto. Da cópia local do método, gere os modelos.
 

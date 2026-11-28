@@ -51,7 +51,8 @@ Ciclo:
    requisitos (R-xx) de processo/requisitos.md; com interface, a tela igual à captura aprovada em processo/telas/; refaça os testes
    aplicáveis à trilha. Em interface, explore os pontos afetados. Confira o CI e, no Profundo,
    acione os especialistas pertinentes e verifique a recuperação prevista.
-4. Se algo falhar, comente no PR com a evidência e devolva ao agente.
+4. Se algo falhar, comente no PR com a evidência e devolva ao agente. Se a correção não for óbvia
+   ou a spec não resolver a dúvida, pare e leve à pessoa (gate-create).
 5. Registre o SHA revisado, a evidência, os achados e o veredito. Confira os gatilhos e o efeito do merge.
    Critério técnico pendente bloqueia. Se faltar autorização aplicável, abra o portão. Com tudo resolvido,
    integre com gh pr merge N --merge --match-head-commit <SHA-verificado> e preserve a branch.
