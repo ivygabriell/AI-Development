@@ -2,6 +2,15 @@
 
 Segue [versionamento semântico](https://semver.org/lang/pt-BR/): **maior** quando a estrutura ou uma regra do núcleo muda de forma incompatível, **menor** quando entra conteúdo novo (cenário, lição, modelo), **correção** para ajustes de texto. Cada versão grande ou média ganha uma tag Git (`v2.0.0`).
 
+## 10.0.1 (2026-11-28)
+
+Correções da auditoria da 10.0.0. Nenhuma regra muda.
+
+- O gabarito da memória do projeto tinha duas linhas de tarefa, uma com o nome antigo `back-e-dados`. Fica uma linha só, com trilha, papel e ferramenta.
+- O núcleo 02 dizia que a Lead fica "fixa" no Claude Code, mas `--agente codex` a leva ao Codex. Agora diz "por padrão".
+- O comentário do `novo-projeto.sh` sobre o `AGENTS.md` apontava para a decisão 007, substituída. Aponta para a 013.
+- O verificador passa a acusar também os nomes antigos em forma de slug (`back-e-dados`, `design-e-front`).
+
 ## 10.0.0 (2026-11-27)
 
 - O Agent Skills do Addy é a base das práticas em todas as fases. As trilhas de impacto e os portões do AI Development definem a profundidade e a autorização da tarefa.

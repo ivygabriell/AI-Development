@@ -116,7 +116,7 @@ else
   sed -e "s|{{VERSAO}}|$versao|g" "$raiz/modelos/CLAUDE-projeto.md" > "$alvo/CLAUDE.md"
 fi
 
-# AGENTS.md do projeto: o Codex lê este arquivo, não o CLAUDE.md (decisão 007)
+# AGENTS.md do projeto: o Codex lê este arquivo, não o CLAUDE.md (decisão 013)
 if [[ -e "$alvo/AGENTS.md" ]]; then
   echo "AVISO: o AGENTS.md já existe e não foi alterado; acrescente a ele a leitura do CLAUDE.md, do processo/DESENVOLVIMENTO.md e da memória (modelo: modelos/AGENTS-projeto.md do método)." >&2
 else

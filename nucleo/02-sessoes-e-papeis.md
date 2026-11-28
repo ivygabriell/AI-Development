@@ -128,7 +128,7 @@ O [Orca](https://github.com/stablyai/orca) coordena vários agentes de código, 
 
 ### Lead e ferramenta por papel
 
-O projeto usa **o Claude Code e o Codex juntos**, para dividir o consumo entre as duas assinaturas ([decisão 013](../decisoes/013-lead-e-builders-com-codex-e-claude.md), aprovada pela pessoa sem caso real; substitui a regra de uma ferramenta só da [decisão 010](../decisoes/010-um-agente-principal-por-projeto.md)). A **Lead fica fixa no Claude Code**; cada outro papel tem uma **ferramenta padrão**, registrada no `processo/DESENVOLVIMENTO.md` na linha `Lead: Claude Code` e na tabela **Ferramenta por papel**:
+O projeto usa **o Claude Code e o Codex juntos**, para dividir o consumo entre as duas assinaturas ([decisão 013](../decisoes/013-lead-e-builders-com-codex-e-claude.md), aprovada pela pessoa sem caso real; substitui a regra de uma ferramenta só da [decisão 010](../decisoes/010-um-agente-principal-por-projeto.md)). A **Lead fica no Claude Code por padrão** (só `--agente codex` a leva ao Codex); cada outro papel tem uma **ferramenta padrão**, registrada no `processo/DESENVOLVIMENTO.md` na linha `Lead: Claude Code` e na tabela **Ferramenta por papel**:
 
 | Claude Code | Codex |
 |---|---|

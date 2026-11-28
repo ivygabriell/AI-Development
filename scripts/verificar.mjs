@@ -92,7 +92,7 @@ checar('018: o fluxo ativo não reintroduz as integrações removidas', comDepen
 checar('018: o método encerrou a distribuição de skills e do seu plugin', !existsSync(join(RAIZ, 'skills')) && !existsSync(join(RAIZ, '.claude-plugin/marketplace.json')));
 const foraDoAddy = ARQUIVOS_VIVOS.filter((f) => /\bsecurity-audit\b|npx\s+skills\s+add\s+(?!https:\/\/github\.com\/addyosmani\/agent-skills\b|addyosmani\/agent-skills\b)/i.test(readFileSync(f, 'utf8')));
 checar('Agent Skills: o fluxo ativo usa o Addy como pacote de skills', foraDoAddy.length === 0, foraDoAddy.map((f) => relative(RAIZ, f)).join(', '));
-const NOMES_ANTIGOS = /\b(integradoras?|trabalhadoras?|coordenadoras?|Back e Dados|Design e Front)\b/i;
+const NOMES_ANTIGOS = /\b(integradoras?|trabalhadoras?|coordenadoras?|Back e Dados|Design e Front|back-e-dados|design-e-front)\b/i;
 const comNomeAntigo = ARQUIVOS_VIVOS.flatMap((f) => readFileSync(f, 'utf8').split('\n').map((l, i) => (NOMES_ANTIGOS.test(l) ? `${f.slice(RAIZ.length + 1)}:${i + 1}` : null)).filter(Boolean));
 checar('nomes antigos dos papéis fora do histórico', comNomeAntigo.length === 0, comNomeAntigo.slice(0, 5).join(', '));
 
