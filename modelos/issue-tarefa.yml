@@ -75,14 +75,7 @@ body:
       label: Dependências
       description: Issues ou contratos que precisam estar prontos antes desta tarefa. Preencha quando houver.
   - type: input
-    id: ferramenta
-    attributes:
-      label: Ferramenta
-      description: Claude Code ou Codex (a do papel na tabela Ferramenta por papel, ou a outra se a cota apertou) e o nome da Builder, como "Backend Builder #12 · login · Codex".
-    validations:
-      required: true
-  - type: input
     id: sessao
     attributes:
       label: Sessão e worktree
-      description: Preencha ao começar (branch, pasta e porta que o script mostrou).
+      description: Preencha ao começar (o nome da Builder, como "Backend Builder #12 · login", e a branch, a pasta e a porta).

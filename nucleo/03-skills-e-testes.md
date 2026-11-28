@@ -4,12 +4,12 @@ Escolha a [trilha por impacto](01-fluxo-de-ponta-a-ponta.md#impacto-da-tarefa) a
 
 ## Revisão de segurança
 
-São duas ferramentas com papéis separados. `security-and-hardening` e a persona `security-auditor`, do Addy, cuidam do mapa de riscos e da revisão do dia a dia. A `security-audit` da Cloudflare faz a auditoria completa do repositório: reconhecimento, busca guiada por cobertura, validação adversária de cada candidato e relatório com os vereditos `confirmed`, `needs_validation` e `rejected`. O Security conduz quando o projeto usa especialistas. Nos outros modos, a Lead conduz.
+São duas fontes com papéis separados. `security-and-hardening` e a persona `security-auditor`, do Addy, cuidam do mapa de riscos e da revisão do dia a dia. A `security-audit` da Cloudflare faz a auditoria completa do repositório: reconhecimento, busca guiada por cobertura, validação adversária de cada candidato e relatório com os vereditos `confirmed`, `needs_validation` e `rejected`. O Security conduz quando o projeto usa especialistas. Nos outros modos, a Lead conduz.
 
 | Momento | Fonte | Resultado |
 |---|---|---|
 | Fase 2, primeiro mapa de riscos | `security-and-hardening` | Quem usa, os dados, as fronteiras de confiança e os controles, em `processo/seguranca.md`, e os controles como critérios de aceite. |
-| Revisão de PR sensível ou correção de vulnerabilidade | `security-and-hardening`; no Claude Code, a persona `security-auditor`; no Codex, uma sessão independente com a skill | Veredito, achados com gravidade e correção verificável. |
+| Revisão de PR sensível ou correção de vulnerabilidade | `security-and-hardening` e a persona `security-auditor` | Veredito, achados com gravidade e correção verificável. |
 | Fase 7, antes da primeira publicação e após mudança relevante de exposição ou controles | `security-audit` da Cloudflare, com escopo e custo aprovados pela pessoa ou dispensa registrada | Relatório privado, ledger de cobertura e triagem dos achados no mapa de riscos. |
 
 **Na auditoria completa:**

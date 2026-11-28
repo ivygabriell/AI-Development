@@ -1,6 +1,6 @@
 # AI Development
 
-**Um método para desenvolver com Claude Code e Codex.** A Lead dimensiona o trabalho pelo impacto da tarefa. Os harnesses, inspirados nos agentes do Addy Osmani, definem o que cada papel recebe, como trabalha e que evidência devolve.
+**Um método para desenvolver com o Claude Code.** A Lead dimensiona o trabalho pelo impacto da tarefa. Os harnesses, inspirados nos agentes do Addy Osmani, definem o que cada papel recebe, como trabalha e que evidência devolve.
 
 [Escolher a trilha](#fluxo-por-impacto) · [Conhecer os agentes](#agentes-e-harnesses) · [Preparar um projeto](#adotar-em-um-projeto-novo)
 
@@ -91,17 +91,17 @@ sequenceDiagram
 | [**Security**](modelos/agentes/security.md) | Fronteira sensível, vulnerabilidade ou auditoria autorizada | Alcance, evidência, gravidade e correções |
 | [**Ops**](modelos/agentes/ops.md) | CI, publicação, recuperação ou incidente | Verificações, plano de operação e portão |
 
-Os arquivos em `modelos/agentes/` usam missão e gatilho no cabeçalho, seguidos por entradas, abordagem, verificação, formato da resposta, regras e composição. Cada papel seleciona as skills pertinentes. A arquitetura aceita a ferramenta por papel ou uma ferramenta para todas as sessões. [Modelo de harness](modelos/agentes/_modelo-harness.md) · [Sessões e papéis](nucleo/02-sessoes-e-papeis.md) · [Decisão sobre ferramentas](decisoes/013-lead-e-builders-com-codex-e-claude.md)
+Os arquivos em `modelos/agentes/` usam missão e gatilho no cabeçalho, seguidos por entradas, abordagem, verificação, formato da resposta, regras e composição. Cada papel seleciona as skills pertinentes. Todas as sessões rodam no Claude Code, com `claude-opus-5-5`. [Modelo de harness](modelos/agentes/_modelo-harness.md) · [Sessões e papéis](nucleo/02-sessoes-e-papeis.md) · [Decisão de usar só o Claude Code](decisoes/024-so-claude-code.md)
 
 ### Agent Skills
 
 | Onde | Como o método usa |
 |---|---|
-| **Claude Code** | Skills e, quando a Lead solicitar, personas de revisão como `code-reviewer`, `test-engineer` e `accessibility-auditor`. |
-| **Codex** | As mesmas skills. A revisão independente usa outra sessão com o harness e as skills pertinentes. |
+| **Skills e comandos** | As skills do plugin, chamadas pela descrição ou pelos comandos com prefixo (`/agent-skills:spec`, `/agent-skills:plan`, `/agent-skills:build auto`, `/agent-skills:ship`). |
+| **Revisão** | As personas `code-reviewer`, `test-engineer`, `security-auditor`, `accessibility-auditor` e `web-performance-auditor`, chamadas pela Lead, com contexto limpo. |
 | **Segurança** | `security-and-hardening` e `security-auditor` no mapa de riscos e nas revisões de PR. A auditoria completa usa a [`security-audit` da Cloudflare](https://github.com/cloudflare/security-audit-skill), com escopo e aprovação próprios. |
 
-[Personas do Agent Skills](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/docs/agents.md) · [Guia do Codex](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/docs/codex-setup.md) · [Testes e auditoria](nucleo/03-skills-e-testes.md)
+[Personas do Agent Skills](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/docs/agents.md) · [Testes e auditoria](nucleo/03-skills-e-testes.md)
 
 Veja as regras das cinco personas e onde cada uma entrou nos harnesses. [Auditoria das personas](planos/2026-11-27-personas-e-integracao.md)
 
@@ -111,10 +111,10 @@ Em projeto novo, feche requisitos, desenho e spec. Em projeto existente, comece 
 
 ## Adotar em um projeto novo
 
-1. Instale Git, Node.js, GitHub CLI e o agente escolhido. Clone este repositório para ter a cópia local do método.
+1. Instale Git, Node.js, GitHub CLI e o Claude Code. Clone este repositório para ter a cópia local do método.
 2. Instale as duas fontes de skills do método, e só elas ([decisão 023](decisoes/023-addy-e-cloudflare-como-fontes.md)). Desligue outros plugins de skills nas sessões do projeto.
-   - O [Agent Skills](https://github.com/addyosmani/agent-skills) em cada ferramenta. No Claude Code, use o plugin, que traz as personas e os comandos `/agent-skills:`. [Guia de instalação](https://github.com/addyosmani/agent-skills#quick-start)
-   - A [`security-audit` da Cloudflare](https://github.com/cloudflare/security-audit-skill/tree/c1c8a8c), fixada em `c1c8a8c`, na ferramenta de quem conduz a auditoria: o Security no modo com especialistas, a Lead nos outros. [Instalação](https://github.com/cloudflare/security-audit-skill#installation)
+   - O [Agent Skills](https://github.com/addyosmani/agent-skills) pelo plugin do Claude Code, que traz as skills, as personas e os comandos `/agent-skills:`. [Guia de instalação](https://github.com/addyosmani/agent-skills#quick-start)
+   - A [`security-audit` da Cloudflare](https://github.com/cloudflare/security-audit-skill/tree/c1c8a8c), fixada em `c1c8a8c`, no Claude Code. Quem conduz a auditoria é o Security no modo com especialistas, e a Lead nos outros. [Instalação](https://github.com/cloudflare/security-audit-skill#installation)
 
 3. Prepare um repositório Git para o produto. Da cópia local do método, gere os modelos.
 
@@ -122,7 +122,7 @@ Em projeto novo, feche requisitos, desenho e spec. Em projeto existente, comece 
    scripts/novo-projeto.sh /caminho/do/projeto
    ```
 
-4. Registre a **Ferramenta por papel** em `processo/DESENVOLVIMENTO.md`. O padrão usa Claude Code para Lead, Product, Architect, Frontend e Designer. Backend, Security e Ops usam Codex. Passe `--agente claude` ou `--agente codex` para usar só uma ferramenta.
+4. Todas as sessões rodam no Claude Code, com `claude-opus-5-5` ([decisão 024](decisoes/024-so-claude-code.md)). O gerador cria só o `CLAUDE.md` do projeto.
 5. Se escolher [Orca](https://github.com/stablyai/orca) com agentes especialistas, passe `--especialistas` e mantenha o padrão **Nested worker depth = 1**: a Lead abre todas as sessões. O gerador copia os harnesses para `processo/agentes/`. A Lead ativa os papéis conforme a entrega.
 6. Em projetos com interface, registre na linha `Telas:` do `processo/DESENVOLVIMENTO.md` onde o desenho fica. O método não depende de uma ferramenta de desenho: a fonte é o registro em `processo/telas/`.
 7. Faça o primeiro commit e push após autorização. Confira CI, proteção da `main` quando disponível e a [Fase 0](nucleo/01-fluxo-de-ponta-a-ponta.md#fase-0--descobrir-a-intenção). O primeiro PR da stack ajusta os comandos e o CI do projeto.

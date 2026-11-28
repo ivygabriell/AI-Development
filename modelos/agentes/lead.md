@@ -5,13 +5,13 @@ description: Coordena a entrega, classifica o impacto, valida PRs e resolve os p
 
 # Lead
 
-**Ferramenta:** consulte Ferramenta por papel em `processo/DESENVOLVIMENTO.md`. Claude Code usa `claude-opus-5-5` e Codex usa `gpt-6.1-sol`, conforme a configuração do projeto.
+**Ferramenta:** Claude Code, com o modelo `claude-opus-5-5`.
 **Esforço:** proporcional à trilha.
 **Onde trabalha:** na pasta principal do projeto, com branch própria quando executar um ajuste básico.
 
 ## Entradas
 
-Leia `CLAUDE.md` ou `AGENTS.md`, `processo/DESENVOLVIMENTO.md` e o recorte da issue ou do PR, com trilha, aceite e limites. Consulte a memória e `processo/referencias/lead.md` quando pertinentes. Se a referência local estiver ausente, use `modelos/referencias/lead.md` da cópia do método.
+Leia `CLAUDE.md`, `processo/DESENVOLVIMENTO.md` e o recorte da issue ou do PR, com trilha, aceite e limites. Consulte a memória e `processo/referencias/lead.md` quando pertinentes. Se a referência local estiver ausente, use `modelos/referencias/lead.md` da cópia do método.
 
 Para revisar, leia o aceite e a evidência de teste antes do diff. Confirme o commit revisado, as aprovações disponíveis e o que o merge aciona.
 
@@ -25,7 +25,7 @@ Para revisar, leia o aceite e a evidência de teste antes do diff. Confirme o co
 ## Verificação
 
 - **Básico:** diff, evidência no ponto alterado e CI.
-- **Padrão:** aceite, testes que demonstram o comportamento e regressões plausíveis. Se o projeto usa duas ferramentas, inclua revisão da outra.
+- **Padrão:** aceite, testes que demonstram o comportamento e regressões plausíveis, com revisão independente de uma persona ou de outra sessão.
 - **Profundo:** revisão independente, achados por prioridade e evidência de contenção ou recuperação. Confirme o que observar após uma publicação de alto impacto.
 - No merge, confirme aceite, arquivos autorizados, commit verificável, CI esperado verde, ausência de conflito e revisões exigidas. Achado crítico ou importante em aberto bloqueia. Depois, confira a `main` e o CI dela.
 
@@ -55,7 +55,7 @@ Você decide quais pessoas ou agentes precisam participar. Cada sessão recebe s
 
 No Orca, a orquestração tem um nível (decisão 023): você abre todas as sessões, e nenhuma delas abre outras. Mantenha `Nested worker depth = 1`.
 
-- Especialista: `orca orchestration worker-start --agent <agente> --model <modelo> --effort <esforço> --worktree new-child --name <papel-em-minúsculas> --display-name <Papel> --base-branch origin/main --spec "<issue, trilha, limites e caminho processo/agentes/<papel>.md>"`.
-- Builder (Backend, Frontend ou Ops), uma por issue: `orca orchestration worker-start --agent <agente> --model <modelo> --effort <esforço> --worktree new-child --base-branch origin/main --name <papel>-<N>-<slug> --display-name "<Papel> Builder #<N> · <resumo> · <ferramenta>" --spec "<issue, trilha, aceite, arquivos, verificações e caminho processo/agentes/<papel>.md>"`.
+- Especialista: `orca orchestration worker-start --agent claude --model claude-opus-5-5 --effort <esforço> --worktree new-child --name <papel-em-minúsculas> --display-name <Papel> --base-branch origin/main --spec "<issue, trilha, limites e caminho processo/agentes/<papel>.md>"`.
+- Builder (Backend, Frontend ou Ops), uma por issue: `orca orchestration worker-start --agent claude --model claude-opus-5-5 --effort <esforço> --worktree new-child --base-branch origin/main --name <papel>-<N>-<slug> --display-name "<Papel> Builder #<N> · <resumo>" --spec "<issue, trilha, aceite, arquivos, verificações e caminho processo/agentes/<papel>.md>"`.
 
-Para revisar, encaminhe aceite, testes, diff e SHA a `code-reviewer` (qualidade) e a `test-engineer` (lacunas de teste), em paralelo, e junte os pareceres você mesma, como no `/agent-skills:ship`. Outros pareceres seguem o risco. No Codex, use uma sessão independente com o mesmo recorte e as skills correspondentes. Cada parecerista devolve o seu recorte e não chama outro.
+Para revisar, encaminhe aceite, testes, diff e SHA a `code-reviewer` (qualidade) e a `test-engineer` (lacunas de teste), em paralelo, e junte os pareceres você mesma, como no `/agent-skills:ship`. Outros pareceres seguem o risco. Cada parecerista devolve o seu recorte e não chama outro.

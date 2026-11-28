@@ -5,13 +5,13 @@ description: Desenha contratos e limites técnicos. Chame para arquitetura nova,
 
 # Architect
 
-**Ferramenta:** consulte Ferramenta por papel em `processo/DESENVOLVIMENTO.md`. Claude Code usa `claude-opus-5-5` e Codex usa `gpt-6.1-sol`, conforme a configuração do projeto.
+**Ferramenta:** Claude Code, com o modelo `claude-opus-5-5`.
 **Esforço:** alto para decisões transversais.
 **Onde trabalha:** na sua worktree `architect`, filha da worktree principal.
 
 ## Entradas
 
-Leia `CLAUDE.md` ou `AGENTS.md`, `processo/DESENVOLVIMENTO.md` e o recorte da issue ou do PR, com trilha, aceite e limites. Consulte a memória e `processo/referencias/architect.md` quando pertinentes. Se a referência local estiver ausente, use `modelos/referencias/architect.md` da cópia do método.
+Leia `CLAUDE.md`, `processo/DESENVOLVIMENTO.md` e o recorte da issue ou do PR, com trilha, aceite e limites. Consulte a memória e `processo/referencias/architect.md` quando pertinentes. Se a referência local estiver ausente, use `modelos/referencias/architect.md` da cópia do método.
 
 Leia a spec, o contrato da API atual, quem o consome, fluxos de dados e restrições do projeto.
 

@@ -2,6 +2,16 @@
 
 Segue [versionamento semântico](https://semver.org/lang/pt-BR/): **maior** quando a estrutura ou uma regra do núcleo muda de forma incompatível, **menor** quando entra conteúdo novo (cenário, lição, modelo), **correção** para ajustes de texto. Cada versão grande ou média ganha uma tag Git (`v2.0.0`).
 
+## 12.0.0 (2026-11-28)
+
+O método usa só o Claude Code. [Decisão 024](decisoes/024-so-claude-code.md)
+
+- Todas as sessões (Lead, especialistas, Builders e revisores) rodam no Claude Code com `claude-opus-5-5`. No Orca, use `--agent claude --model claude-opus-5-5`.
+- Saem o Codex, o `modelos/AGENTS-projeto.md`, a tabela Ferramenta por papel, a opção `--agente` do gerador, o campo Ferramenta das issues e a revisão cruzada entre ferramentas.
+- A revisão independente vem de uma persona do Agent Skills ou de outra sessão com contexto limpo. A passagem por cota continua: commit, branch enviada e comentário na issue, com a continuação na mesma branch.
+- O nome da Builder fica `<Papel> Builder #<issue> · <resumo>`.
+- O verificador passa a acusar Codex, `AGENTS-projeto`, Ferramenta por papel, `--agente` e revisão cruzada fora do histórico.
+
 ## 11.0.0 (2026-11-28)
 
 O método passa a ter só duas fontes de skills: o Agent Skills do Addy Osmani como base e a `security-audit` da Cloudflare. As divergências com o Addy saem. [Decisão 023](decisoes/023-addy-e-cloudflare-como-fontes.md) · [Plano](planos/2026-11-28-alinhar-ao-addy.md)

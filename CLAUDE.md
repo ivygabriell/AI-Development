@@ -4,7 +4,7 @@ Este arquivo é lido automaticamente por qualquer sessão do Claude Code aberta 
 
 ## Objetivo deste repositório
 
-Este repositório mantém o fluxo de desenvolvimento do AI Development para Claude Code e Codex. O método usa só duas fontes de skills: o Agent Skills do Addy Osmani, que fornece as práticas de execução, e a `security-audit` da Cloudflare, na auditoria completa de segurança ([decisão 023](decisoes/023-addy-e-cloudflare-como-fontes.md)). O núcleo define as trilhas, os responsáveis e os portões. Aqui mantemos apenas o método, os modelos e os scripts de apoio.
+Este repositório mantém o fluxo de desenvolvimento do AI Development para o Claude Code ([decisão 024](decisoes/024-so-claude-code.md)). O método usa só duas fontes de skills: o Agent Skills do Addy Osmani, que fornece as práticas de execução, e a `security-audit` da Cloudflare, na auditoria completa de segurança ([decisão 023](decisoes/023-addy-e-cloudflare-como-fontes.md)). O núcleo define as trilhas, os responsáveis e os portões. Aqui mantemos apenas o método, os modelos e os scripts de apoio.
 
 ## Como esta sessão trabalha
 
@@ -24,7 +24,7 @@ Este repositório mantém o fluxo de desenvolvimento do AI Development para Clau
 ```text
 nucleo/      o método base (fluxo, sessões, testes, referências, Git e CI); muda raramente
 decisoes/    por que uma regra do método mudou (NNN-slug.md)
-modelos/     o que se copia para um projeto: issue, PR, CI, CLAUDE.md e AGENTS.md do projeto, scripts de worktree, prompts, gabaritos
+modelos/     o que se copia para um projeto: issue, PR, CI, CLAUDE.md do projeto, scripts de worktree, prompts, gabaritos
 planos/      os planos de implementação das mudanças do método (AAAA-MM-DD-slug.md)
 scripts/     verificar.mjs, novo-projeto.sh
 CHANGELOG.md e VERSION   versão do método (semver)

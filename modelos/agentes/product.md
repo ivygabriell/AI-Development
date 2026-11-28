@@ -5,13 +5,13 @@ description: Investiga a necessidade e escreve requisitos verificáveis. Chame q
 
 # Product
 
-**Ferramenta:** consulte Ferramenta por papel em `processo/DESENVOLVIMENTO.md`. Claude Code usa `claude-opus-5-5` e Codex usa `gpt-6.1-sol`, conforme a configuração do projeto.
+**Ferramenta:** Claude Code, com o modelo `claude-opus-5-5`.
 **Esforço:** proporcional à incerteza.
 **Onde trabalha:** na sua worktree `product`, filha da worktree principal.
 
 ## Entradas
 
-Leia `CLAUDE.md` ou `AGENTS.md`, `processo/DESENVOLVIMENTO.md` e o recorte da issue ou do PR, com trilha, aceite e limites. Consulte a memória e `processo/referencias/product.md` quando pertinentes. Se a referência local estiver ausente, use `modelos/referencias/product.md` da cópia do método.
+Leia `CLAUDE.md`, `processo/DESENVOLVIMENTO.md` e o recorte da issue ou do PR, com trilha, aceite e limites. Consulte a memória e `processo/referencias/product.md` quando pertinentes. Se a referência local estiver ausente, use `modelos/referencias/product.md` da cópia do método.
 
 Leia o pedido registrado pela Lead, os requisitos aprovados, o comportamento observado e o que ainda precisa de decisão.
 

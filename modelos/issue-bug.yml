@@ -76,7 +76,7 @@ body:
     attributes:
       label: Plano e passo (a Lead preenche; "sem plano" e o motivo, se for o caso)
   - type: input
-    id: ferramenta
+    id: sessao
     attributes:
-      label: Ferramenta (a Lead preenche)
-      description: Claude Code ou Codex e o nome da Builder, como "Backend Builder #31 · login-expira · Codex".
+      label: Sessão (a Lead preenche)
+      description: O nome da Builder, como "Backend Builder #31 · login-expira", e a branch.

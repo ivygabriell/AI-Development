@@ -12,7 +12,7 @@ A memória do projeto é o que a próxima sessão precisa saber para não recome
 | **Estado** | O que está integrado, o que está em andamento, o endereço do repositório, os comandos de teste |
 | **Pendências** | Lista curta e viva, com a decisão que cada uma espera |
 | **Aprendizados** | O que mudou no aceite ou na verificação do projeto após uma regressão |
-| **Tarefas e retrabalho** | Por tarefa: a issue, o especialista (no modo com especialistas), a ferramenta (Claude Code ou Codex), as passagens entre ferramentas, se houve retrabalho e por quê, e o consumo. É a medida dos modos na Fase 9 |
+| **Tarefas e retrabalho** | Por tarefa: a issue, o especialista (no modo com especialistas), as passagens por cota, se houve retrabalho e por quê, e o consumo. É a medida dos modos na Fase 9 |
 | **Referências** | Onde estão a spec, o plano, o painel de tarefas e a referência estudada |
 
 ## O que NÃO guardar
@@ -37,8 +37,8 @@ Decisões da pessoa: ...
 Pendências (em aberto):
 - ...
 
-Tarefas (issue · trilha · especialista · ferramenta · passagens · retrabalho · consumo; a Fase 9 compara as duas ferramentas):
-- #N · Padrão · Backend · Codex · nenhuma · sem retrabalho · consumo da sessão
+Tarefas (issue · trilha · especialista · passagens · retrabalho · consumo):
+- #N · Padrão · Backend · nenhuma · sem retrabalho · consumo da sessão
 
 **Why:** por que esta memória existe.
 **How to apply:** como usar nas próximas sessões.
