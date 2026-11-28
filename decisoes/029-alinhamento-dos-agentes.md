@@ -29,7 +29,7 @@ A pessoa disse que o mais importante é que os agentes não se confundam e fique
    - não se usa o `build auto`: a Builder roda `/agent-skills:build`, uma tarefa por vez, e a Lead entrega a próxima;
    - nada de `AGENTS.md`;
    - nada de segundo modelo;
-   - só a Lead fala com a pessoa e abre sessões, e um subagente pode;
+   - só a Lead fala com a pessoa e abre sessões; um subagente de revisão, pesquisa ou reprodução de bug pode, porque não é uma sessão;
    - a aprovação de um PR é a frase `aprovo #N`;
    - o harness prevalece sobre um passo da skill.
 4. **O verificador cobra o alinhamento:**

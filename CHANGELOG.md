@@ -22,6 +22,20 @@ O método é um plugin do Claude Code ([decisão 030](decisoes/030-metodo-como-p
   - as 27 skills, quem usa cada uma, as 5 personas e os comandos do Addy;
   - as três camadas da política de integração.
 - A [decisão 018](decisoes/018-reduzir-skills-e-plugins.md) fica marcada como substituída na parte do plugin.
+- **Revisão independente** ([decisão 031](decisoes/031-builder-por-issue-e-issues-como-lista.md)), corrigida com a aprovação da pessoa:
+  - **Builder:** uma sessão por issue, aberta pela Lead em sequência. Antes, parte dos arquivos dizia que a mesma Builder seguia o plano.
+  - **Lista de tarefas:** passam a ser as issues, no lugar do `tasks/todo.md`, como manda a `planning-and-task-breakdown` quando há rastreador.
+  - **Projeto gerado:** o `DESENVOLVIMENTO.md` não fala mais em "cópia local".
+  - **README:** diz que o caminho sem plugin serve só para desenvolver o método, e acrescenta o `/plugin update metodo@metodo-de-desenvolvimento`.
+  - **Política de integração:** passa a proteger o `processo/DESENVOLVIMENTO.md` e o `processo/referencias/**`.
+  - **Restos de versões antigas removidos:** "modo com especialistas", "o Frontend transforma", "Builder do tema", "única fonte de regras" e a branch `builder/12-login`.
+  - **Padrões alinhados:**
+    - WCAG 2.2 AA também no Builder;
+    - o lugar dos ADRs declarado no `CLAUDE.md` do projeto;
+    - o `aprovo #N` na Definição de Pronto do Profundo;
+    - os donos das skills coerentes entre as referências.
+  - **Skills do plugin:** a `metodo:consultar` mostra as decisões, e a `/metodo:atualizar-projeto` atualiza a versão nos dois arquivos.
+  - **Decisão 029:** a frase incompleta foi completada.
 - **Divergências corrigidas na passagem a plugin:**
   - os harnesses mandavam ler `processo/referencias/<papel>.md`, que o gerador não criava desde a 17.0.0. Agora o gerador copia as referências junto dos harnesses, e os harnesses dizem como achar a cópia do método pela `metodo:consultar`;
   - o núcleo 02 cita `/metodo:lead`;

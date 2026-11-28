@@ -18,6 +18,8 @@
   - o modelo de PR e o prompt da sessão do método validam o plugin;
   - o plugin do Addy não liga o hook que pré-carrega a `using-agent-skills` (conferido no código instalado), o que mantém a regra "ninguém pré-carrega".
 
+- [x] **Revisão independente**, feita por um agente sem o contexto desta sessão. Ele relatou 20 achados. A pessoa aprovou as correções e deixou a licença para depois, porque não tem impacto agora. As duas escolhas de regra (uma sessão de Builder por issue; as issues como lista de tarefas) estão na [decisão 031](../decisoes/031-builder-por-issue-e-issues-como-lista.md). Cada achado ganhou uma verificação, e foram vistas 28 falhas antes das correções.
+
 **Evidência:**
 - `node scripts/verificar.mjs` verde.
 - `claude plugin validate .` passou. Restam dois avisos que não bloqueiam: o `CLAUDE.md` da raiz não é carregado pelo plugin, o que é de propósito porque ele serve à sessão do método; e falta uma licença, que é decisão da pessoa.

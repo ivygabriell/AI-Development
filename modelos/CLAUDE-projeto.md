@@ -15,7 +15,7 @@ Tudo o que é do processo (regras, requisitos, telas, harnesses, memória, scrip
 - **Consulte o método pelo plugin `metodo`.** A skill `metodo:consultar` dá o caminho da cópia do método instalada pelo plugin: o núcleo em `nucleo/` e os exemplos em `modelos/`. A Lead abre com `/metodo:lead`.
 - **Siga a trilha de impacto da tarefa.** A Lead classifica pelo núcleo 01. Defina o alvo, escreva o teste antes do código quando mudar comportamento ou corrigir bug e registre a evidência prevista.
 - **Use o Agent Skills.** Aplique as skills do ciclo do núcleo 01 nos caminhos e portões deste projeto. Os comandos levam o prefixo `/agent-skills:` (por exemplo, `/agent-skills:build`). Use as personas quando a Lead pedir parecer especializado.
-- **Metas e artefatos do Agent Skills.** A spec fica em `SPEC.md` (ou `SPEC-<mudança>.md`), o plano em `tasks/plan.md` e `tasks/todo.md`, e cada tarefa é uma issue do GitHub. Se houver `CONSTRAINTS.md`, leia-o antes de escrever código; não o enfraqueça para uma mudança passar.
+- **Metas e artefatos do Agent Skills.** A spec fica em `SPEC.md` (ou `SPEC-<mudança>.md`), o plano em `tasks/plan.md`, e cada tarefa é uma issue do GitHub: as issues são a lista de tarefas. Se houver `CONSTRAINTS.md`, leia-o antes de escrever código; não o enfraqueça para uma mudança passar.
 - **Comece lendo a memória** (`processo/memoria-do-projeto.md`) e atualize-a ao fim de cada fase, numa branch, junto com o trabalho da fase.
 - **O método é só leitura.** Nunca altere a cópia do método. Registre aprendizados na memória do projeto e proponha ajustes de processo na Fase 9.
 - **Só o Claude Code.** Todas as sessões rodam no Claude Code com `claude-opus-5-5`; no Orca, use `--agent claude --model claude-opus-5-5`. No Padrão e no Profundo, a revisão independente vem de uma persona do Agent Skills ou de outra sessão. Em passagem por cota, registre commit, branch e ponto de retomada na issue.
@@ -36,7 +36,9 @@ Vale, nesta ordem: a pessoa; este `CLAUDE.md` e o `processo/DESENVOLVIMENTO.md`;
 | A skill diz | Neste projeto vale |
 |---|---|
 | `git-workflow-and-versioning`: apagar a branch depois do merge | A branch integrada fica no GitHub. Nunca use `--delete-branch`; o hook bloqueia. |
-| `/agent-skills:build auto`: rodar o plano inteiro numa sessão | Não se usa. A Builder roda `/agent-skills:build`, uma tarefa por vez, com uma branch e um PR por tarefa. A Lead entrega a próxima. |
+| `planning-and-task-breakdown` e `/agent-skills:build`: escrever a lista em `tasks/todo.md` e marcar a tarefa feita nela | As issues do GitHub são a lista de tarefas, em vez do `tasks/todo.md`, como a própria skill manda quando o projeto usa um rastreador. O PR fecha a tarefa com `Closes #N`. |
+| `documentation-and-adrs`: o ADR em `docs/decisions/` quando o projeto não declara outro lugar | Os ADRs deste projeto ficam em `processo/decisoes/NNN-slug.md`, no modelo da skill (status, data, contexto, decisão, alternativas consideradas e consequências). |
+| `/agent-skills:build auto`: rodar o plano inteiro numa sessão | Não se usa. Cada Builder roda `/agent-skills:build` para uma issue, numa sessão, com uma branch e um PR. A Lead abre a sessão da próxima issue. |
 | `constraint-driven-development`: acrescentar a linha do `CONSTRAINTS.md` no `AGENTS.md` e no `CLAUDE.md` | Só neste `CLAUDE.md`. Não crie `AGENTS.md`: o projeto usa só o Claude Code. |
 | `doubt-driven-development` e `code-review-and-quality`: pedir a segunda opinião de outro modelo | Pule a escalada para outro modelo e registre que pulou. A revisão independente vem das personas e de subagentes com contexto limpo. |
 | `spec-driven-development` e `planning-and-task-breakdown`: confirmar com a pessoa | Quem fala com a pessoa é a Lead. As outras sessões perguntam à Lead. |

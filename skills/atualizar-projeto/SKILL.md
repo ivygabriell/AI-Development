@@ -14,4 +14,4 @@ disable-model-invocation: true
    ```
 
 4. Compare cada arquivo gerado com o do projeto e mostre o diff preparado à pessoa. Os ajustes locais do projeto (CI, caminhos de `processo/aprovacoes.json`, harnesses adaptados) se preservam.
-5. Com a aprovação dela, aplique as mudanças numa branch nova, atualize a linha `Versão do método:` e abra um PR. Nunca sobrescreva sem aprovação nem trabalhe direto na `main`.
+5. Com a aprovação dela, aplique as mudanças numa branch nova, atualize a linha `Versão do método:` no `CLAUDE.md` e no `processo/DESENVOLVIMENTO.md` e abra um PR. Nunca sobrescreva sem aprovação nem trabalhe direto na `main`.

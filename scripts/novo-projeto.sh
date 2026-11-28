@@ -123,7 +123,7 @@ Versão do método: $versao
 Ferramenta: Claude Code (\`claude-opus-5-5\`), em todas as sessões
 Telas: (link do arquivo no Penpot; o registro em processo/telas/ é a fonte; "sem interface" se não houver)
 
-Consulte o núcleo e os modelos na cópia local do método. Este documento registra o que vale neste projeto.
+Consulte o núcleo e os modelos pela skill \`metodo:consultar\`, do plugin \`metodo\`. Este documento registra o que vale neste projeto.
 
 ## Regras que valem aqui
 
@@ -166,7 +166,7 @@ A Lead registra a trilha, o motivo, a verificação e o portão aplicável na is
 
 | | Básico | Padrão | Profundo |
 |---|---|---|---|
-| Sessões | a Lead sozinha | a Lead e uma Builder | a Lead, a Builder e os especialistas do risco |
+| Sessões | a Lead sozinha | a Lead e uma Builder | a Lead, a Builder e os guias e as personas do risco |
 | Testes | antes e depois e CI | TDD, suíte, build e \`CONSTRAINTS.md\` | e caminhos de falha, retomada e recuperação ensaiada |
 | Revisão | verificação focada da Lead | \`code-reviewer\` e \`test-engineer\` (só \`code-reviewer\` até 2 arquivos e menos de 50 linhas) | leque completo com \`security-auditor\` e \`doubt-driven-development\` |
 | Auditoria da Cloudflare | nunca | nunca | só antes da primeira publicação ou em mudança de exposição |
@@ -175,7 +175,7 @@ Não se gasta no Básico: spec, plano, Builder, personas ou auditoria. Não se g
 
 ## Agent Skills
 
-Use o ciclo do núcleo 01, só com o Agent Skills e a \`security-audit\` da Cloudflare. Os artefatos ficam nos caminhos do Addy: a spec em \`SPEC.md\` (ou \`SPEC-<mudança>.md\`), o plano em \`tasks/plan.md\` e a lista em \`tasks/todo.md\`, com uma issue por tarefa, e as metas em \`CONSTRAINTS.md\`. No Claude Code, os comandos levam o prefixo (\`/agent-skills:spec\`, \`/agent-skills:plan\`, \`/agent-skills:build\`, uma tarefa por vez; não se usa o \`build auto\`, que junta o plano numa branch só). A aprovação do plano pela pessoa cobre a integração das tarefas dele. A issue guarda o aceite e a evidência da tarefa. Antes de seguir para a próxima, registre o comando e o resultado da verificação.
+Use o ciclo do núcleo 01, só com o Agent Skills e a \`security-audit\` da Cloudflare. Os artefatos ficam nos caminhos do Addy: a spec em \`SPEC.md\` (ou \`SPEC-<mudança>.md\`), o plano em \`tasks/plan.md\`, com uma issue por tarefa (as issues são a lista de tarefas), e as metas em \`CONSTRAINTS.md\`. No Claude Code, os comandos levam o prefixo (\`/agent-skills:spec\`, \`/agent-skills:plan\`, \`/agent-skills:build\`, uma tarefa por vez; não se usa o \`build auto\`, que junta o plano numa branch só). A aprovação do plano pela pessoa cobre a integração das tarefas dele. A issue guarda o aceite e a evidência da tarefa. Antes de seguir para a próxima, registre o comando e o resultado da verificação.
 
 ## Comandos do projeto
 
@@ -193,7 +193,7 @@ Use o ciclo do núcleo 01, só com o Agent Skills e a \`security-audit\` da Clou
 - Com o Orca: a Lead distribui as tarefas aos agentes (\`orca orchestration worker-start\`); o Orca cria e remove as worktrees, e os scripts acima ficam para quem trabalha sem ele. A Lead segue \`processo/agentes/lead.md\`.
 - Claude Code: toda sessão lê o \`CLAUDE.md\`. No Padrão e no Profundo, a revisão independente vem de uma persona ou de outra sessão. Quando a cota acaba, registre commit, branch e ponto de retomada na issue. Com back e front em tarefas paralelas, aprove o contrato da API antes da construção.
 ${linha_especialistas:+$linha_especialistas
-}- Para trazer este projeto à versão mais nova do método: compare a versão com o CHANGELOG.md da cópia local e proponha os ajustes numa branch.
+}- Para trazer este projeto à versão mais nova do método: atualize o plugin e rode \`/metodo:atualizar-projeto\`, que propõe os ajustes numa branch.
 - Requisitos: \`processo/requisitos.md\` (fichas R-xx com o peso). Com interface, a identidade e todas as telas são aprovadas pela pessoa e registradas em \`processo/telas/\` antes do plano; o código segue a versão registrada.
 - Memória do projeto: \`processo/memoria-do-projeto.md\`.
 

@@ -32,6 +32,7 @@ O Architect decide a estrutura, o contrato e o mapa de riscos antes de construç
 |---|---|
 | `interview-me`, `idea-refine`, `spec-driven-development` | Lead, com o guia do Product |
 | `planning-and-task-breakdown`, `context-engineering`, `constraint-driven-development`, `git-workflow-and-versioning`, `code-review-and-quality` | Lead |
-| `incremental-implementation`, `test-driven-development`, `debugging-and-error-recovery`, `code-simplification`, `frontend-ui-engineering`, `browser-testing-with-devtools`, `accessibility-engineering`, `performance-optimization`, `ci-cd-and-automation`, `shipping-and-launch` | Builder |
+| `incremental-implementation`, `test-driven-development`, `debugging-and-error-recovery`, `code-simplification`, `frontend-ui-engineering`, `browser-testing-with-devtools`, `accessibility-engineering`, `performance-optimization`, `ci-cd-and-automation` | Builder |
+| `shipping-and-launch` | Builder e Lead |
 | `security-audit` | Sessão Auditoria, que a Lead abre |
 | `using-agent-skills` | Ninguém pré-carrega |

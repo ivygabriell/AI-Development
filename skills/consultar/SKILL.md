@@ -15,6 +15,7 @@ A cópia do método instalada pelo plugin está em `${CLAUDE_PLUGIN_ROOT}`. É s
 | Git, GitHub e CI | `${CLAUDE_PLUGIN_ROOT}/nucleo/05-git-github-e-ci.md` |
 | Referência de cada papel | `${CLAUDE_PLUGIN_ROOT}/modelos/referencias/<papel>.md` |
 | Modelos (requisitos, critérios de aceite) | `${CLAUDE_PLUGIN_ROOT}/modelos/` |
+| Por que cada regra mudou | `${CLAUDE_PLUGIN_ROOT}/decisoes/` |
 | Versão e mudanças | `${CLAUDE_PLUGIN_ROOT}/VERSION` e `${CLAUDE_PLUGIN_ROOT}/CHANGELOG.md` |
 
 Vale a ordem do `CLAUDE.md` do projeto: a pessoa, o `CLAUDE.md` e o `processo/DESENVOLVIMENTO.md`, o núcleo, o harness do papel e, por último, a skill.

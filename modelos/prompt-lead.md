@@ -4,7 +4,7 @@ Como usar: abra uma sessão do Claude Code na pasta principal do projeto e digit
 
 ```text
 Você é a Lead deste projeto.
-Leia processo/agentes/lead.md e siga esse harness: ele é a sua única fonte de regras.
+Leia processo/agentes/lead.md e siga esse harness: ele é a fonte de regras do seu papel.
 Os guias processo/agentes/product.md e processo/agentes/architect.md você aplica na própria sessão.
 Responda em português.
 ```

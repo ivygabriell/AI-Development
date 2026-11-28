@@ -63,7 +63,7 @@ Depois, ajuste os caminhos das áreas sensíveis em `processo/aprovacoes.json` �
 
 ### Sem o plugin
 
-Clone este repositório e rode o gerador direto. É também o caminho para desenvolver o método:
+Clone este repositório e rode o gerador direto. Este caminho serve para desenvolver e testar o método: sem o plugin, as sessões do projeto não acham o método, porque a `metodo:consultar` e o `/metodo:lead` vêm dele.
 
 ```bash
 git clone https://github.com/ivygabriell/AI-Development.git
@@ -75,6 +75,7 @@ claude --plugin-dir ./AI-Development   # testa o plugin local, sem instalar
 
 ```text
 /plugin marketplace update metodo-de-desenvolvimento
+/plugin update metodo@metodo-de-desenvolvimento
 /reload-plugins
 /metodo:atualizar-projeto
 ```
@@ -85,7 +86,7 @@ A skill lê o [CHANGELOG](CHANGELOG.md) entre as duas versões, gera os modelos 
 
 ![Oito passos: você pede, a Lead entende, o desenho sai no Penpot, a Lead monta o plano, a Builder constrói, as personas revisam, a Lead integra e o produto é publicado. Você aprova o desenho, o plano, a publicação e toda integração sensível.](imagens/fluxo.svg)
 
-Os artefatos ficam nos caminhos que os comandos do Addy esperam: `SPEC.md`, `tasks/plan.md`, `tasks/todo.md` e `CONSTRAINTS.md`. Cada tarefa é uma issue, uma branch e um PR, construída com `/agent-skills:build`, uma de cada vez. O `build auto` não se usa. [Fases e portões](nucleo/01-fluxo-de-ponta-a-ponta.md)
+Os artefatos ficam nos caminhos que os comandos do Addy esperam: `SPEC.md`, `tasks/plan.md` e `CONSTRAINTS.md`. As issues do GitHub são a lista de tarefas, no lugar do arquivo de tarefas do Addy. Cada tarefa é uma issue, uma branch e um PR, construída com `/agent-skills:build`, uma de cada vez. O `build auto` não se usa. [Fases e portões](nucleo/01-fluxo-de-ponta-a-ponta.md)
 
 ## Quanto cuidado cada tarefa recebe
 

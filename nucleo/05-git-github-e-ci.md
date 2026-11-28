@@ -91,7 +91,7 @@ O método mantém a raiz do projeto limpa (decisão 016). Tudo o que ele cria fi
 README.md  CLAUDE.md               (o CLAUDE.md é curto e importa processo/)
 SPEC.md  SPEC-<mudança>.md        (a spec, pelo spec-driven-development)
 CONSTRAINTS.md                    (as metas de qualidade, pelo constraint-driven-development)
-tasks/                            (plan.md e todo.md, pelo planning-and-task-breakdown)
+tasks/                            (plan.md, pelo planning-and-task-breakdown; as tarefas são issues)
 .github/                          (CI, formulários de issue e modelo de PR)
 processo/                         (DESENVOLVIMENTO.md, memoria-do-projeto.md, requisitos.md, contrato-api.md, seguranca.md, decisoes/, telas/, agentes/, referencias/, scripts/...)
 src/ ...                          (o código)
