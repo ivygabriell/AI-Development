@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Prepara um projeto novo com os modelos do método.
-# Uso: scripts/novo-projeto.sh <pasta-do-projeto> [--especialistas]
+# Uso: scripts/novo-projeto.sh <pasta-do-projeto>
 #   <pasta-do-projeto>  pasta que já existe (de preferência um repositório Git novo)
 #   Todas as sessões rodam no Claude Code (decisão 024).
-#   --especialistas     modo com agentes especialistas: copia os harnesses para processo/agentes/
+#   Os harnesses dos papéis vão sempre para processo/agentes/ (decisão 029).
 # Copia: formulários de tarefa e de bug (com o config.yml que desliga a issue em branco), modelo de PR, CI,
 # a política de integração (processo/aprovacoes.json, o script, os hooks, .claude/settings.json e o workflow), scripts de worktree, e cria CLAUDE.md,
 # processo/DESENVOLVIMENTO.md e processo/memoria-do-projeto.md carimbados com a versão do método. Nunca sobrescreve arquivos existentes.
@@ -11,23 +11,15 @@
 set -euo pipefail
 
 raiz="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-uso="Uso: scripts/novo-projeto.sh <pasta-do-projeto> [--especialistas]"
+uso="Uso: scripts/novo-projeto.sh <pasta-do-projeto>"
 
 if [[ $# -lt 1 ]]; then
   echo "$uso" >&2
   exit 1
 fi
 
-# As opções podem vir em qualquer posição. O único argumento posicional é a pasta.
-especialistas=0
-restantes=()
-for arg in "$@"; do
-  if [[ "$arg" == "--especialistas" ]]; then
-    especialistas=1
-  else
-    restantes+=("$arg")
-  fi
-done
+# O único argumento é a pasta. Qualquer outro, inclusive opções antigas, mostra o uso.
+restantes=("$@")
 if [[ ${#restantes[@]} -ne 1 ]]; then
   echo "$uso" >&2
   exit 1
@@ -61,7 +53,7 @@ copias=(
   "modelos/ci-politica.yml|.github/workflows/politica.yml"
 )
 gerados=("processo/DESENVOLVIMENTO.md" "processo/telas")
-[[ $especialistas -eq 1 ]] && gerados+=("processo/agentes")
+gerados+=("processo/agentes")
 
 # Antes de escrever qualquer coisa, garante que nada será sobrescrito
 conflitos=()
@@ -86,14 +78,12 @@ for item in "${copias[@]}"; do
 done
 chmod +x "$alvo/processo/scripts/nova-tarefa.sh" "$alvo/processo/scripts/remover-tarefa.sh"
 
-# Modo com agentes especialistas (decisão 008): os harnesses vão para processo/agentes/, sem o modelo
-if [[ $especialistas -eq 1 ]]; then
-  mkdir -p "$alvo/processo/agentes"
-  for h in "$raiz"/modelos/agentes/*.md; do
-    [[ "$(basename "$h")" == _* ]] && continue
-    cp "$h" "$alvo/processo/agentes/"
-  done
-fi
+# Os harnesses dos papéis (decisão 029): a única fonte de instrução de cada sessão, sem o modelo
+mkdir -p "$alvo/processo/agentes"
+for h in "$raiz"/modelos/agentes/*.md; do
+  [[ "$(basename "$h")" == _* ]] && continue
+  cp "$h" "$alvo/processo/agentes/"
+done
 
 # CLAUDE.md do projeto: toda sessão já nasce com o contexto
 if [[ -e "$alvo/CLAUDE.md" ]]; then
@@ -111,17 +101,14 @@ else
   cp "$raiz/modelos/claude-settings.json" "$alvo/.claude/settings.json"
 fi
 
-linha_especialistas=""
-if [[ $especialistas -eq 1 ]]; then
-  linha_especialistas="- Com agentes especialistas: cada agente lê primeiro o seu harness em \`processo/agentes/\` e atua dentro dele. A Lead abre todas as sessões, especialistas e Builders, e nenhuma sessão abre outra. No Orca, mantenha o padrão Settings → Orchestration → Nested worker depth = 1."
-fi
+linha_especialistas="- Harnesses: cada sessão lê primeiro o seu harness em \`processo/agentes/\` (lead, designer, builder; product e architect são guias da Lead) e atua dentro dele. A Lead abre todas as sessões, e nenhuma sessão abre outra. No Orca, mantenha o padrão Settings → Orchestration → Nested worker depth = 1."
 
 
 mkdir -p "$alvo/processo/telas"
 cat > "$alvo/processo/telas/README.md" <<'DOC'
 # Telas aprovadas
 
-O registro das telas aprovadas pela pessoa (decisões 015 e 023 do método). É a fonte do desenho: o código segue só o que está aqui. A cada aprovação, o Designer (sem o modo com especialistas, a Lead) acrescenta, num PR: uma captura por tela e estado (`R-NN-nome-estado.png`), a data e onde está o original, e atualiza `tokens.json` e o catálogo `design-system.md`. Toda mudança de tela começa no desenho e neste registro, antes do código. Projeto sem interface: escreva "sem interface" nesta linha e deixe a pasta assim.
+O registro das telas aprovadas pela pessoa (decisões 015 e 023 do método). É a fonte do desenho: o código segue só o que está aqui. A cada aprovação, o Designer acrescenta, num PR: uma captura por tela e estado (`R-NN-nome-estado.png`), a data e onde está o original, e atualiza `tokens.json` e o catálogo `design-system.md`. Toda mudança de tela começa no desenho e neste registro, antes do código. Projeto sem interface: escreva "sem interface" nesta linha e deixe a pasta assim.
 
 | Tela | Requisitos | Estados | Aprovada em | Onde está o original |
 |---|---|---|---|---|
@@ -146,7 +133,7 @@ Consulte o núcleo e os modelos na cópia local do método. Este documento regis
 
 ## Sessões
 
-Todas as sessões rodam no Claude Code com \`claude-opus-5-5\`: a Lead, os especialistas, as Builders e os revisores. No Orca: \`--agent claude --model claude-opus-5-5\`. Quando a cota acaba no meio de uma tarefa, a sessão faz commit, envia a branch e comenta na issue onde parou; a Lead abre outra sessão na mesma branch.
+Todas as sessões rodam no Claude Code com \`claude-opus-5-5\`: a Lead, o Designer, as Builders e os revisores. No Orca: \`--agent claude --model claude-opus-5-5\`. Quando a cota acaba no meio de uma tarefa, a sessão faz commit, envia a branch e comenta na issue onde parou; a Lead abre outra sessão na mesma branch.
 
 ## Aprovações
 
@@ -185,7 +172,7 @@ Não se gasta no Básico: spec, plano, Builder, personas ou auditoria. Não se g
 
 ## Agent Skills
 
-Use o ciclo do núcleo 01, só com o Agent Skills e a \`security-audit\` da Cloudflare. Os artefatos ficam nos caminhos do Addy: a spec em \`SPEC.md\` (ou \`SPEC-<mudança>.md\`), o plano em \`tasks/plan.md\` e a lista em \`tasks/todo.md\`, com uma issue por tarefa, e as metas em \`CONSTRAINTS.md\`. No Claude Code, os comandos levam o prefixo (\`/agent-skills:spec\`, \`/agent-skills:plan\`, \`/agent-skills:build auto\`). A aprovação do plano pela pessoa cobre a integração das tarefas dele. A issue guarda o aceite e a evidência da tarefa. Antes de seguir para a próxima, registre o comando e o resultado da verificação.
+Use o ciclo do núcleo 01, só com o Agent Skills e a \`security-audit\` da Cloudflare. Os artefatos ficam nos caminhos do Addy: a spec em \`SPEC.md\` (ou \`SPEC-<mudança>.md\`), o plano em \`tasks/plan.md\` e a lista em \`tasks/todo.md\`, com uma issue por tarefa, e as metas em \`CONSTRAINTS.md\`. No Claude Code, os comandos levam o prefixo (\`/agent-skills:spec\`, \`/agent-skills:plan\`, \`/agent-skills:build\`, uma tarefa por vez; não se usa o \`build auto\`, que junta o plano numa branch só). A aprovação do plano pela pessoa cobre a integração das tarefas dele. A issue guarda o aceite e a evidência da tarefa. Antes de seguir para a próxima, registre o comando e o resultado da verificação.
 
 ## Comandos do projeto
 
@@ -200,7 +187,7 @@ Use o ciclo do núcleo 01, só com o Agent Skills e a \`security-audit\` da Clou
 
 - Tarefas: issues com o formulário de tarefa (\`.github/ISSUE_TEMPLATE/tarefa.yml\`). Bugs: o formulário de bug (\`.github/ISSUE_TEMPLATE/bug.yml\`) e o "Ciclo de um bug" do método.
 - Worktrees: \`processo/scripts/nova-tarefa.sh <tipo> <slug>\` e \`processo/scripts/remover-tarefa.sh <tipo> <slug>\`.
-- Com o Orca: a Lead distribui as tarefas aos agentes (\`orca orchestration worker-start\`); o Orca cria e remove as worktrees, e os scripts acima ficam para quem trabalha sem ele. Prompt: \`modelos/prompt-lead-orca.md\` do método.
+- Com o Orca: a Lead distribui as tarefas aos agentes (\`orca orchestration worker-start\`); o Orca cria e remove as worktrees, e os scripts acima ficam para quem trabalha sem ele. A Lead segue \`processo/agentes/lead.md\`.
 - Claude Code: toda sessão lê o \`CLAUDE.md\`. No Padrão e no Profundo, a revisão independente vem de uma persona ou de outra sessão. Quando a cota acaba, registre commit, branch e ponto de retomada na issue. Com back e front em tarefas paralelas, aprove o contrato da API antes da construção.
 ${linha_especialistas:+$linha_especialistas
 }- Para trazer este projeto à versão mais nova do método: compare a versão com o CHANGELOG.md da cópia local e proponha os ajustes numa branch.

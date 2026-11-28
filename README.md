@@ -95,7 +95,7 @@ Os arquivos em `modelos/agentes/` seguem a anatomia das personas do Addy: identi
 
 | Onde | Como o método usa |
 |---|---|
-| **Skills e comandos** | As skills do plugin, chamadas pela descrição ou pelos comandos com prefixo (`/agent-skills:spec`, `/agent-skills:plan`, `/agent-skills:build auto`, `/agent-skills:ship`). |
+| **Skills e comandos** | As skills do plugin, chamadas pela descrição ou pelos comandos com prefixo (`/agent-skills:spec`, `/agent-skills:plan`, `/agent-skills:build`, `/agent-skills:ship`). Sem o `build auto`, que junta o plano numa branch só. |
 | **Revisão** | As personas `code-reviewer`, `test-engineer`, `security-auditor`, `accessibility-auditor` e `web-performance-auditor`, chamadas pela Lead, com contexto limpo. |
 | **Segurança** | `security-and-hardening` e `security-auditor` no mapa de riscos e nas revisões de PR. A auditoria completa usa a [`security-audit` da Cloudflare](https://github.com/cloudflare/security-audit-skill), com escopo e aprovação próprios. |
 
@@ -121,7 +121,7 @@ Em projeto novo, feche requisitos, desenho e spec. Em projeto existente, comece 
    ```
 
 4. Todas as sessões rodam no Claude Code, com `claude-opus-5-5` ([decisão 024](decisoes/024-so-claude-code.md)). O gerador cria o `CLAUDE.md` do projeto e a **política de integração**: `processo/aprovacoes.json`, os hooks em `.claude/settings.json` e o check "Política de integração" no CI. Com eles, a Lead só integra o que a regra permite, e o que precisa de você só passa quando você escreve `aprovo #N` na sessão dela ([decisão 027](decisoes/027-politica-de-integracao.md)). Ajuste os caminhos das áreas sensíveis à stack no primeiro PR.
-5. Se escolher [Orca](https://github.com/stablyai/orca) com agentes especialistas, passe `--especialistas` e mantenha o padrão **Nested worker depth = 1**: a Lead abre todas as sessões. O gerador copia os harnesses para `processo/agentes/`. A Lead ativa os papéis conforme a entrega.
+5. O gerador copia os harnesses para `processo/agentes/` em todo projeto: são a única fonte de regras de cada sessão, e o `CLAUDE.md` do projeto diz o que vale quando uma skill do Addy diz outra coisa ([decisão 029](decisoes/029-alinhamento-dos-agentes.md)). Se usar o [Orca](https://github.com/stablyai/orca), mantenha o padrão **Nested worker depth = 1**: a Lead abre todas as sessões.
 6. Em projetos com interface, o Designer desenha no [Penpot](https://penpot.app/) pelo [servidor MCP oficial](https://help.penpot.app/mcp/). Conecte o MCP no Claude Code como a página do Penpot ensina, deixe a aba do arquivo aberta com o plugin conectado e registre o link do arquivo na linha `Telas:` do `processo/DESENVOLVIMENTO.md`. O registro em `processo/telas/` continua sendo a fonte que a Builder segue.
 7. Faça o primeiro commit e push após autorização. Confira CI, proteção da `main` quando disponível e a [Fase 0](nucleo/01-fluxo-de-ponta-a-ponta.md#fase-0--descobrir-a-intenção). O primeiro PR da stack ajusta os comandos e o CI do projeto.
 

@@ -77,6 +77,7 @@ const OBRIGATORIOS = [
   'decisoes/026-matriz-de-verificacao-e-aprovacao.md',
   'decisoes/027-politica-de-integracao.md',
   'decisoes/028-agentes-enxutos-e-penpot.md',
+  'decisoes/029-alinhamento-dos-agentes.md',
   'fontes.json',
   'scripts/atualizar-fontes.mjs',
   'decisoes/007-back-com-codex-e-front-com-claude.md',
@@ -152,14 +153,12 @@ const integracao = (fluxo.split('## Integração direta')[1] || '').split('\n## 
 for (const termo of ['Básico', 'Padrão', 'Profundo', '**Bloqueada:**', '**Aguarda aprovação:**', '**Integração direta:**', 'autorização de publicação antes do merge'])
   checar(`fluxo: integração direta cobre ${termo}`, integracao.includes(termo));
 checar('agentes/lead: confere o SHA e os gatilhos antes de integrar', ['gatilhos', 'resumo por marco', '--match-head-commit'].every((termo) => lead.includes(termo)));
-for (const p of ['modelos/prompt-lead.md', 'modelos/prompt-lead-orca.md']) checar(`${p}: usa critérios, gatilhos e SHA verificado`, ['gatilho', 'resumo por marco', '--match-head-commit'].every((termo) => ler(p).includes(termo)));
 checar('modelo de PR: campo "Gatilhos de aprovação"', ler('modelos/pull_request_template.md').includes('Gatilhos de aprovação:'));
 checar('modelo de PR: registra commit e decisão de integração', ['Commit verificado:', 'Decisão de integração:'].every((termo) => ler('modelos/pull_request_template.md').includes(termo)));
 const sessoesTxt = ler('nucleo/02-sessoes-e-papeis.md');
 checar('sessões: o merge segue os gatilhos (Orca e sessões divididas)', ((sessoesTxt.split('## Ciclo de uma tarefa')[1] || '').split('\n## ')[0]).includes('gatilho') && ((sessoesTxt.split('## Com o Orca')[1] || '').split('\n### ')[0]).includes('gatilho'));
 checar('fluxo: Fase 7 pede a auditoria de segurança antes da primeira publicação, em qualquer modo', ((fluxo.split('## Fase 7')[1] || '').split('## Fase 8')[0]).includes('security-audit'));
 checar('fluxo: Fase 2 modela riscos com security-and-hardening', ((fluxo.split('## Fase 2')[1] || '').split('## Fase 3')[0]).includes('security-and-hardening') && ((fluxo.split('## Fase 2')[1] || '').split('## Fase 3')[0]).includes('mapa de riscos'));
-checar('prompt da Lead do Orca: auditoria de segurança antes da primeira publicação', ler('modelos/prompt-lead-orca.md').includes('security-and-hardening'));
 
 const sessoes = ler('nucleo/02-sessoes-e-papeis.md');
 for (const termo of ['## Quando dividir', '## Quando NÃO dividir', 'Lead', 'Builder', '## Modos de falha'])
@@ -171,11 +170,6 @@ checar('fluxo: Orca como modo de execução na Fase 3', (fluxo.split('## Fase 3'
 checar('fluxo: Fase 9 consulta as conversas do Orca', (fluxo.split('## Fase 9')[1] || '').includes('orca search'));
 checar('git/GitHub/CI: worktrees pelo Orca', ler('nucleo/05-git-github-e-ci.md').includes('orca worktree create'));
 const promptCoord = ler('modelos/prompt-lead-orca.md');
-for (const termo of ['gate-create', 'autorização aplicável', 'critérios de aceite', 'arquivos permitidos'])
-  checar(`prompt da Lead do Orca: ${termo}`, promptCoord.includes(termo));
-// Decisão 013: cada agente usa a ferramenta do seu papel (tabela do DESENVOLVIMENTO.md)
-for (const termo of ['--agent claude --model claude-opus-5-5', 'contrato da API', 'retrabalho', 'passagem'])
-  checar(`prompt da Lead do Orca: Claude Code e passagens (${termo})`, promptCoord.includes(termo));
 checar('prompt da Lead do Orca: não diz que a Lead é sempre Claude', !/sempre Claude/i.test(promptCoord));
 const secaoFerramentas = (sessoes.split('### Claude Code e passagens')[1] || '').split('\n### ')[0];
 for (const termo of ['--agent claude --model claude-opus-5-5', 'contrato da API', 'cota', 'comenta na issue onde parou', 'mesma branch', 'revisão independente'])
@@ -256,9 +250,8 @@ checar('sessões: nome da Builder (Builder #<issue> · <resumo>) e a issue como 
 const subsecaoEsp = (sessoes.split('### Com agentes especialistas')[1] || '').split('\n## ')[0];
 for (const termo of ['processo/agentes/', 'Nested worker depth = 1', 'um nível', 'guia que a Lead aplica', 'Limite de sessões', 'filha da worktree principal'])
   checar(`sessões: com agentes especialistas (${termo})`, subsecaoEsp.includes(termo));
-checar('fluxo: modo com agentes especialistas na Fase 3', (fluxo.split('## Fase 3')[1] || '').split('## Fase 4')[0].includes('especialistas'));
-checar('prompt da Lead do Orca: aponta para o harness da Lead no modo com especialistas', promptCoord.includes('lead.md'));
-for (const termo of ['modelos/agentes/', '--especialistas', 'Nested worker depth'])
+checar('fluxo: a Fase 3 diz que toda sessão segue o seu harness', (fluxo.split('## Fase 3')[1] || '').split('## Fase 4')[0].includes('harness'));
+for (const termo of ['modelos/agentes/', 'Nested worker depth'])
   checar(`README: modo com agentes especialistas (${termo})`, readme.includes(termo));
 
 const testes = ler('nucleo/03-skills-e-testes.md');
@@ -317,14 +310,13 @@ checar('ciclo de um bug: a Lead não passa um bug à frente do que a pessoa prio
 for (const id of ['impacto', 'arquivos_permitidos', 'arquivos_proibidos'])
   checar(`issue de bug: campo ${id} que a Lead preenche antes de entregar`, bugForm.includes(`id: ${id}\n`));
 checar('ciclo de um bug: a Lead completa a issue antes de entregar à Builder', cicloBug.includes('arquivos permitidos e proibidos') && cicloBug.toLowerCase().includes('antes de entregar'));
-checar('prompt da Builder: bug fora do escopo vira issue nova', ler('modelos/prompt-builder.md').includes('fora do escopo'));
 checar('CLAUDE.md do projeto: bug fora do escopo vira issue nova', ler('modelos/CLAUDE-projeto.md').includes('fora do escopo'));
 checar('agentes/lead: faz a triagem dos bugs', ler('modelos/agentes/lead.md').includes('triagem dos bugs'));
 checar('decisão 014: aceita sem caso real', ler('decisoes/014-fluxo-de-correcao-de-bugs.md').includes('sem caso real'));
 // Revisão final (Codex) da 4.0.0: o que ainda contradizia a decisão 013
 checar('agentes/lead: merge sem gatilho não vai mais à pessoa (parte 8)', !ler('modelos/agentes/lead.md').includes('sempre por um portão: merge,'));
 checar('CLAUDE.md do projeto: integrar PR sem gatilho não pede confirmação', !ler('modelos/CLAUDE-projeto.md').includes('push, abrir ou integrar PR, deploy') && ler('modelos/CLAUDE-projeto.md').includes('gatilho'));
-for (const p of ['modelos/agentes/architect.md', 'modelos/prompt-lead-orca.md'])
+for (const p of ['modelos/agentes/architect.md'])
   checar(`${p}: mudança aditiva no contrato fica com a Lead; a que quebra, com a pessoa`, ler(p).includes('aditiva') && ler(p).includes('quebra'));
 checar('README: aponta para a decisão de usar só o Claude Code', readme.includes('decisoes/024-so-claude-code.md'));
 const issueReq = ler('modelos/issue-tarefa.yml').split('  - type:');
@@ -332,7 +324,6 @@ for (const id of ['impacto'])
   checar(`issue: campo ${id} obrigatório`, issueReq.some((b) => b.includes(`id: ${id}\n`) && b.includes('required: true')));
 checar('issue: plano pode ficar em branco', issueReq.some((b) => b.includes('id: plano\n') && !b.includes('required: true')));
 checar('issue: dependências podem ser registradas', issueReq.some((b) => b.includes('id: dependencias\n')));
-checar('prompt da Lead: a issue leva o plano e o passo', ler('modelos/prompt-lead.md').includes('plano e passo'));
 checar('fluxo: a Fase 3 diz que todas as sessões rodam no Claude Code', (fluxo.split('## Fase 3')[1] || '').split('## Fase 4')[0].includes('Todas as sessões rodam no Claude Code'));
 checar('README: a Lead abre na ferramenta da linha Lead: do projeto', !ler('README.md').includes('num agente Claude Code: ela distribui'));
 const FRASES_RUINS = ['Architect de agentes', '### Security e dados', 'Da Security', 'a Lead ou a Lead', 'o Architect, dona', '**Contrato da API:** dona', '9. **Security:**'];
@@ -359,8 +350,6 @@ for (const p of ['modelos/CLAUDE-projeto.md'])
   checar(`${p}: nenhuma tela codada sem estar aprovada em processo/telas/; mudança de desenho vem antes do código`, ler(p).includes('processo/telas/') && ler(p).includes('antes do código'));
 checar('decisão 015: aceita sem caso real', ler('decisoes/015-requisitos-e-telas-antes-do-codigo.md').includes('sem caso real'));
 // Revisão do Codex da 5.0.0
-for (const p of ['modelos/prompt-lead.md', 'modelos/prompt-lead-orca.md', 'modelos/prompt-builder.md'])
-  checar(`${p}: requisitos e telas aprovadas (decisão 015)`, ler(p).includes('processo/requisitos.md') && ler(p).includes('processo/telas/'));
 checar('sessões: a especificação da tarefa leva os requisitos e as telas', (sessoes.split('**Ciclo de uma tarefa:**')[1] || '').slice(0, 600).includes('requisitos (R-xx)'));
 checar('fluxo: o portão da Fase 2 só exige identidade e telas com interface', /\(com interface\)/.test((fase2.split('- **Portão:**')[1] || '').split('\n')[0]));
 checar('sessões: o Builder entra em tarefa de construção (API, interface, CI)', /\| Builder \|.*\| em tarefa de construção/.test(sessoes));
@@ -417,10 +406,6 @@ checar('ci-node.yml: todos os passos de Node dependem da stack definida', passos
 const prTemplate = ler('modelos/pull_request_template.md');
 for (const termo of ['Impacto e motivo:', '## Aceite e evidências', '## Validação da Lead'])
   checar(`modelo de PR: ${termo}`, prTemplate.includes(termo));
-const promptTrab = ler('modelos/prompt-builder.md');
-checar('prompt da Builder exige TDD e proíbe merge', promptTrab.includes('TDD: escreva o teste primeiro') && /NÃO faça merge/.test(promptTrab));
-const promptInt = ler('modelos/prompt-lead.md');
-checar('prompt da Lead exige o navegador', /navegador/i.test(promptInt));
 
 // 3b) Os scripts funcionam de verdade (em repositórios temporários)
 {
@@ -490,14 +475,10 @@ checar('prompt da Lead exige o navegador', /navegador/i.test(promptInt));
     checar('016: o CLAUDE.md do projeto importa @processo/ e diz que a raiz é do código', claude016.includes('@processo/DESENVOLVIMENTO.md') && claude016.includes('@processo/memoria-do-projeto.md') && claude016.includes('a raiz é do código'));
     const segunda = rodar(alvo);
     checar('016: segunda execução recusa e cita processo/DESENVOLVIMENTO.md sem sobrescrever', segunda.status !== 0 && segunda.stderr.includes('processo/DESENVOLVIMENTO.md'), segunda.stderr);
-    const alvo_esp016 = join(base, 'projeto-016-especialistas');
-    mkdirSync(alvo_esp016);
-    rodar(alvo_esp016, '--especialistas');
-    checar('016: --especialistas põe os harnesses em processo/agentes/', existsSync(join(alvo_esp016, 'processo/agentes/lead.md')));
     const dev = existsSync(join(alvo, 'processo/DESENVOLVIMENTO.md')) ? readFileSync(join(alvo, 'processo/DESENVOLVIMENTO.md'), 'utf8') : '';
     checar('novo-projeto.sh carimba a versão do método', dev.includes(`Versão do método: ${versao}`));
     checar('novo-projeto.sh ensina o fluxo por impacto no documento gerado', ['## Impacto da tarefa', 'Básico', 'Padrão', 'Profundo'].every((termo) => dev.includes(termo)) && !dev.includes('Cenários aplicados'));
-    checar('novo-projeto.sh registra Agent Skills, spec e plano no projeto gerado (caminhos do Addy)', ['## Agent Skills', 'SPEC.md', 'tasks/plan.md', 'tasks/todo.md', 'CONSTRAINTS.md', '/agent-skills:build auto'].every((termo) => dev.includes(termo)));
+    checar('novo-projeto.sh registra Agent Skills, spec e plano no projeto gerado (caminhos do Addy, sem build auto)', ['## Agent Skills', 'SPEC.md', 'tasks/plan.md', 'tasks/todo.md', 'CONSTRAINTS.md', '/agent-skills:build'].every((termo) => dev.includes(termo)) && dev.split('\n').every((l) => !l.includes('build auto') || /não|sem/.test(l)));
     checar('026: o projeto gerado traz Quanto verificar, as áreas sensíveis e o que vale como aprovação', ['## Quanto verificar', 'Áreas sensíveis', 'O que vale como aprovação'].every((t) => dev.includes(t)));
     checar('novo-projeto.sh registra integração por trilha e commit', ['## Integração direta', '--match-head-commit', 'autorização de publicação'].every((termo) => dev.includes(termo)));
     checar('novo-projeto.sh: DESENVOLVIMENTO.md explica o modo Orca', dev.includes('Orca'));
@@ -521,7 +502,7 @@ checar('prompt da Lead exige o navegador', /navegador/i.test(promptInt));
     checar('novo-projeto.sh: CLAUDE.md importa o DESENVOLVIMENTO.md e a memória', claudeProj.includes('@processo/DESENVOLVIMENTO.md') && claudeProj.includes('@processo/memoria-do-projeto.md'));
     checar('novo-projeto.sh: o projeto consulta a cópia local do método', claudeProj.includes('cópia local de AI Development') && dev.includes('Cópia local do método:'));
     checar('novo-projeto.sh: CLAUDE.md explica o modo Orca e a atualização do projeto', claudeProj.includes('Orca') && claudeProj.includes('CHANGELOG.md'));
-    checar('novo-projeto.sh: CLAUDE.md usa só o Claude Code (--agent claude)', claudeProj.includes('--agent claude') && !/codex|AGENTS\.md|Ferramenta por papel/i.test(claudeProj));
+    checar('novo-projeto.sh: CLAUDE.md usa só o Claude Code (--agent claude)', claudeProj.includes('--agent claude') && !/codex|Ferramenta por papel/i.test(claudeProj) && !(claudeProj.split('## Quando uma skill do Addy diz outra coisa')[0]).includes('AGENTS.md'));
     checar('novo-projeto.sh: CLAUDE.md sem marcadores nem caminhos de pasta', claudeProj.length > 0 && !claudeProj.includes('{{') && !claudeProj.includes(RAIZ));
     const alvo_com_claude = join(base, 'projeto-com-claude');
     mkdirSync(alvo_com_claude);
@@ -533,28 +514,21 @@ checar('prompt da Lead exige o navegador', /navegador/i.test(promptInt));
     writeFileSync(join(alvo_com_agents, 'AGENTS.md'), 'meu agents\n');
     const com_agents = rodar(alvo_com_agents);
     checar('novo-projeto.sh com AGENTS.md existente conclui e não o altera', com_agents.status === 0 && readFileSync(join(alvo_com_agents, 'AGENTS.md'), 'utf8') === 'meu agents\n' && existsSync(join(alvo_com_agents, 'CLAUDE.md')), com_agents.stderr);
-    // Modo com agentes especialistas (decisão 008): só com --especialistas o projeto recebe os harnesses em processo/agentes/
-    checar('novo-projeto.sh sem --especialistas não cria processo/agentes/', !existsSync(join(alvo, 'processo/agentes')));
+    // Decisão 029: os harnesses valem sempre; o gerador os copia em todo projeto
+    const copiados = existsSync(join(alvo, 'processo/agentes')) ? readdirSync(join(alvo, 'processo/agentes')).sort() : [];
+    checar('029: todo projeto recebe os 5 harnesses, sem o modelo', JSON.stringify(copiados) === JSON.stringify(HARNESSES.map((n) => `${n}.md`).sort()), copiados.join(', '));
+    for (const nome of HARNESSES)
+      checar(`029: processo/agentes/${nome}.md igual ao do método`, copiados.includes(`${nome}.md`) && readFileSync(join(alvo, 'processo/agentes', `${nome}.md`), 'utf8') === ler(`modelos/agentes/${nome}.md`));
     checar('novo-projeto.sh: CLAUDE.md cita os harnesses em processo/agentes/', claudeProj.includes('processo/agentes/'));
     checar('novo-projeto.sh: memória anota o consumo por tarefa', memProj.includes('consumo'));
-    const alvo_esp = join(base, 'projeto-especialistas');
+    const alvo_esp = join(base, 'projeto-opcao-velha');
     mkdirSync(alvo_esp);
     const esp = rodar(alvo_esp, '--especialistas');
-    checar('novo-projeto.sh com --especialistas conclui', esp.status === 0, esp.stderr);
-    const copiados = existsSync(join(alvo_esp, 'processo/agentes')) ? readdirSync(join(alvo_esp, 'processo/agentes')).sort() : [];
-    checar('novo-projeto.sh com --especialistas copia os 5 harnesses, sem o modelo', JSON.stringify(copiados) === JSON.stringify(HARNESSES.map((n) => `${n}.md`).sort()), copiados.join(', '));
-    for (const nome of HARNESSES)
-      checar(`novo-projeto.sh com --especialistas: processo/agentes/${nome}.md igual ao do método`, copiados.includes(`${nome}.md`) && readFileSync(join(alvo_esp, 'processo/agentes', `${nome}.md`), 'utf8') === ler(`modelos/agentes/${nome}.md`));
-    const devEsp = existsSync(join(alvo_esp, 'processo/DESENVOLVIMENTO.md')) ? readFileSync(join(alvo_esp, 'processo/DESENVOLVIMENTO.md'), 'utf8') : '';
-    checar('novo-projeto.sh com --especialistas: DESENVOLVIMENTO.md cita processo/agentes/ e o Nested worker depth', devEsp.includes('processo/agentes/') && devEsp.includes('Nested worker depth'));
-    const alvo_esp_antes = join(base, 'projeto-opcao-antes');
-    mkdirSync(alvo_esp_antes);
-    const espAntes = rodar('--especialistas', alvo_esp_antes);
-    checar('novo-projeto.sh aceita --especialistas antes da pasta', espAntes.status === 0 && existsSync(join(alvo_esp_antes, 'processo/agentes/lead.md')), espAntes.stderr);
+    checar('029: o gerador recusa a antiga opção --especialistas sem criar nada', esp.status !== 0 && esp.stderr.includes('Uso:') && readdirSync(alvo_esp).length === 0, esp.stderr);
     const alvo_com_agentes = join(base, 'projeto-com-docs-agentes');
     mkdirSync(join(alvo_com_agentes, 'processo/agentes'), { recursive: true });
-    const conf = rodar(alvo_com_agentes, '--especialistas');
-    checar('novo-projeto.sh --especialistas com processo/agentes/ existente recusa sem alterar nada', conf.status !== 0 && conf.stderr.includes('processo/agentes') && !existsSync(join(alvo_com_agentes, 'CLAUDE.md')), conf.stderr);
+    const conf = rodar(alvo_com_agentes);
+    checar('novo-projeto.sh com processo/agentes/ existente recusa sem alterar nada', conf.status !== 0 && conf.stderr.includes('processo/agentes') && !existsSync(join(alvo_com_agentes, 'CLAUDE.md')), conf.stderr);
     try {
       accessSync(join(alvo, 'processo/scripts/nova-tarefa.sh'), constants.X_OK);
       checar('novo-projeto.sh mantém os scripts executáveis', true);
@@ -579,8 +553,6 @@ checar('prompt da Lead exige o navegador', /navegador/i.test(promptInt));
 
 checar('Builder: recebe os needs_validation de infraestrutura da auditoria', ler('modelos/agentes/builder.md').includes('needs_validation'));
 checar('Designer: usa o roteiro de estudo de referência', ler('modelos/agentes/designer.md').includes('04-referencias-e-engenharia-reversa.md'));
-for (const prompt of ['modelos/prompt-lead.md', 'modelos/prompt-builder.md'])
-  checar(prompt + ': roda no Claude Code', ler(prompt).includes('Claude Code') && !/codex/i.test(ler(prompt)));
 
 // 4) Consistência geral
 const arquivosTexto = [...todosMd(), ...['modelos/issue-tarefa.yml', 'modelos/issue-bug.yml', 'modelos/ci-node.yml', '.github/workflows/verificar.yml'].map((a) => join(RAIZ, a))].filter(existsSync);
@@ -633,7 +605,7 @@ const textoVivo = vivos.map(([, t]) => t).join('\n');
 const skillsFora = SKILLS_ADDY.filter((sk) => !textoVivo.includes(`\`${sk}\``));
 checar('023: as 25 skills de ciclo do Addy têm lugar no método', skillsFora.length === 0, skillsFora.join(', '));
 checar('023: o ciclo diz para não pré-carregar using-agent-skills', fluxo023.includes('using-agent-skills') && fluxo023.includes('pré-carregue'));
-for (const termo of ['SPEC.md', 'SPEC-<mudança>.md', 'tasks/plan.md', 'tasks/todo.md', 'CONSTRAINTS.md', '/agent-skills:build auto'])
+for (const termo of ['SPEC.md', 'SPEC-<mudança>.md', 'tasks/plan.md', 'tasks/todo.md', 'CONSTRAINTS.md', '/agent-skills:build'])
   checar(`023: o núcleo 01 usa o artefato do Addy ${termo}`, fluxo023.includes(termo));
 const caminhosVelhos = vivos.filter(([, t]) => /processo\/(specs|planos)\b/.test(t)).map(([n]) => n);
 checar('023: sem processo/specs nem processo/planos fora do histórico', caminhosVelhos.length === 0, caminhosVelhos.join(', '));
@@ -866,7 +838,6 @@ checar('028: VERSION é 16.0.0 ou maior', Number(versao.split('.')[0]) >= 16, ve
 const limiteVelho = vivos.filter(([, t]) => /9 sessões|até 3 agentes|no máximo 3 agentes|1 Lead e 2 Builders/.test(t)).map(([n]) => n);
 checar('028: nenhum limite antigo de sessões fora do histórico', limiteVelho.length === 0, limiteVelho.join(', '));
 checar('028: a Lead abre uma Builder por padrão e a segunda só com fatias independentes', lead.includes('uma Builder por padrão') && lead.includes('fatias independentes') && lead.includes('4 sessões'));
-checar('028: o prompt da Lead no Orca segue o mesmo limite', ler('modelos/prompt-lead-orca.md').includes('uma Builder por padrão') && ler('modelos/prompt-lead-orca.md').includes('4 sessões'));
 checar('028: a Builder pega a próxima tarefa do plano depois do PR', ler('modelos/agentes/builder.md').includes('próxima tarefa'));
 
 // 16.0.0: o Builder tem o mapa de cenários e a auditoria das skills do Addy para construir
@@ -895,6 +866,25 @@ checar('028: a Builder pega a próxima tarefa do plano depois do PR', ler('model
   for (const sk of ['api-and-interface-design', 'source-driven-development', 'documentation-and-adrs', 'doubt-driven-development', 'deprecation-and-migration', 'security-and-hardening', 'observability-and-instrumentation'])
     checar(`agentes/architect: usa a skill ${sk}`, arq.includes(`\`${sk}\``));
   for (const sk of [...SKILLS_ADDY, 'using-agent-skills', 'security-audit']) checar(`referências do Architect: classifica a skill ${sk}`, refArq.includes(`\`${sk}\``));
+}
+
+// Decisão 029: alinhamento. Uma fonte de instrução por papel e a precedência sobre as skills
+{
+  const claudeProjModelo = ler('modelos/CLAUDE-projeto.md');
+  const prec = (claudeProjModelo.split('## Quando uma skill do Addy diz outra coisa')[1] || '').split('\n## ')[0];
+  checar('029: o CLAUDE.md do projeto tem a tabela de precedência sobre as skills', prec.length > 0);
+  for (const termo of ['git-workflow-and-versioning', '--delete-branch', 'constraint-driven-development', 'AGENTS.md', 'outro modelo', 'doubt-driven-development', 'code-review-and-quality', '/agent-skills:build auto', 'harness', 'núcleo'])
+    checar(`029: a precedência cobre "${termo}"`, prec.includes(termo));
+  const buildAuto = vivos.flatMap(([n, t]) => t.split('\n').map((l, i) => (l.includes('build auto') && !/não|sem/i.test(l) ? `${n}:${i + 1}` : null)).filter(Boolean));
+  checar('029: nenhum arquivo recomenda o /agent-skills:build auto', buildAuto.length === 0, buildAuto.slice(0, 5).join(', '));
+  for (const [prompt, papel] of [['modelos/prompt-lead.md', 'lead'], ['modelos/prompt-lead-orca.md', 'lead'], ['modelos/prompt-builder.md', 'builder']]) {
+    const t = ler(prompt);
+    const bloco = (t.match(/```text\n([\s\S]*?)\n```/) || [, ''])[1];
+    checar(`029: ${prompt} só aponta para o harness (sem repetir regras)`, bloco.includes(`processo/agentes/${papel}.md`) && bloco.split('\n').length <= 12, `${bloco.split('\n').length} linhas`);
+  }
+  checar('029: a Lead pula a segunda opinião de outro modelo', lead.includes('outro modelo'));
+  checar('029: o README não fala mais em --especialistas', !readme.includes('--especialistas'));
+  checar('029: VERSION é 17.0.0 ou maior', Number(versao.split('.')[0]) >= 17, versao);
 }
 // Resultado
 if (falhas.length) {

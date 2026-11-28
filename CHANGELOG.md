@@ -2,6 +2,21 @@
 
 Segue [versionamento semântico](https://semver.org/lang/pt-BR/): **maior** quando a estrutura ou uma regra do núcleo muda de forma incompatível, **menor** quando entra conteúdo novo (cenário, lição, modelo), **correção** para ajustes de texto. Cada versão grande ou média ganha uma tag Git (`v2.0.0`).
 
+## 17.0.0 (2026-11-28)
+
+Os agentes alinhados: uma fonte de regra por papel e o que vale quando uma skill do Addy diz outra coisa. [Decisão 029](decisoes/029-alinhamento-dos-agentes.md)
+
+- **Harnesses sempre:** o gerador instala os harnesses em todo projeto, e a opção `--especialistas` sai. Os prompts manuais só apontam para o harness.
+- **O `CLAUDE.md` do projeto** ganha a ordem de precedência (pessoa, `CLAUDE.md` e `DESENVOLVIMENTO.md`, núcleo, harness, skill) e a tabela "Quando uma skill do Addy diz outra coisa":
+  - a branch não se apaga;
+  - não se usa o `build auto`;
+  - nada de `AGENTS.md` nem de segundo modelo;
+  - só a Lead fala com a pessoa e abre sessões;
+  - a aprovação de um PR é o `aprovo #N`;
+  - o harness prevalece sobre a skill.
+- **Sem o `/agent-skills:build auto`:** a Builder roda `/agent-skills:build`, uma tarefa por vez, com um PR por tarefa, e a Lead entrega a próxima.
+- **O verificador passa a acusar:** a tabela incompleta, um arquivo que recomende o `build auto`, um prompt que repita regras do harness e um projeto sem os harnesses.
+
 ## 16.1.0 (2026-11-28)
 
 O Architect passa a se apoiar em conceitos consagrados de arquitetura e de modelagem de ameaças, como a Lead e o Product. [Plano e fontes](planos/2026-11-28-architect-fundamentado.md)
