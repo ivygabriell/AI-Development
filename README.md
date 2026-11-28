@@ -91,7 +91,7 @@ sequenceDiagram
 | [**Security**](modelos/agentes/security.md) | Fronteira sensível, vulnerabilidade ou auditoria autorizada | Alcance, evidência, gravidade e correções |
 | [**Ops**](modelos/agentes/ops.md) | CI, publicação, recuperação ou incidente | Verificações, plano de operação e portão |
 
-Os arquivos em `modelos/agentes/` usam missão e gatilho no cabeçalho, seguidos por entradas, abordagem, verificação, formato da resposta, regras e composição. Cada papel seleciona as skills pertinentes. Todas as sessões rodam no Claude Code, com `claude-opus-5-5`. [Modelo de harness](modelos/agentes/_modelo-harness.md) · [Sessões e papéis](nucleo/02-sessoes-e-papeis.md) · [Decisão de usar só o Claude Code](decisoes/024-so-claude-code.md)
+Os arquivos em `modelos/agentes/` seguem a anatomia das personas do Addy: identidade, abordagem em passos, modelo de resposta, regras numeradas e composição ([decisão 025](decisoes/025-agentes-como-personas.md)). Backend, Frontend e Ops são personas que constroem; os outros produzem requisitos, contrato, telas ou o parecer de segurança. Cada papel seleciona as skills pertinentes. Todas as sessões rodam no Claude Code, com `claude-opus-5-5`. [Modelo de harness](modelos/agentes/_modelo-harness.md) · [Sessões e papéis](nucleo/02-sessoes-e-papeis.md) · [Decisão de usar só o Claude Code](decisoes/024-so-claude-code.md)
 
 ### Agent Skills
 
