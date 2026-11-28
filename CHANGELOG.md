@@ -2,6 +2,18 @@
 
 Segue [versionamento semântico](https://semver.org/lang/pt-BR/): **maior** quando a estrutura ou uma regra do núcleo muda de forma incompatível, **menor** quando entra conteúdo novo (cenário, lição, modelo), **correção** para ajustes de texto. Cada versão grande ou média ganha uma tag Git (`v2.0.0`).
 
+## 17.2.0 (2026-11-28)
+
+O Product passa a se apoiar só nas fontes do Addy. É o segundo passo do [plano](planos/2026-11-28-fundamentos-do-addy.md).
+
+- **Saem:** os quatro riscos (Cagan), a árvore de oportunidades (Torres), as necessidades do GOV.UK, o INVEST e o Dado, Quando, Então.
+- **Fontes dos conceitos:** as próprias skills de definição do Addy (`interview-me`, `idea-refine`, `spec-driven-development` e a régua de tamanho da `planning-and-task-breakdown`) e os capítulos 7 (objetivo, sinais e métricas) e 4 (engenharia para todos) do *Software Engineering at Google*.
+- **Divergências resolvidas:**
+  - o aceite passa a ser critério de sucesso específico e testável, como na `spec-driven-development`;
+  - o "pequeno" passa a ser o tamanho de tarefa da `planning-and-task-breakdown`;
+  - o refinamento passa a ser só a `idea-refine`.
+- **O modelo de requisitos** troca o aceite em cenário por critérios de sucesso e o maior risco por premissas. O verificador barra fonte de fora também na referência do Product.
+
 ## 17.1.0 (2026-11-28)
 
 A Lead passa a se apoiar só nas fontes em que o Agent Skills se apoia. É o primeiro passo do [plano](planos/2026-11-28-fundamentos-do-addy.md) que refaz os fundamentos de cada agente.

@@ -20,7 +20,7 @@ A pessoa perguntou se as fontes dos agentes eram as que o Addy cita, e pediu que
 ## Tarefas
 
 - [x] **Lead.** Fontes trocadas pelos capítulos 5, 6, 2 e 24 do livro, o guia de práticas e a DORA. Saem as decisões tipo 1 e 2, o Tech Lead de Larson, a qualidade interna de Fowler e os capítulos do SRE. Lista de fontes aprovadas em `fontes.json` e a verificação.
-- [ ] **Product.**
+- [x] **Product.** Saem os quatro riscos (Cagan), a árvore de oportunidades (Torres), o GOV.UK, o INVEST e o Dado, Quando, Então. Entram a `interview-me`, a `idea-refine`, a `spec-driven-development` e a `planning-and-task-breakdown` como fontes dos conceitos, e os capítulos 7 (objetivo, sinais e métricas) e 4 (engenharia para todos) do livro. O modelo de requisitos troca o aceite em cenário por critérios de sucesso testáveis e o maior risco por premissas.
 - [ ] **Architect.**
 - [ ] **Designer.**
 - [ ] **Builder.**
