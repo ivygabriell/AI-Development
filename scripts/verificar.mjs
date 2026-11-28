@@ -854,18 +854,21 @@ checar('028: a Builder pega a próxima tarefa do plano depois do PR', ler('model
     checar(`agentes/builder: aplica "${termo}"`, bld.includes(termo));
 }
 
-// 16.1.0: o Architect fundamentado (ADR, Hyrum, AIP-180, monólito primeiro, C4, modelagem de ameaças)
+// 17.3.0: o Architect fundamentado só nas fontes do Addy (as skills de interface, ADR, depreciação e segurança e o livro do Google)
 {
   const refArq = ler('modelos/referencias/architect.md');
   const arq = ler('modelos/agentes/architect.md');
-  for (const url of ['https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions', 'https://www.hyrumslaw.com/', 'https://google.aip.dev/180', 'https://martinfowler.com/bliki/MonolithFirst.html', 'https://c4model.com/', 'https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html'])
+  for (const url of ['https://abseil.io/resources/swe-book/html/ch01.html', 'https://abseil.io/resources/swe-book/html/ch16.html', 'https://www.hyrumslaw.com/', 'skills/api-and-interface-design/SKILL.md', 'skills/documentation-and-adrs/SKILL.md', 'skills/deprecation-and-migration/SKILL.md', 'skills/security-and-hardening/SKILL.md'])
     checar(`referências do Architect: cita ${url}`, refArq.includes(url));
-  for (const termo of ['ADR', 'substituído', 'lei de Hyrum', 'compatibilidade de fonte', 'de rede', 'semântica', 'monólito', 'C4', 'contêineres', 'quatro perguntas', 'fluxo de dados', 'STRIDE', 'risco residual', 'processo/decisoes/', 'processo/arquitetura.md'])
+  for (const termo of ['sustentável', 'trade-offs', 'mais simples', 'lei de Hyrum', 'regra da versão única', 'contrato primeiro', 'erros consistentes', 'acrescentar', 'fronteiras de confiança', 'ativos', 'STRIDE', 'casos de abuso', 'risco residual', 'Alternativas consideradas', 'Data', 'substituída', 'processo/decisoes/', 'como removeríamos'])
     checar(`agentes/architect: aplica o conceito "${termo}"`, arq.includes(termo));
+  checar('agentes/architect: sem conceitos de fora das fontes do Addy', !/Nygard|AIP-180|\bC4\b|monólito|Monolith|compatibilidade de fonte|contêineres|arquitetura\.md/.test(arq + refArq));
   checar('agentes/architect: tem a tabela de desculpas e respostas', arq.includes('## Desculpas comuns') && /\| Desculpa \| Resposta \|/.test(arq));
   for (const sk of ['api-and-interface-design', 'source-driven-development', 'documentation-and-adrs', 'doubt-driven-development', 'deprecation-and-migration', 'security-and-hardening', 'observability-and-instrumentation'])
     checar(`agentes/architect: usa a skill ${sk}`, arq.includes(`\`${sk}\``));
   for (const sk of [...SKILLS_ADDY, 'using-agent-skills', 'security-audit']) checar(`referências do Architect: classifica a skill ${sk}`, refArq.includes(`\`${sk}\``));
+  const semArq = vivos.filter(([, t]) => /processo\/arquitetura\.md/.test(t)).map(([n]) => n);
+  checar('Architect: sem o processo/arquitetura.md do C4 (a estrutura fica no SPEC.md)', semArq.length === 0, semArq.join(', '));
 }
 
 // Decisão 029: alinhamento. Uma fonte de instrução por papel e a precedência sobre as skills
@@ -892,7 +895,7 @@ checar('028: a Builder pega a próxima tarefa do plano depois do PR', ler('model
   const aprovadas = (fontes.conceitos || []).map((c) => c.prefixo);
   checar('fontes.json: lista as fontes de conceitos aprovadas, com o motivo', aprovadas.length >= 5 && (fontes.conceitos || []).every((c) => c.prefixo?.startsWith('https://') && c.por));
   checar('fontes.json: o livro Software Engineering at Google e o guia de práticas estão entre as fontes', aprovadas.some((a) => a.includes('abseil.io/resources/swe-book')) && aprovadas.some((a) => a.includes('google.github.io/eng-practices')));
-  const REVISTOS = ['lead', 'product'];
+  const REVISTOS = ['lead', 'product', 'architect'];
   for (const papel of REVISTOS) {
     const texto = ler(`modelos/referencias/${papel}.md`);
     const fora = [...texto.matchAll(/\]\((https?:\/\/[^)\s]+)\)/g)].map(([, u]) => u).filter((u) => !aprovadas.some((a) => u.startsWith(a)));

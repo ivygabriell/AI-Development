@@ -93,7 +93,7 @@ SPEC.md  SPEC-<mudança>.md        (a spec, pelo spec-driven-development)
 CONSTRAINTS.md                    (as metas de qualidade, pelo constraint-driven-development)
 tasks/                            (plan.md e todo.md, pelo planning-and-task-breakdown)
 .github/                          (CI, formulários de issue e modelo de PR)
-processo/                         (DESENVOLVIMENTO.md, memoria-do-projeto.md, requisitos.md, arquitetura.md, contrato-api.md, seguranca.md, decisoes/, telas/, agentes/, referencias/, scripts/...)
+processo/                         (DESENVOLVIMENTO.md, memoria-do-projeto.md, requisitos.md, contrato-api.md, seguranca.md, decisoes/, telas/, agentes/, referencias/, scripts/...)
 src/ ...                          (o código)
 ```
 
