@@ -2,6 +2,21 @@
 
 Segue [versionamento semântico](https://semver.org/lang/pt-BR/): **maior** quando a estrutura ou uma regra do núcleo muda de forma incompatível, **menor** quando entra conteúdo novo (cenário, lição, modelo), **correção** para ajustes de texto. Cada versão grande ou média ganha uma tag Git (`v2.0.0`).
 
+## 15.2.0 (2026-11-28)
+
+O Product passa a se apoiar em conceitos consagrados de produto, como a Lead. [Plano e fontes](planos/2026-11-28-product-fundamentado.md)
+
+- A referência do Product reúne as fontes lidas: os quatro riscos de Marty Cagan, a árvore de oportunidades de Teresa Torres, as necessidades de quem usa do GOV.UK, o INVEST de Bill Wake e o Dado, Quando, Então de Martin Fowler.
+- A auditoria das skills do Product está na mesma referência: entram `interview-me`, `idea-refine` e `spec-driven-development`, e as outras ficam com o papel dono.
+- O harness ganha:
+  - a necessidade antes da solução, com o teste da solução disfarçada;
+  - os quatro riscos por requisito;
+  - o INVEST;
+  - o aceite em cenários Dado, Quando, Então;
+  - a separação entre o confirmado e a hipótese;
+  - a tabela de desculpas comuns.
+- O modelo de requisitos ganha a linha de necessidade, o maior risco e o aceite em cenário.
+
 ## 15.1.0 (2026-11-28)
 
 As duas fontes de skills passam a se atualizar por um PR automático.
