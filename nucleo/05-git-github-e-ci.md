@@ -7,7 +7,7 @@ A infraestrutura que sustenta o método: branches, Pull Requests, verificação 
 ## Branches e commits
 
 - **Nunca** commite direto na `main`. Uma mudança, uma branch, a partir da `main` atualizada: `git switch main && git pull --ff-only && git switch -c fix/menu-mobile`.
-- Nome: `feat/` (funcionalidade), `fix/` (correção), `chore/` (configuração e manutenção) ou `docs/` (documentação) + *slug* em minúsculas com hifens.
+- Nome: `feat/` (funcionalidade), `fix/` (correção), `chore/` (configuração e manutenção) ou `docs/` (documentação) + *slug* em minúsculas com hifens. A exceção é a Builder aberta no Orca: o Orca tira a branch do `--name` da worktree, e ela sai `builder/<N>-<slug>`.
 - Commits em **Conventional Commits** (`feat: ...`, `fix: ...`, `chore: ...`, `docs: ...`), pequenos, com a mensagem dizendo o porquê. Se o projeto exige atribuição de coautoria, mantenha o trailer padrão em todos.
 - Envie a branch **antes** de integrar: `git push -u origin fix/menu-mobile`.
 - **Branches curtas e PRs pequenos**, como em `git-workflow-and-versioning`: a branch vive de 1 a 3 dias, e o PR fica perto de ~100 linhas. Acima de ~1000 linhas, divida pelo roteiro de `code-review-and-quality`. A única diferença em relação ao Addy é que a branch integrada não se apaga: ela fica no GitHub como histórico ([decisão 003](../decisoes/003-branches-integradas-ficam-no-github.md)).
@@ -91,7 +91,7 @@ O método mantém a raiz do projeto limpa (decisão 016). Tudo o que ele cria fi
 README.md  CLAUDE.md               (o CLAUDE.md é curto e importa processo/)
 SPEC.md  SPEC-<mudança>.md        (a spec, pelo spec-driven-development)
 CONSTRAINTS.md                    (as metas de qualidade, pelo constraint-driven-development)
-tasks/                            (plan.md e todo.md, pelo planning-and-task-breakdown)
+tasks/                            (plan.md, pelo planning-and-task-breakdown; as tarefas são issues)
 .github/                          (CI, formulários de issue e modelo de PR)
 processo/                         (DESENVOLVIMENTO.md, memoria-do-projeto.md, requisitos.md, contrato-api.md, seguranca.md, decisoes/, telas/, agentes/, referencias/, scripts/...)
 src/ ...                          (o código)

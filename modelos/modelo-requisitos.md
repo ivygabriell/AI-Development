@@ -1,6 +1,6 @@
 # Modelo de requisitos
 
-Gabarito para `processo/requisitos.md` (Fase 2, antes da identidade, das telas e da spec). Quem escreve é o Product, no papel de engenheiro de requisitos ou PO; sem o modo com especialistas, a Lead. Um requisito é **descrito**, não desenhado: a tela vem depois, ligada a ele. A pessoa aprova a lista, os pesos e a ordem.
+Gabarito para `processo/requisitos.md` (Fase 2, antes da identidade, das telas e da spec). Quem escreve é a Lead, com o guia do Product, no papel de engenheiro de requisitos ou PO. Um requisito é **descrito**, não desenhado: a tela vem depois, ligada a ele. A pessoa aprova a lista, os pesos e a ordem.
 
 ## Como escrever bem
 

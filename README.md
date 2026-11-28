@@ -1,61 +1,163 @@
 # AI Development
 
-**Um método para construir software com o Claude Code.** Você diz o que quer. A Lead organiza o trabalho, os agentes constroem em tarefas pequenas, e você aprova só o que tem impacto grande.
+**Um método de desenvolvimento para o Claude Code, distribuído como plugin.** Você diz o que quer. A Lead organiza o trabalho, os agentes constroem em tarefas pequenas, com teste primeiro e um PR por tarefa, e você aprova só o que tem impacto grande.
 
-As práticas vêm de duas fontes: o [Agent Skills](https://github.com/addyosmani/agent-skills), do Addy Osmani, e a [`security-audit`](https://github.com/cloudflare/security-audit-skill), da Cloudflare ([decisão 023](decisoes/023-addy-e-cloudflare-como-fontes.md)). Tudo roda no Claude Code ([decisão 024](decisoes/024-so-claude-code.md)).
+O plugin `metodo` prepara o projeto, abre a Lead e instala as duas únicas fontes de skills do método, nas versões que ele fixa: o [Agent Skills](https://github.com/addyosmani/agent-skills), do Addy Osmani, e a [`security-audit`](https://github.com/cloudflare/security-audit-skill), da Cloudflare ([decisão 023](decisoes/023-addy-e-cloudflare-como-fontes.md)). Tudo roda no Claude Code ([decisão 024](decisoes/024-so-claude-code.md)).
 
-[Como funciona](#como-funciona) · [Quem faz o quê](#quem-faz-o-quê) · [Quem aprova o quê](#quem-aprova-o-quê) · [Começar um projeto](#adotar-em-um-projeto-novo)
+[Instalar](#adotar-em-um-projeto-novo) · [Como funciona](#como-funciona) · [Quem faz o quê](#quem-faz-o-quê) · [Skills usadas](#skills-usadas) · [Quem aprova o quê](#quem-aprova-o-quê)
+
+## Adotar em um projeto novo
+
+**Requisitos:** Claude Code, Git, Node.js e GitHub CLI (`gh`) autenticado.
+
+### 1. Instale o plugin
+
+No Claude Code:
+
+```text
+/plugin marketplace add ivygabriell/AI-Development
+/plugin install metodo@metodo-de-desenvolvimento
+/reload-plugins
+```
+
+Ou no terminal: `claude plugin marketplace add ivygabriell/AI-Development` e `claude plugin install metodo@metodo-de-desenvolvimento`. Como funcionam plugins e marketplaces: [documentação do Claude Code](https://code.claude.com/docs/en/plugins).
+
+O `metodo` declara as duas fontes como dependências, então a instalação traz três plugins ([decisão 030](decisoes/030-metodo-como-plugin.md)):
+
+| Plugin | Repositório | Versão fixada | O que traz |
+|---|---|---|---|
+| `metodo` | [ivygabriell/AI-Development](https://github.com/ivygabriell/AI-Development) | a do [VERSION](VERSION) | As skills do método e a cópia do núcleo, dos modelos e do gerador |
+| `agent-skills` | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | `e997ac5` (0.6.18) | 26 skills, 5 personas e os comandos `/agent-skills:*` |
+| `security-audit` | [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | `c1c8a8c` | A skill `security-audit`, da auditoria completa de segurança |
+
+Os SHAs ficam em [`fontes.json`](fontes.json) e no [marketplace](.claude-plugin/marketplace.json). Toda segunda-feira, a rotina `atualizar-fontes` abre um PR quando o Addy ou a Cloudflare mudam. Se você já tinha o Agent Skills pelo marketplace do Addy, desinstale-o (`/plugin uninstall agent-skills@addy-agent-skills`) para não ter dois plugins `agent-skills`.
+
+### 2. Prepare o projeto e abra a Lead
+
+Numa sessão do Claude Code dentro do repositório Git do produto:
+
+```text
+/metodo:novo-projeto .
+/metodo:lead quero construir ...
+```
+
+| Skill do plugin | Quem chama | O que faz |
+|---|---|---|
+| [`/metodo:novo-projeto`](skills/novo-projeto/SKILL.md) | Você | Roda o gerador [`scripts/novo-projeto.sh`](scripts/novo-projeto.sh), que nunca sobrescreve um arquivo existente |
+| [`/metodo:lead`](skills/lead/SKILL.md) | Você | Abre a sessão como Lead, pelo harness `processo/agentes/lead.md` |
+| [`/metodo:atualizar-projeto`](skills/atualizar-projeto/SKILL.md) | Você | Compara a versão do projeto com a do plugin e propõe a atualização numa branch |
+| [`metodo:consultar`](skills/consultar/SKILL.md) | As sessões, sozinhas | Dá o caminho do núcleo e dos modelos instalados pelo plugin |
+
+O gerador cria no projeto:
+
+| Arquivo | Para quê |
+|---|---|
+| `CLAUDE.md` | Regras das sessões, a ordem de precedência e a tabela "Quando uma skill do Addy diz outra coisa" |
+| `processo/DESENVOLVIMENTO.md`, `processo/memoria-do-projeto.md`, `processo/requisitos.md`, `processo/telas/` | Trilhas, portões, memória, requisitos e o registro das telas |
+| `processo/agentes/` e `processo/referencias/` | Os harnesses de cada papel e as referências deles, copiados de [`modelos/agentes/`](modelos/agentes/) e [`modelos/referencias/`](modelos/referencias/) ([decisão 029](decisoes/029-alinhamento-dos-agentes.md)) |
+| `processo/aprovacoes.json`, `processo/scripts/politica-de-integracao.mjs`, `processo/hooks/`, `.claude/settings.json` | A política de integração e os hooks que a fazem valer ([decisão 027](decisoes/027-politica-de-integracao.md)) |
+| `.github/workflows/ci.yml`, `.github/workflows/politica.yml`, `.github/ISSUE_TEMPLATE/`, `.github/pull_request_template.md` | CI, o check "Política de integração", os formulários de tarefa e de bug e o modelo de PR |
+| `processo/scripts/nova-tarefa.sh`, `processo/scripts/remover-tarefa.sh` | Uma worktree por tarefa |
+
+Depois, ajuste os caminhos das áreas sensíveis em `processo/aprovacoes.json` à sua stack. Com interface, conecte o [Penpot](https://penpot.app/) pelo [servidor MCP oficial](https://help.penpot.app/mcp/) e anote o arquivo na linha `Telas:` do `processo/DESENVOLVIMENTO.md`. Se usar o [Orca](https://github.com/stablyai/orca), mantenha **Nested worker depth = 1**: só a Lead abre sessões.
+
+### Sem o plugin
+
+Clone este repositório e rode o gerador direto. Este caminho serve para desenvolver e testar o método: sem o plugin, as sessões do projeto não acham o método, porque a `metodo:consultar` e o `/metodo:lead` vêm dele.
+
+```bash
+git clone https://github.com/ivygabriell/AI-Development.git
+AI-Development/scripts/novo-projeto.sh /caminho/do/projeto
+claude --plugin-dir ./AI-Development   # testa o plugin local, sem instalar
+```
+
+### Atualizar um projeto que já usa o método
+
+```text
+/plugin marketplace update metodo-de-desenvolvimento
+/plugin update metodo@metodo-de-desenvolvimento
+/reload-plugins
+/metodo:atualizar-projeto
+```
+
+A skill lê o [CHANGELOG](CHANGELOG.md) entre as duas versões, gera os modelos numa pasta temporária, mostra o diff preparado e aplica numa branch só o que você aprovar, preservando os ajustes locais.
 
 ## Como funciona
 
 ![Oito passos: você pede, a Lead entende, o desenho sai no Penpot, a Lead monta o plano, a Builder constrói, as personas revisam, a Lead integra e o produto é publicado. Você aprova o desenho, o plano, a publicação e toda integração sensível.](imagens/fluxo.svg)
 
-Você conversa só com a Lead. Ela faz as perguntas, fecha o que vai ser construído e divide em tarefas pequenas, uma issue para cada. A Builder constrói uma tarefa por vez, com o teste primeiro e um PR por tarefa. [Fases e portões em detalhe](nucleo/01-fluxo-de-ponta-a-ponta.md)
+Os artefatos ficam nos caminhos que os comandos do Addy esperam: `SPEC.md`, `tasks/plan.md` e `CONSTRAINTS.md`. As issues do GitHub são a lista de tarefas, no lugar do arquivo de tarefas do Addy. Cada tarefa é uma issue, uma branch e um PR, construída com `/agent-skills:build`, uma de cada vez. O `build auto` não se usa. [Fases e portões](nucleo/01-fluxo-de-ponta-a-ponta.md)
 
 ## Quanto cuidado cada tarefa recebe
 
 ![Três trilhas: Básico para ajuste local que volta com git revert, Padrão para comportamento novo sem área sensível e Profundo para área sensível ou o que é difícil de desfazer.](imagens/trilhas.svg)
 
-Uma tarefa simples não paga o custo de uma tarefa arriscada. [Quanto verificar em cada trilha](nucleo/01-fluxo-de-ponta-a-ponta.md#quanto-verificar)
+A trilha define quantos testes, revisões e personas a tarefa recebe. [Quanto verificar](nucleo/01-fluxo-de-ponta-a-ponta.md#quanto-verificar)
 
 ## Quem faz o quê
 
 ![A Lead fala com você e abre as sessões: Designer, Builder e Auditoria, e chama as personas de revisão. Nenhuma sessão abre outra.](imagens/equipe.svg)
 
-| Papel | O que faz |
-|---|---|
-| [**Lead**](modelos/agentes/lead.md) | Conversa com você, escolhe a trilha, monta o plano, revisa e integra |
-| [**Product**](modelos/agentes/product.md) e [**Architect**](modelos/agentes/architect.md) | Guias que a Lead aplica: requisitos e aceite; contrato da API, decisões e riscos |
-| [**Designer**](modelos/agentes/designer.md) | Identidade e telas no [Penpot](https://penpot.app/), registradas em `processo/telas/` |
-| [**Builder**](modelos/agentes/builder.md) | Constrói cada tarefa do plano: API e dados, interface, CI e publicação |
-| **Auditoria** | A `security-audit` da Cloudflare, antes da primeira publicação |
-| **Revisão** | As [personas do Agent Skills](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/docs/agents.md), que a Lead chama para revisar cada PR |
+| Papel | Tipo | Harness e referência | Fundamentos |
+|---|---|---|---|
+| **Lead** | Sessão principal | [harness](modelos/agentes/lead.md) · [referência](modelos/referencias/lead.md) | *Software Engineering at Google* (cap. 2, 5, 6 e 24), eng-practices do Google, DORA |
+| **Product** | Guia que a Lead aplica | [harness](modelos/agentes/product.md) · [referência](modelos/referencias/product.md) | `interview-me`, `idea-refine`, `spec-driven-development`, cap. 4 e 7 do livro |
+| **Architect** | Guia que a Lead aplica | [harness](modelos/agentes/architect.md) · [referência](modelos/referencias/architect.md) | Lei de Hyrum, regra da versão única, ADR da `documentation-and-adrs`, STRIDE |
+| **Designer** | Sessão | [harness](modelos/agentes/designer.md) · [referência](modelos/referencias/designer.md) | WCAG 2.2 AA, padrões ARIA (APG) do W3C, tokens e componentes do Penpot |
+| **Builder** | Sessão, uma por issue, aberta pela Lead em sequência ([decisão 031](decisoes/031-builder-por-issue-e-issues-como-lista.md)) | [harness](modelos/agentes/builder.md) · [referência](modelos/referencias/builder.md) | Cap. 9, 11, 12, 13 e 23 do livro: testes, dublês, CI e revisão |
+| **Auditoria** | Sessão, antes de publicar | [núcleo 03](nucleo/03-skills-e-testes.md#revisão-de-segurança) | `security-audit` da Cloudflare |
 
-Cada papel tem um arquivo em `modelos/agentes/` com o que recebe, como trabalha e o que entrega. [Sessões e papéis](nucleo/02-sessoes-e-papeis.md)
+Cada harness segue a anatomia das personas do Addy: identidade, abordagem em passos, modelo de resposta, regras e composição. No máximo 4 sessões ao mesmo tempo. [Sessões e papéis](nucleo/02-sessoes-e-papeis.md)
+
+## Skills usadas
+
+Todas as skills vêm das duas fontes. Cada papel carrega só as suas, e a referência de cada papel diz quando usa cada uma.
+
+| Fase | Skill | Quem usa |
+|---|---|---|
+| Meta | `using-agent-skills` | Ninguém pré-carrega |
+| Definir | `interview-me`, `idea-refine`, `spec-driven-development` | Lead, com o guia do Product |
+| Definir | `constraint-driven-development` | Lead e Builder |
+| Planejar | `planning-and-task-breakdown` | Lead |
+| Construir | `incremental-implementation`, `test-driven-development` | Builder (a Lead no Básico) |
+| Construir | `context-engineering` | Lead e Builder |
+| Construir | `source-driven-development`, `api-and-interface-design` | Architect e Builder |
+| Construir | `doubt-driven-development` | Lead, Architect e Builder |
+| Construir | `frontend-ui-engineering` | Designer e Builder |
+| Verificar | `browser-testing-with-devtools`, `debugging-and-error-recovery` | Builder e Lead |
+| Revisar | `code-review-and-quality` | Lead (revisão) e Builder (autorrevisão) |
+| Revisar | `code-simplification`, `performance-optimization` | Builder |
+| Revisar | `security-and-hardening` | Architect (mapa de riscos) e Builder |
+| Revisar | `accessibility-engineering` | Designer e Builder |
+| Entregar | `git-workflow-and-versioning`, `shipping-and-launch` | Lead e Builder |
+| Entregar | `ci-cd-and-automation` | Builder |
+| Entregar | `deprecation-and-migration`, `observability-and-instrumentation` | Architect e Builder |
+| Entregar | `documentation-and-adrs` | Lead, Architect e Builder |
+| Auditar | `security-audit` (Cloudflare) | Sessão Auditoria, na Fase 7 |
+
+**Personas de revisão**, que a Lead chama com contexto limpo ([detalhes](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/docs/agents.md)):
+
+| Persona | Quando |
+|---|---|
+| `code-reviewer` | Padrão e Profundo; sozinha no Padrão com até 2 arquivos e menos de 50 linhas |
+| `test-engineer` | Padrão e Profundo |
+| `security-auditor` | Profundo e todo PR que toca área sensível |
+| `accessibility-auditor` | Quando a mudança mexe em interação, formulário ou navegação (`/agent-skills:a11y`) |
+| `web-performance-auditor` | Quando uma meta de desempenho está em risco (`/agent-skills:webperf`) |
+
+**Comandos do Addy** (com o prefixo `/agent-skills:`): `spec`, `plan`, `build` (uma tarefa por vez, nunca `build auto`), `test`, `review`, `constraints`, `code-simplify`, `ship`, `a11y` e `webperf`. A `security-audit` não tem comando: a Lead a pede em linguagem natural, com o escopo que você aprovou.
 
 ## Quem aprova o quê
 
 ![A Lead integra sozinha a tarefa do plano aprovado, com CI verde, revisão feita, nada sensível e reversível. Precisa do seu aprovo #N o que muda o escopo, toca área sensível, não se desfaz, publica, custa dinheiro, aceita risco ou muda as regras.](imagens/aprovacao.svg)
 
-A regra vale sempre: o CI e um hook do Claude Code barram o merge que precisa de você e não tem o seu `aprovo #N` ([decisão 027](decisoes/027-politica-de-integracao.md)). [Portões de aprovação](nucleo/01-fluxo-de-ponta-a-ponta.md#portões-de-aprovação)
+A regra vale sempre, em três camadas ([decisão 027](decisoes/027-politica-de-integracao.md)):
 
-## Adotar em um projeto novo
+1. **`processo/aprovacoes.json`** traduz as áreas sensíveis em caminhos do projeto.
+2. **O check "Política de integração"** roda no CI de todo PR, a partir da base do PR.
+3. **Os hooks do Claude Code:** `registrar-aprovacao.mjs` (`UserPromptSubmit`) registra o `aprovo #N` que você escreve, e `guardar-integracao.mjs` (`PreToolUse`) só deixa passar `gh pr merge N --merge --match-head-commit <SHA>` quando a política aceita o PR.
 
-1. Instale Git, Node.js, GitHub CLI e o Claude Code. Clone este repositório para ter a cópia local do método.
-2. No Claude Code, instale as duas fontes de skills, e só elas: o [Agent Skills](https://github.com/addyosmani/agent-skills#quick-start) e a [`security-audit`](https://github.com/cloudflare/security-audit-skill#installation). Uma rotina semanal abre um PR quando alguma delas muda.
-3. Gere os arquivos do projeto:
-
-   ```bash
-   scripts/novo-projeto.sh /caminho/do/projeto
-   ```
-
-   O gerador cria o `CLAUDE.md`, copia os agentes para `processo/agentes/` e liga a política de integração no CI e nos hooks.
-4. Com interface, conecte o Penpot pelo [servidor MCP oficial](https://help.penpot.app/mcp/) e anote o link do arquivo na linha `Telas:` do `processo/DESENVOLVIMENTO.md`.
-5. Abra a Lead no Claude Code e conte o que quer construir. Se usar o [Orca](https://github.com/stablyai/orca), mantenha **Nested worker depth = 1**: só a Lead abre sessões.
-
-### Atualizar um projeto que já usa o método
-
-Compare o [VERSION](VERSION) e o [CHANGELOG](CHANGELOG.md). Gere os modelos numa pasta temporária, confira o diff preparado e aplique numa branch o que você aprovar, preservando os ajustes locais.
+[Portões de aprovação](nucleo/01-fluxo-de-ponta-a-ponta.md#portões-de-aprovação)
 
 ## Os 7 princípios
 
@@ -71,9 +173,10 @@ Compare o [VERSION](VERSION) e o [CHANGELOG](CHANGELOG.md). Gere os modelos numa
 
 | Onde | O que tem |
 |---|---|
+| [`.claude-plugin/`](.claude-plugin/) e [`skills/`](skills/) | O plugin `metodo`, o marketplace e as quatro skills |
 | [`nucleo/`](nucleo/) | [Fluxo](nucleo/01-fluxo-de-ponta-a-ponta.md), [sessões](nucleo/02-sessoes-e-papeis.md), [testes](nucleo/03-skills-e-testes.md), [referências](nucleo/04-referencias-e-engenharia-reversa.md) e [Git e CI](nucleo/05-git-github-e-ci.md) |
-| [`modelos/`](modelos/) | Agentes, formulários e arquivos que vão para o projeto |
+| [`modelos/`](modelos/) | Harnesses, referências, formulários, hooks e arquivos que vão para o projeto |
 | [`decisoes/`](decisoes/) | Por que cada regra mudou |
-| [`planos/`](planos/), [`scripts/`](scripts/) e [`imagens/`](imagens/) | Planos de mudança, gerador e verificador, figuras deste README |
+| [`planos/`](planos/), [`scripts/`](scripts/) e [`imagens/`](imagens/) | Planos de mudança, gerador, verificador e atualizador das fontes, figuras deste README |
 
-Uma mudança no método entra por PR, com `node scripts/verificar.mjs` verde. [Instruções da sessão do método](CLAUDE.md)
+Uma mudança no método entra por PR, com `node scripts/verificar.mjs` e `claude plugin validate .` verdes. [Instruções da sessão do método](CLAUDE.md)

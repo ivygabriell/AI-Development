@@ -2,6 +2,50 @@
 
 Segue [versionamento semântico](https://semver.org/lang/pt-BR/): **maior** quando a estrutura ou uma regra do núcleo muda de forma incompatível, **menor** quando entra conteúdo novo (cenário, lição, modelo), **correção** para ajustes de texto. Cada versão grande ou média ganha uma tag Git (`v2.0.0`).
 
+## 18.0.0 (2026-11-28)
+
+O método é um plugin do Claude Code ([decisão 030](decisoes/030-metodo-como-plugin.md), [plano](planos/2026-11-28-metodo-como-plugin.md)). A versão maior sobe porque muda a forma de instalar e de consultar o método.
+
+- **Marketplace `metodo-de-desenvolvimento`**, com três plugins:
+  - `metodo`;
+  - `agent-skills`, no SHA `e997ac5`;
+  - `security-audit`, no SHA `c1c8a8c`.
+
+  O `metodo` depende dos outros dois, então `/plugin install metodo@metodo-de-desenvolvimento` instala os três.
+- **Quatro skills do método:** `/metodo:novo-projeto`, `/metodo:lead`, `/metodo:atualizar-projeto` e `metodo:consultar`. Todas só apontam para o gerador, o harness e o núcleo. As 28 skills antigas não voltam.
+- **Projeto gerado:** o `CLAUDE.md` manda consultar o método pela `metodo:consultar`, e o `DESENVOLVIMENTO.md` registra o plugin no lugar do caminho da cópia local.
+- **`atualizar-fontes`:** passa a trocar o SHA também no marketplace e a subir a versão do plugin junto com o `VERSION`.
+- **README técnico:**
+  - instalação pelo plugin e o caminho sem plugin;
+  - os três repositórios com os SHAs fixados;
+  - o que o gerador cria;
+  - as 27 skills, quem usa cada uma, as 5 personas e os comandos do Addy;
+  - as três camadas da política de integração.
+- A [decisão 018](decisoes/018-reduzir-skills-e-plugins.md) fica marcada como substituída na parte do plugin.
+- **Revisão independente** ([decisão 031](decisoes/031-builder-por-issue-e-issues-como-lista.md)), corrigida com a aprovação da pessoa:
+  - **Builder:** uma sessão por issue, aberta pela Lead em sequência. Antes, parte dos arquivos dizia que a mesma Builder seguia o plano.
+  - **Lista de tarefas:** passam a ser as issues, no lugar do `tasks/todo.md`, como manda a `planning-and-task-breakdown` quando há rastreador.
+  - **Projeto gerado:** o `DESENVOLVIMENTO.md` não fala mais em "cópia local".
+  - **README:** diz que o caminho sem plugin serve só para desenvolver o método, e acrescenta o `/plugin update metodo@metodo-de-desenvolvimento`.
+  - **Política de integração:** passa a proteger o `processo/DESENVOLVIMENTO.md` e o `processo/referencias/**`.
+  - **Restos de versões antigas removidos:** "modo com especialistas", "o Frontend transforma", "Builder do tema", "única fonte de regras" e a branch `builder/12-login`.
+  - **Padrões alinhados:**
+    - WCAG 2.2 AA também no Builder;
+    - o lugar dos ADRs declarado no `CLAUDE.md` do projeto;
+    - o `aprovo #N` na Definição de Pronto do Profundo;
+    - os donos das skills coerentes entre as referências.
+  - **Skills do plugin:** a `metodo:consultar` mostra as decisões, e a `/metodo:atualizar-projeto` atualiza a versão nos dois arquivos.
+  - **Decisão 029:** a frase incompleta foi completada.
+  - **Segunda passada do revisor:**
+    - o núcleo 01, o README, a figura da equipe e o `DESENVOLVIMENTO.md` gerado passam a dizer "uma sessão de Builder por issue";
+    - a referência do Designer põe o `shipping-and-launch` com o Builder e a Lead;
+    - sai o rótulo "Especialista:" do comando de sessão da Lead;
+    - no Orca, a branch da Builder continua saindo do `--name` (`builder/<N>-<slug>`), como já tinha sido testado. A exceção fica registrada no núcleo 05.
+- **Divergências corrigidas na passagem a plugin:**
+  - os harnesses mandavam ler `processo/referencias/<papel>.md`, que o gerador não criava desde a 17.0.0. Agora o gerador copia as referências junto dos harnesses, e os harnesses dizem como achar a cópia do método pela `metodo:consultar`;
+  - o núcleo 02 cita `/metodo:lead`;
+  - o modelo de PR e o prompt da sessão do método pedem o `claude plugin validate .`.
+
 ## 17.6.0 (2026-11-28)
 
 O README fica simples e ganha imagens do fluxo. [Plano](planos/2026-11-28-readme-simples.md)

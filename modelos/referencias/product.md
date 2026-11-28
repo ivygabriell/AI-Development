@@ -31,6 +31,7 @@ Auditoria das 26 skills do Agent Skills e da `security-audit` da Cloudflare para
 | `source-driven-development`, `api-and-interface-design`, `deprecation-and-migration` | Architect |
 | `frontend-ui-engineering`, `accessibility-engineering` | Designer e Builder |
 | `incremental-implementation`, `test-driven-development`, `debugging-and-error-recovery`, `browser-testing-with-devtools`, `performance-optimization`, `code-simplification` | Builder. Cada critério de sucesso vira um teste dela. |
-| `security-and-hardening`, `security-audit` | Architect (mapa de riscos) e a Lead (auditoria completa) |
+| `security-and-hardening` | Architect (mapa de riscos) e Builder |
+| `security-audit` | Sessão Auditoria, que a Lead abre |
 | `ci-cd-and-automation`, `observability-and-instrumentation`, `shipping-and-launch` | Builder (CI e publicação) e a Lead no lançamento |
 | `using-agent-skills` | Ninguém pré-carrega: o Claude Code já escolhe as skills pela descrição. |

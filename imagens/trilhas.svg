@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="450" viewBox="0 0 960 450" role="img" aria-labelledby="titulo descricao">
 <title id="titulo">Quanto cuidado cada tarefa recebe</title>
-<desc id="descricao">A Lead pergunta qual é o impacto da tarefa e escolhe uma de três trilhas. Básico: ajuste local que volta com git revert, como trocar a cor de um botão; verifica o antes e o depois com o CI verde; a Lead trabalha sozinha. Padrão: comportamento novo ou corrigido, sem área sensível, como criar um filtro de busca; teste primeiro e uma ou duas revisões; a Lead e uma Builder. Profundo: área sensível ou difícil de desfazer, como login, pagamento ou migração; revisão completa e um plano de volta; a Lead, a Builder e especialistas.</desc>
+<desc id="descricao">A Lead pergunta qual é o impacto da tarefa e escolhe uma de três trilhas. Básico: ajuste local que volta com git revert, como trocar a cor de um botão; verifica o antes e o depois com o CI verde; a Lead trabalha sozinha. Padrão: comportamento novo ou corrigido, sem área sensível, como criar um filtro de busca; teste primeiro e uma ou duas revisões; a Lead e uma Builder. Profundo: área sensível ou difícil de desfazer, como login, pagamento ou migração; revisão completa e um plano de volta; a Lead, a Builder e os guias e as personas do risco.</desc>
 <style>
 .bg{fill:#FFFFFF}.frame{fill:none;stroke:#D0D7DE}
 text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;fill:#1F2328}
@@ -57,5 +57,5 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helveti
 <text class="x m" x="668" y="342">VERIFICAÇÃO</text>
 <text class="s" x="668" y="360">revisão completa e plano de volta</text>
 <text class="x m" x="668" y="384">QUEM TRABALHA</text>
-<text class="s" x="668" y="402">a Lead, a Builder e especialistas</text>
+<text class="s" x="668" y="402">a Lead, a Builder, guias e personas</text>
 </svg>

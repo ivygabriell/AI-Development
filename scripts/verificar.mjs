@@ -94,10 +94,12 @@ for (const arquivo of ANTIGOS) checar(`nome antigo não existe: ${arquivo}`, !ex
 // Decisão 013: fora do histórico, os papéis só têm os nomes novos (Lead, Builders, Architect, Backend, Frontend...)
 const HISTORICO = /\/(planos|decisoes)\/|\/CHANGELOG\.md$/;
 const ARQUIVOS_VIVOS = [...todosMd(), ...['scripts/novo-projeto.sh', 'modelos/nova-tarefa.sh', 'modelos/remover-tarefa.sh', 'modelos/issue-tarefa.yml', 'modelos/issue-bug.yml', 'modelos/ci-node.yml', '.github/workflows/verificar.yml'].map((f) => join(RAIZ, f))].filter((f) => existsSync(f) && !HISTORICO.test(f));
-const integracoesRemovidas = /\b(?:metodo|engineering|design|figma):[a-z-]+|\b(?:superpowers|ponytail|reverse-engineer-anything|security-review|rea-agents)\b|\borca skills\b|\bfigma-(?:use|generate-[a-z-]+)\b|(?:^|\s)\/?plugin\s+(?:install|marketplace|add)\b/i;
+// Decisão 030: o plugin volta, só com as quatro skills do método; as skills antigas metodo:* continuam proibidas
+const SKILLS_METODO = ['novo-projeto', 'lead', 'atualizar-projeto', 'consultar'];
+const integracoesRemovidas = /\bmetodo:(?!(?:novo-projeto|lead|atualizar-projeto|consultar)\b)[a-z-]+|\b(?:engineering|design|figma):[a-z-]+|\b(?:superpowers|ponytail|reverse-engineer-anything|security-review|rea-agents)\b|\borca skills\b|\bfigma-(?:use|generate-[a-z-]+)\b/i;
 const comDependenciasRemovidas = ARQUIVOS_VIVOS.filter((f) => integracoesRemovidas.test(readFileSync(f, 'utf8')));
 checar('018: o fluxo ativo não reintroduz as integrações removidas', comDependenciasRemovidas.length === 0, comDependenciasRemovidas.map((f) => relative(RAIZ, f)).join(', '));
-checar('018: o método encerrou a distribuição de skills e do seu plugin', !existsSync(join(RAIZ, 'skills')) && !existsSync(join(RAIZ, '.claude-plugin/marketplace.json')));
+checar('030: o plugin só distribui as skills do método (as 28 antigas não voltam)', existsSync(join(RAIZ, 'skills')) && readdirSync(join(RAIZ, 'skills')).sort().join(',') === [...SKILLS_METODO].sort().join(','), existsSync(join(RAIZ, 'skills')) ? readdirSync(join(RAIZ, 'skills')).join(', ') : 'sem skills/');
 // Decisão 023: só duas fontes de skills, o Agent Skills do Addy e a security-audit da Cloudflare
 const FONTES = /^(?:https:\/\/github\.com\/)?(?:addyosmani\/agent-skills|cloudflare\/security-audit-skill)\b/;
 const foraDasFontes = ARQUIVOS_VIVOS.filter((f) => [...readFileSync(f, 'utf8').matchAll(/npx\s+skills\s+add\s+(\S+)/g)].some(([, alvo]) => !FONTES.test(alvo)));
@@ -133,7 +135,7 @@ const readme = ler('README.md');
     for (const termo of termos) checar(`${cam}: mostra "${termo}"`, t.includes(termo));
   }
   const linhasReadme = readme.split('\n').length;
-  checar('README: curto, com até 120 linhas', linhasReadme <= 120, `${linhasReadme} linhas`);
+  checar('README: enxuto, com até 200 linhas', linhasReadme <= 200, `${linhasReadme} linhas`);
   for (const sec of ['## Como funciona', '## Quanto cuidado cada tarefa recebe', '## Quem faz o quê', '## Quem aprova o quê'])
     checar(`README: seção "${sec.slice(3)}"`, readme.includes(sec));
   checar('README: sem diagramas Mermaid (as imagens os substituem)', !readme.includes('```mermaid'));
@@ -191,7 +193,7 @@ checar('fluxo: Fase 2 modela riscos com security-and-hardening', ((fluxo.split('
 const sessoes = ler('nucleo/02-sessoes-e-papeis.md');
 for (const termo of ['## Quando dividir', '## Quando NÃO dividir', 'Lead', 'Builder', '## Modos de falha'])
   checar(`sessões: ${termo}`, sessoes.includes(termo));
-checar('sessões: limite único de sessões (Lead, Designer e até duas Builders; uma Builder por padrão)', sessoes.includes('No máximo **4 sessões**') && sessoes.includes('Uma Builder por padrão') && !/9 sessões|até 3 agentes|1 Lead e 2 Builders/.test(sessoes));
+checar('sessões: limite único de sessões (Lead, Designer e até duas Builders; uma Builder por padrão)', sessoes.includes('No máximo **4 sessões**') && sessoes.includes('Uma Builder por vez, por padrão') && !/9 sessões|até 3 agentes|1 Lead e 2 Builders/.test(sessoes));
 for (const termo of ['## Com o Orca', 'Lead', 'orchestration worker-start', 'gate-create', 'orchestration ask'])
   checar(`sessões: modo Orca (${termo})`, sessoes.includes(termo));
 checar('fluxo: Orca como modo de execução na Fase 3', (fluxo.split('## Fase 3')[1] || '').split('## Fase 4')[0].includes('Orca'));
@@ -264,7 +266,7 @@ function checarHarness(nome) {
     checar(`agentes/${nome}: sobe a decisão com orca orchestration send --type escalation`, composicao.includes('--type escalation'));
     checar(`agentes/${nome}: manda memória e consumo à Lead (--type status), sem escrever na memória do projeto`, texto.includes('--type status') && !/grava o estado na memória|Anota o consumo/.test(texto));
   } else {
-    checar('agentes/Lead: grava as notas que os especialistas mandam', texto.includes('notas que os especialistas mandam'));
+    checar('agentes/Lead: grava as notas que as sessões mandam', texto.includes('notas que as sessões mandam'));
     checar('agentes/Lead: abre cada especialista na worktree filha da principal (sem --worktree current nem new-top-level)', !texto.includes('--worktree current') && !texto.includes('new-top-level'));
   }
 }
@@ -275,7 +277,7 @@ checar('agentes/lead: abre a Builder com --name builder-<N>-<slug> e --display-n
 checar('agentes/lead: usa worktree filha e nome do papel ao iniciar especialista', comandosLead.some((l) => ['--worktree new-child', '--display-name <Papel>', 'processo/agentes/<papel>.md'].every((termo) => l.includes(termo))));
 checar('agentes/lead: nenhum comando pendura sessão em outra (sem --parent)', comandosLead.length >= 2 && comandosLead.every((l) => !l.includes('--parent')));
 checar('sessões: nome da Builder (Builder #<issue> · <resumo>) e a issue como identidade única', sessoes.includes('Builder #<issue> · <resumo>`') && sessoes.includes('identidade única') && sessoes.includes('`builder-12-login`, branch `builder/12-login`'));
-const subsecaoEsp = (sessoes.split('### Com agentes especialistas')[1] || '').split('\n## ')[0];
+const subsecaoEsp = (sessoes.split('### Sessões e harnesses')[1] || '').split('\n## ')[0];
 for (const termo of ['processo/agentes/', 'Nested worker depth = 1', 'um nível', 'guia que a Lead aplica', 'Limite de sessões', 'filha da worktree principal'])
   checar(`sessões: com agentes especialistas (${termo})`, subsecaoEsp.includes(termo));
 checar('fluxo: a Fase 3 diz que toda sessão segue o seu harness', (fluxo.split('## Fase 3')[1] || '').split('## Fase 4')[0].includes('harness'));
@@ -506,7 +508,7 @@ for (const termo of ['Impacto e motivo:', '## Aceite e evidências', '## Valida�
     const dev = existsSync(join(alvo, 'processo/DESENVOLVIMENTO.md')) ? readFileSync(join(alvo, 'processo/DESENVOLVIMENTO.md'), 'utf8') : '';
     checar('novo-projeto.sh carimba a versão do método', dev.includes(`Versão do método: ${versao}`));
     checar('novo-projeto.sh ensina o fluxo por impacto no documento gerado', ['## Impacto da tarefa', 'Básico', 'Padrão', 'Profundo'].every((termo) => dev.includes(termo)) && !dev.includes('Cenários aplicados'));
-    checar('novo-projeto.sh registra Agent Skills, spec e plano no projeto gerado (caminhos do Addy, sem build auto)', ['## Agent Skills', 'SPEC.md', 'tasks/plan.md', 'tasks/todo.md', 'CONSTRAINTS.md', '/agent-skills:build'].every((termo) => dev.includes(termo)) && dev.split('\n').every((l) => !l.includes('build auto') || /não|sem/.test(l)));
+    checar('novo-projeto.sh registra Agent Skills, spec e plano no projeto gerado (caminhos do Addy, sem build auto)', ['## Agent Skills', 'SPEC.md', 'tasks/plan.md', 'as issues são a lista de tarefas', 'CONSTRAINTS.md', '/agent-skills:build'].every((termo) => dev.includes(termo)) && dev.split('\n').every((l) => !l.includes('build auto') || /não|sem/.test(l)));
     checar('026: o projeto gerado traz Quanto verificar, as áreas sensíveis e o que vale como aprovação', ['## Quanto verificar', 'Áreas sensíveis', 'O que vale como aprovação'].every((t) => dev.includes(t)));
     checar('novo-projeto.sh registra integração por trilha e commit', ['## Integração direta', '--match-head-commit', 'autorização de publicação'].every((termo) => dev.includes(termo)));
     checar('novo-projeto.sh: DESENVOLVIMENTO.md explica o modo Orca', dev.includes('Orca'));
@@ -528,8 +530,8 @@ for (const termo of ['Impacto e motivo:', '## Aceite e evidências', '## Valida�
     checar('novo-projeto.sh: CLAUDE.md gerado sem as integrações removidas', !integracoesRemovidas.test(claudeProj));
     checar('novo-projeto.sh: CLAUDE.md carimba a versão do método', claudeProj.includes(`Versão do método: ${versao}`));
     checar('novo-projeto.sh: CLAUDE.md importa o DESENVOLVIMENTO.md e a memória', claudeProj.includes('@processo/DESENVOLVIMENTO.md') && claudeProj.includes('@processo/memoria-do-projeto.md'));
-    checar('novo-projeto.sh: o projeto consulta a cópia local do método', claudeProj.includes('cópia local de AI Development') && dev.includes('Cópia local do método:'));
-    checar('novo-projeto.sh: CLAUDE.md explica o modo Orca e a atualização do projeto', claudeProj.includes('Orca') && claudeProj.includes('CHANGELOG.md'));
+    checar('novo-projeto.sh: o projeto consulta o método pelo plugin (decisão 030)', claudeProj.includes('metodo:consultar') && dev.includes('plugin `metodo`'));
+    checar('novo-projeto.sh: CLAUDE.md explica o modo Orca e a atualização do projeto', claudeProj.includes('Orca') && claudeProj.includes('/metodo:atualizar-projeto'));
     checar('novo-projeto.sh: CLAUDE.md usa só o Claude Code (--agent claude)', claudeProj.includes('--agent claude') && !/codex|Ferramenta por papel/i.test(claudeProj) && !(claudeProj.split('## Quando uma skill do Addy diz outra coisa')[0]).includes('AGENTS.md'));
     checar('novo-projeto.sh: CLAUDE.md sem marcadores nem caminhos de pasta', claudeProj.length > 0 && !claudeProj.includes('{{') && !claudeProj.includes(RAIZ));
     const alvo_com_claude = join(base, 'projeto-com-claude');
@@ -548,6 +550,11 @@ for (const termo of ['Impacto e motivo:', '## Aceite e evidências', '## Valida�
     for (const nome of HARNESSES)
       checar(`029: processo/agentes/${nome}.md igual ao do método`, copiados.includes(`${nome}.md`) && readFileSync(join(alvo, 'processo/agentes', `${nome}.md`), 'utf8') === ler(`modelos/agentes/${nome}.md`));
     checar('novo-projeto.sh: CLAUDE.md cita os harnesses em processo/agentes/', claudeProj.includes('processo/agentes/'));
+    // 030: a referência de cada papel vai junto do harness, que manda lê-la em processo/referencias/
+    const refsCopiadas = existsSync(join(alvo, 'processo/referencias')) ? readdirSync(join(alvo, 'processo/referencias')).sort() : [];
+    checar('030: todo projeto recebe as 5 referências dos papéis', JSON.stringify(refsCopiadas) === JSON.stringify(HARNESSES.map((n) => `${n}.md`).sort()), refsCopiadas.join(', '));
+    for (const nome of HARNESSES)
+      checar(`030: processo/referencias/${nome}.md igual à do método`, refsCopiadas.includes(`${nome}.md`) && readFileSync(join(alvo, 'processo/referencias', `${nome}.md`), 'utf8') === ler(`modelos/referencias/${nome}.md`));
     checar('novo-projeto.sh: memória anota o consumo por tarefa', memProj.includes('consumo'));
     const alvo_esp = join(base, 'projeto-opcao-velha');
     mkdirSync(alvo_esp);
@@ -633,7 +640,7 @@ const textoVivo = vivos.map(([, t]) => t).join('\n');
 const skillsFora = SKILLS_ADDY.filter((sk) => !textoVivo.includes(`\`${sk}\``));
 checar('023: as 25 skills de ciclo do Addy têm lugar no método', skillsFora.length === 0, skillsFora.join(', '));
 checar('023: o ciclo diz para não pré-carregar using-agent-skills', fluxo023.includes('using-agent-skills') && fluxo023.includes('pré-carregue'));
-for (const termo of ['SPEC.md', 'SPEC-<mudança>.md', 'tasks/plan.md', 'tasks/todo.md', 'CONSTRAINTS.md', '/agent-skills:build'])
+for (const termo of ['SPEC.md', 'SPEC-<mudança>.md', 'tasks/plan.md', 'CONSTRAINTS.md', '/agent-skills:build'])
   checar(`023: o núcleo 01 usa o artefato do Addy ${termo}`, fluxo023.includes(termo));
 const caminhosVelhos = vivos.filter(([, t]) => /processo\/(specs|planos)\b/.test(t)).map(([n]) => n);
 checar('023: sem processo/specs nem processo/planos fora do histórico', caminhosVelhos.length === 0, caminhosVelhos.join(', '));
@@ -663,7 +670,7 @@ checar('025: sem o rótulo antigo "crítico ou importante" fora do histórico', 
 checar('025: a Lead não revisa a qualidade sozinha no Padrão e no Profundo', lead.includes('você não revisa a qualidade sozinha'));
 checar('028: a revisão de segurança de cada PR é da persona security-auditor, chamada pela Lead', lead.includes('security-auditor') && ler('nucleo/03-skills-e-testes.md').includes('security-auditor'));
 for (const nome of ['builder'])
-  checar(`025: agentes/${nome} segue o ciclo do /agent-skills:build e para nos pontos de risco`, ler(`modelos/agentes/${nome}.md`).includes('/agent-skills:build') && ler(`modelos/agentes/${nome}.md`).includes('git revert') && ler(`modelos/agentes/${nome}.md`).includes('tasks/todo.md'));
+  checar(`025: agentes/${nome} segue o ciclo do /agent-skills:build e para nos pontos de risco`, ler(`modelos/agentes/${nome}.md`).includes('/agent-skills:build') && ler(`modelos/agentes/${nome}.md`).includes('git revert') && ler(`modelos/agentes/${nome}.md`).includes('Closes #N'));
 checar('025: VERSION é 13.0.0 ou maior', Number(versao.split('.')[0]) >= 13, versao);
 
 // 13.1.0: a Lead fundamentada em conceitos de engenharia, com as fontes lidas na base de referências
@@ -824,6 +831,10 @@ checar('atualizar-fontes: o verificador aceita workflow_dispatch', ler('.github/
     const decisaoCopia = readFileSync(join(copia, 'decisoes/023-addy-e-cloudflare-como-fontes.md'), 'utf8');
     checar('atualizar-fontes --aplicar não reescreve o histórico (decisões, planos, CHANGELOG antigo)', decisaoCopia === ler('decisoes/023-addy-e-cloudflare-como-fontes.md'));
     const v = readFileSync(join(copia, 'VERSION'), 'utf8').trim();
+    const mktCopia = existsSync(join(copia, '.claude-plugin/marketplace.json')) ? JSON.parse(readFileSync(join(copia, '.claude-plugin/marketplace.json'), 'utf8')) : {};
+    checar('atualizar-fontes --aplicar fixa o novo SHA também no marketplace do plugin', (mktCopia.plugins || []).find((p) => p.name === 'agent-skills')?.source?.sha === NOVO_ADDY);
+    const plugCopia = existsSync(join(copia, '.claude-plugin/plugin.json')) ? JSON.parse(readFileSync(join(copia, '.claude-plugin/plugin.json'), 'utf8')) : {};
+    checar('atualizar-fontes --aplicar sobe a versão do plugin junto com o VERSION', plugCopia.version === readFileSync(join(copia, 'VERSION'), 'utf8').trim(), plugCopia.version);
     checar('atualizar-fontes --aplicar sobe a versão de correção e registra no CHANGELOG', v === versao.replace(/\.(\d+)$/, (m, n) => `.${Number(n) + 1}`) && readFileSync(join(copia, 'CHANGELOG.md'), 'utf8').includes(`## ${v}`), v);
     const corpoTxt = existsSync(corpo) ? readFileSync(corpo, 'utf8') : '';
     checar('atualizar-fontes: o corpo do PR traz o que mudou e os links que deixaram de existir', ['compare/x', 'feat: nova skill', 'skills/code-review-and-quality/SKILL.md', 'interview-me', 'não existem mais'].every((t) => corpoTxt.includes(t)), corpoTxt.slice(0, 300));
@@ -855,7 +866,7 @@ for (const velho of ['backend', 'frontend', 'ops', 'security'])
   checar(`028: sai o harness ${velho} (agentes e referências)`, !existsSync(join(RAIZ, `modelos/agentes/${velho}.md`)) && !existsSync(join(RAIZ, `modelos/referencias/${velho}.md`)));
 const papelVelho = vivos.filter(([n, t]) => /\b(Backend|Frontend|Ops|Security) Builder\b|\| (Backend|Frontend|Ops|Security) \||harness d[oe] (Backend|Frontend|Ops|Security)\b|\bo Security\b|\bdo Security\b|\bao Security\b/.test(t)).map(([n]) => n);
 checar('028: nenhum papel removido citado como agente fora do histórico', papelVelho.length === 0, papelVelho.join(', '));
-const espec028 = (sessoes.split('### Com agentes especialistas')[1] || '').split('\n## ')[0];
+const espec028 = (sessoes.split('### Sessões e harnesses')[1] || '').split('\n## ')[0];
 checar('028: o núcleo 02 separa sessões (Lead, Designer, Builder) de guias que a Lead aplica (Product, Architect)', ['| Lead |', '| Designer |', '| Builder |', '| Product |', '| Architect |', 'guia que a Lead aplica'].every((t) => espec028.includes(t)));
 checar('028: a auditoria completa é uma sessão que a Lead abre com a security-audit', lead.includes('Auditoria') && lead.includes('`security-audit`') && lead.includes('--display-name Auditoria'));
 checar('028: o README ensina a ligar o Penpot pelo MCP oficial', readme.includes('https://help.penpot.app/mcp/') && readme.includes('Penpot'));
@@ -865,8 +876,8 @@ checar('028: VERSION é 16.0.0 ou maior', Number(versao.split('.')[0]) >= 16, ve
 // Decisão 028: uma Builder por padrão, no máximo duas em paralelo, quando o plano marca fatias independentes
 const limiteVelho = vivos.filter(([, t]) => /9 sessões|até 3 agentes|no máximo 3 agentes|1 Lead e 2 Builders/.test(t)).map(([n]) => n);
 checar('028: nenhum limite antigo de sessões fora do histórico', limiteVelho.length === 0, limiteVelho.join(', '));
-checar('028: a Lead abre uma Builder por padrão e a segunda só com fatias independentes', lead.includes('uma Builder por padrão') && lead.includes('fatias independentes') && lead.includes('4 sessões'));
-checar('028: a Builder pega a próxima tarefa do plano depois do PR', ler('modelos/agentes/builder.md').includes('próxima tarefa'));
+checar('028: a Lead abre uma Builder por padrão e a segunda só com fatias independentes', lead.includes('uma Builder por vez') && lead.includes('fatias independentes') && lead.includes('4 sessões'));
+checar('030: a Builder constrói uma issue por sessão; a Lead abre a próxima', ler('modelos/agentes/builder.md').includes('uma issue por sessão'));
 
 // 16.0.0: o Builder tem o mapa de cenários e a auditoria das skills do Addy para construir
 {
@@ -956,6 +967,105 @@ checar('028: a Builder pega a próxima tarefa do plano depois do PR', ler('model
   checar('agentes/builder: tem a tabela de desculpas e respostas', bld2.includes('## Desculpas comuns') && /\| Desculpa \| Resposta \|/.test(bld2));
   checar('agentes/builder: o tamanho do PR é o do Addy (~100 linhas), sem a régua de 200', bld2.includes('cerca de 100 linhas') && !/200 linhas/.test(bld2 + refBld2));
 }
+// 18.0.0 (decisão 030): o método é um plugin do Claude Code, num marketplace que traz as duas fontes fixadas
+{
+  const lerJson = (c) => { try { return JSON.parse(ler(c)); } catch { return null; } };
+  const plugin = existsSync(join(RAIZ, '.claude-plugin/plugin.json')) ? lerJson('.claude-plugin/plugin.json') : null;
+  const mkt = existsSync(join(RAIZ, '.claude-plugin/marketplace.json')) ? lerJson('.claude-plugin/marketplace.json') : null;
+  const fontesJ = lerJson('fontes.json') || {};
+  checar('030: plugin.json válido, com o nome metodo', plugin?.name === 'metodo');
+  checar('030: a versão do plugin é a do VERSION', plugin?.version === ler('VERSION').trim(), plugin?.version);
+  checar('030: o plugin depende do Agent Skills e da security-audit', ['agent-skills', 'security-audit'].every((d) => (plugin?.dependencies || []).includes(d)));
+  checar('030: marketplace com o nome metodo-de-desenvolvimento', mkt?.name === 'metodo-de-desenvolvimento' && !!mkt?.owner?.name);
+  const entrada = (n) => (mkt?.plugins || []).find((p) => p.name === n);
+  checar('030: o marketplace publica o plugin metodo a partir da raiz', entrada('metodo')?.source === './');
+  for (const [nome, chave] of [['agent-skills', 'agent-skills'], ['security-audit', 'security-audit']]) {
+    const e = entrada(nome);
+    checar(`030: o marketplace fixa ${nome} no SHA de fontes.json`, e?.source?.source === 'github' && e?.source?.repo === fontesJ[chave]?.repo && e?.source?.sha === fontesJ[chave]?.sha, JSON.stringify(e?.source));
+  }
+  checar('030: só três plugins no marketplace', (mkt?.plugins || []).length === 3);
+  for (const pasta of ['commands', 'agents', 'hooks', '.mcp.json']) checar(`030: a raiz do plugin não carrega ${pasta} por acidente`, !existsSync(join(RAIZ, pasta)));
+  const skill = (n) => (existsSync(join(RAIZ, `skills/${n}/SKILL.md`)) ? ler(`skills/${n}/SKILL.md`) : '');
+  for (const n of SKILLS_METODO) {
+    const t = skill(n);
+    checar(`030: skills/${n}/SKILL.md com descrição`, /^---\n(?:[\s\S]*?\n)?description: .{40,}\n[\s\S]*?---\n/.test(t));
+    checar(`030: skills/${n} é curta e só aponta (até 40 linhas)`, t !== '' && t.split('\n').length <= 40, `${t.split('\n').length} linhas`);
+  }
+  for (const n of ['novo-projeto', 'lead', 'atualizar-projeto']) checar(`030: /metodo:${n} só roda quando a pessoa chama`, /\ndisable-model-invocation: true\n/.test(skill(n)));
+  checar('030: consultar pode ser usada pelas sessões', !/disable-model-invocation: true/.test(skill('consultar')) && skill('consultar').includes('${CLAUDE_PLUGIN_ROOT}'));
+  for (const n of ['novo-projeto', 'atualizar-projeto']) checar(`030: /metodo:${n} roda o gerador do plugin`, skill(n).includes('"${CLAUDE_PLUGIN_ROOT}/scripts/novo-projeto.sh"'));
+  checar('030: /metodo:lead aponta para o harness da Lead', skill('lead').includes('processo/agentes/lead.md') && skill('lead').includes('/metodo:novo-projeto'));
+  checar('030: /metodo:atualizar-projeto compara versões e não sobrescreve sem aprovação', ['Versão do método', 'CHANGELOG.md', 'branch'].every((t) => skill('atualizar-projeto').includes(t)));
+  checar('030: o CLAUDE.md do projeto manda consultar o método pela skill metodo:consultar', ler('modelos/CLAUDE-projeto.md').includes('metodo:consultar'));
+  checar('030: o prompt da Lead cita /metodo:lead', ler('modelos/prompt-lead.md').includes('/metodo:lead'));
+  checar('030: decisão registrada', existsSync(join(RAIZ, 'decisoes/030-metodo-como-plugin.md')));
+  // README técnico: instalação pelo plugin, as fontes e todas as skills usadas
+  for (const t of ['/plugin marketplace add ivygabriell/AI-Development', '/plugin install metodo@metodo-de-desenvolvimento', '/metodo:novo-projeto', '/metodo:lead', '/metodo:atualizar-projeto', 'metodo:consultar', 'https://code.claude.com/docs/en/plugins', 'git clone https://github.com/ivygabriell/AI-Development'])
+    checar(`README técnico: cita ${t}`, readme.includes(t));
+  for (const sk of [...SKILLS_ADDY, 'using-agent-skills', 'security-audit']) checar(`README técnico: lista a skill ${sk}`, readme.includes(`\`${sk}\``));
+  for (const pe of ['code-reviewer', 'test-engineer', 'security-auditor', 'accessibility-auditor', 'web-performance-auditor']) checar(`README técnico: lista a persona ${pe}`, readme.includes(`\`${pe}\``));
+  checar('README técnico: mostra os SHAs fixados das duas fontes', readme.includes(fontesJ['agent-skills']?.sha?.slice(0, 7)) && readme.includes(fontesJ['security-audit']?.sha?.slice(0, 7)));
+}
+
+// 030: divergências da passagem a plugin
+{
+  for (const h of [...HARNESSES, '_modelo-harness']) {
+    const t = ler(`modelos/agentes/${h}.md`);
+    checar(`030: agentes/${h} acha a cópia do método pela skill metodo:consultar`, !t.includes('da cópia do método') || t.includes('metodo:consultar'));
+  }
+  const des = ler('modelos/agentes/designer.md');
+  checar('030: agentes/designer acha o núcleo 04 pela metodo:consultar', !des.includes('na cópia do método') || /nucleo\/04[^\n]*metodo:consultar/.test(des));
+  checar('030: sessões: a Lead abre com /metodo:lead', ler('nucleo/02-sessoes-e-papeis.md').includes('/metodo:lead'));
+  checar('030: modelo de PR do método pede o claude plugin validate', ler('.github/pull_request_template.md').includes('claude plugin validate .'));
+  checar('030: prompt da sessão do método valida o plugin', ler('modelos/prompt-sessao-do-metodo.md').includes('claude plugin validate .'));
+  checar('030: o processo/ do núcleo 05 explica o que vem do gerador', /processo\/[^\n]*agentes\/[^\n]*referencias\//.test(ler('nucleo/05-git-github-e-ci.md')));
+}
+
+// 030: segunda revisão independente (achados 1 a 20, menos a licença)
+{
+  const t = (c) => (existsSync(join(RAIZ, c)) ? ler(c) : '');
+  const claudeProjM = t('modelos/CLAUDE-projeto.md');
+  const precM = (claudeProjM.split('## Quando uma skill do Addy diz outra coisa')[1] || '').split('\n## ')[0];
+  // Uma lista de tarefas: as issues (a regra da própria planning-and-task-breakdown)
+  const comTodo = vivos.filter(([n, x]) => /todo\.md/.test(x) && n !== 'modelos/CLAUDE-projeto.md').map(([n]) => n);
+  checar('030: as issues são a lista de tarefas; nenhum arquivo ativo pede o tasks/todo.md', comTodo.length === 0, comTodo.join(', '));
+  checar('030: a tabela do CLAUDE.md do projeto diz que as issues substituem o tasks/todo.md', /planning-and-task-breakdown[^\n]*\|[^\n]*em vez do `tasks\/todo\.md`/.test(precM));
+  // Uma sessão de Builder por issue, aberta pela Lead em sequência
+  const bld = t('modelos/agentes/builder.md');
+  checar('030: o Builder constrói uma issue por sessão e não pega a próxima', bld.includes('uma issue por sessão') && !/pegue a próxima tarefa|segue o plano em sequência/.test(bld));
+  for (const c of ['modelos/agentes/lead.md', 'nucleo/02-sessoes-e-papeis.md']) checar(`030: ${c} diz uma sessão de Builder por issue, em sequência`, t(c).includes('uma sessão por issue'));
+  const emSequencia = vivos.filter(([, x]) => /segue as tarefas do plano em sequência|segue o plano em sequência|pega a próxima depois de entregar/.test(x)).map(([n]) => n);
+  checar('030: nenhum arquivo diz que a mesma Builder segue o plano', emSequencia.length === 0, emSequencia.join(', '));
+  // Restos de versões antigas
+  const restos = /\bos especialistas\b|\bum especialista\b|\bdos especialistas\b|agentes especialistas|especialistas do risco|e especialistas\b|Builder do tema|responsável pelo tema|modo com especialistas|Frontend transforma|\| especialista \||Especialista:|única fonte de regras|cópia local/;
+  const comRestos = [...vivos, ['imagens/trilhas.svg', t('imagens/trilhas.svg')]].filter(([, x]) => restos.test(x)).map(([n, x]) => `${n} (${x.match(restos)[0]})`);
+  checar('030: sem restos de especialistas, cópia local, Frontend e "única fonte de regras"', comRestos.length === 0, comRestos.join(', '));
+  // Política: as fontes de regra do projeto passam pela pessoa
+  const regras = (JSON.parse(t('modelos/aprovacoes.json') || '{}').areas_sensiveis || {}).regras || [];
+  for (const c of ['processo/DESENVOLVIMENTO.md', 'processo/referencias/**']) checar(`030: a política protege ${c}`, regras.includes(c));
+  // Atualização e caminho sem plugin
+  checar('030: o README manda atualizar o plugin instalado', readme.includes('/plugin update metodo@metodo-de-desenvolvimento'));
+  checar('030: o README diz que sem o plugin as sessões não acham o método', readme.includes('não acham o método'));
+  // Padrões alinhados
+  checar('030: o Builder confere a WCAG 2.2 AA', bld.includes('WCAG 2.2 AA'));
+  checar('030: o CLAUDE.md do projeto declara o lugar dos ADRs', /documentation-and-adrs[^\n]*processo\/decisoes\//.test(claudeProjM));
+  checar('030: a Definição de Pronto lembra o aprovo #N do Profundo', /Definição de Pronto pede[^\n]*aprovo #N/.test(t('nucleo/03-skills-e-testes.md')));
+  checar('030: referência do Designer: security-and-hardening é do Architect e do Builder', /`security-and-hardening` \| Architect e Builder/.test(t('modelos/referencias/designer.md')));
+  checar('030: referência do Product: security-and-hardening inclui o Builder', /`security-and-hardening`[^\n]*Builder/.test(t('modelos/referencias/product.md')));
+  checar('030: referência do Architect: shipping-and-launch é do Builder e da Lead', /`shipping-and-launch` \| Builder e Lead/.test(t('modelos/referencias/architect.md')));
+  checar('030: referência da Lead: code-simplification como o Builder faz', /code-simplification[^\n]*antes do PR/.test(t('modelos/referencias/lead.md')));
+  checar('030: metodo:consultar mostra as decisões', t('skills/consultar/SKILL.md').includes('decisoes/'));
+  checar('030: /metodo:atualizar-projeto atualiza a versão nos dois arquivos', t('skills/atualizar-projeto/SKILL.md').includes('processo/DESENVOLVIMENTO.md'));
+  // Segunda passada da revisão
+  checar('031: o núcleo 01 diz que a Lead abre a sessão da próxima issue', t('nucleo/01-fluxo-de-ponta-a-ponta.md').includes('abre a sessão da próxima issue') && !t('nucleo/01-fluxo-de-ponta-a-ponta.md').includes('entrega a próxima tarefa à Builder'));
+  checar('031: o README mostra uma sessão de Builder por issue e cita a decisão', /\| \*\*Builder\*\* \| Sessão, uma por issue/.test(readme) && readme.includes('decisoes/031-builder-por-issue-e-issues-como-lista.md'));
+  checar('031: a figura da equipe mostra uma sessão por issue', t('imagens/equipe.svg').includes('Uma sessão por issue') && !t('imagens/equipe.svg').includes('uma tarefa por vez'));
+  checar('031: o DESENVOLVIMENTO.md gerado fala em uma issue por sessão', t('scripts/novo-projeto.sh').includes('uma issue por sessão') && !t('scripts/novo-projeto.sh').includes('uma tarefa por vez'));
+  checar('030: referência do Designer: shipping-and-launch é do Builder e da Lead', /`shipping-and-launch` \| Builder e Lead/.test(t('modelos/referencias/designer.md')));
+  checar('031: no Orca a branch da Builder sai do --name (builder/<N>-<slug>), exceção registrada no núcleo 05', t('nucleo/05-git-github-e-ci.md').includes('builder/<N>-<slug>'));
+  checar('030: decisão 029 sem a frase incompleta', !t('decisoes/029-alinhamento-dos-agentes.md').includes('e um subagente pode;'));
+}
+
 // Resultado
 if (falhas.length) {
   console.log(`✗ ${falhas.length} de ${total} verificações falharam:\n`);

@@ -2,7 +2,7 @@
 
 **Data:** 2026-11-26
 
-**Status:** aceita por pedido explícito da pessoa, sem caso real.
+**Status:** aceita por pedido explícito da pessoa, sem caso real. A distribuição pelo plugin foi substituída pela [decisão 030](030-metodo-como-plugin.md); as 28 skills antigas continuam fora.
 
 **Caso de origem:** nenhum. É a primeira etapa da reformulação do AI Development.
 

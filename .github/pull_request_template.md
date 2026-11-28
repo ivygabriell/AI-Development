@@ -6,5 +6,6 @@ Registre o problema, o resultado esperado e como conferiu a mudança. Inclua as 
 
 ## Checklist
 - [ ] `node scripts/verificar.mjs` passa
+- [ ] Se mexi no plugin (`.claude-plugin/`, `skills/`, `VERSION`): `claude plugin validate .` passa
 - [ ] Se mudei uma regra do núcleo: registrei uma decisão em `decisoes/` e atualizei `CHANGELOG.md` e `VERSION`
 - [ ] Sem e-mail, telefone, token ou dado pessoal em nenhum arquivo

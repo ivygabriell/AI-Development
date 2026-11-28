@@ -7,7 +7,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Qualquer um abre (a pessoa, uma Builder, um especialista, o monitoramento). A **Lead** faz a triagem: incidente (produção fora do ar, dados de usuários, segurança) vai para a pessoa na hora; bug comum, a Lead encaixa na prioridade já aprovada, completa os campos finais e abre a Builder.
+        Qualquer um abre (a pessoa, uma sessão, o monitoramento). A **Lead** faz a triagem: incidente (produção fora do ar, dados de usuários, segurança) vai para a pessoa na hora; bug comum, a Lead encaixa na prioridade já aprovada, completa os campos finais e abre a Builder.
   - type: textarea
     id: aconteceu
     attributes:
