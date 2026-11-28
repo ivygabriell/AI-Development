@@ -10,6 +10,7 @@ A infraestrutura que sustenta o método: branches, Pull Requests, verificação 
 - Nome: `feat/` (funcionalidade), `fix/` (correção), `chore/` (configuração e manutenção) ou `docs/` (documentação) + *slug* em minúsculas com hifens.
 - Commits em **Conventional Commits** (`feat: ...`, `fix: ...`, `chore: ...`, `docs: ...`), pequenos, com a mensagem dizendo o porquê. Se o projeto exige atribuição de coautoria, mantenha o trailer padrão em todos.
 - Envie a branch **antes** de integrar: `git push -u origin fix/menu-mobile`.
+- **Branches curtas e PRs pequenos**, como em `git-workflow-and-versioning`: a branch vive de 1 a 3 dias, e o PR fica perto de ~100 linhas. Acima de ~1000 linhas, divida pelo roteiro de `code-review-and-quality`. A única diferença em relação ao Addy é que a branch integrada não se apaga: ela fica no GitHub como histórico ([decisão 003](../decisoes/003-branches-integradas-ficam-no-github.md)).
 
 ## Fluxo de Pull Request
 
@@ -84,10 +85,13 @@ Notas: troque `"Testes, tipos e build"` pelo nome do seu job; `strict: true` obr
 
 ## Estrutura do projeto
 
-O método mantém a raiz do projeto limpa (decisão 016). Tudo o que ele cria fica em `processo/`; na raiz só ficam o que as ferramentas e o GitHub exigem ali e o código:
+O método mantém a raiz do projeto limpa (decisão 016). Tudo o que ele cria fica em `processo/`. Na raiz só ficam o que as ferramentas e o GitHub exigem ali, os artefatos que os comandos do Agent Skills procuram em caminho fixo (decisão 023) e o código:
 
 ```text
 README.md  CLAUDE.md  AGENTS.md   (o CLAUDE.md e o AGENTS.md são curtos e importam processo/)
+SPEC.md  SPEC-<mudança>.md        (a spec, pelo spec-driven-development)
+CONSTRAINTS.md                    (as metas de qualidade, pelo constraint-driven-development)
+tasks/                            (plan.md e todo.md, pelo planning-and-task-breakdown)
 .github/                          (CI, formulários de issue e modelo de PR)
 processo/                         (DESENVOLVIMENTO.md, memoria-do-projeto.md, requisitos.md, telas/, agentes/, referencias/, scripts/, seguranca.md...)
 src/ ...                          (o código)

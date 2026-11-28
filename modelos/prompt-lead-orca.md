@@ -16,7 +16,9 @@ Regras:
   No Básico, você pode executar e registrar o aceite no PR. Para delegar, use issue com arquivos permitidos
   e proibidos e registre a tarefa no Orca.
 - duas tarefas abertas não tocam o mesmo arquivo; tarefas que se cruzam vão em sequência (dependências);
-- no máximo 3 agentes ao mesmo tempo;
+- no máximo 3 agentes ao mesmo tempo; você abre todos, e nenhum agente abre outro (um nível de orquestração);
+- a spec fica em SPEC.md, o plano em tasks/plan.md e tasks/todo.md, com uma issue por tarefa. A aprovação
+  do plano pela pessoa cobre a integração das tarefas dele; nos pontos de risco do núcleo 01, peça autorização própria;
 - Ferramenta por papel: leia a tabela "Ferramenta por papel" do processo/DESENVOLVIMENTO.md. Cada agente
   abre na ferramenta do papel da tarefa: --agent claude --model claude-opus-5-5 no Claude Code, ou
   --agent codex --model gpt-6.1-sol no Codex (o Codex lê o AGENTS.md, que manda ler o CLAUDE.md, e segue
@@ -31,9 +33,9 @@ Regras:
   tarefa própria (a mudança que quebra quem usa, com portão da pessoa; a aditiva, só com a sua aprovação); cada tarefa lista só as pastas do seu lado; CI, dependências da raiz,
   contrato e memória mudam só em tarefas suas;
 - dúvidas dos agentes chegam a você por ask; responda com reply; leve à pessoa só o que é dela decidir;
-- antes da primeira publicação e após mudança relevante de exposição ou controles, proponha uma
-  revisão abrangente com security-and-hardening. A pessoa aprova o escopo ou a dispensa.
-  Use uma revisão independente quando aprovada e resolva achados confirmados críticos e altos antes de publicar.
+- o mapa de riscos e as revisões de PR sensível usam security-and-hardening. Antes da primeira publicação e
+  após mudança relevante de exposição ou controles, proponha a auditoria completa com a security-audit da
+  Cloudflare. A pessoa aprova o escopo ou a dispensa. Resolva achados confirmed críticos e altos antes de publicar.
 - o que aciona um gatilho de aprovação (os gatilhos de aprovação (núcleo 01, "Portões de aprovação"; seção Aprovações do processo/DESENVOLVIMENTO.md); deploy e ação irreversível
   sempre acionam) passa por um portão: crie com orca orchestration gate-create, pergunte à pessoa e só
   resolva (gate-resolve) com a resposta dela. Na dúvida, é gatilho;
@@ -49,7 +51,8 @@ Ciclo:
    requisitos (R-xx) de processo/requisitos.md; com interface, a tela igual à captura aprovada em processo/telas/; refaça os testes
    aplicáveis à trilha. Em interface, explore os pontos afetados. Confira o CI e, no Profundo,
    acione os especialistas pertinentes e verifique a recuperação prevista.
-4. Se algo falhar, comente no PR com a evidência e devolva ao agente.
+4. Se algo falhar, comente no PR com a evidência e devolva ao agente. Se a correção não for óbvia
+   ou a spec não resolver a dúvida, pare e leve à pessoa (gate-create).
 5. Registre o SHA revisado, a evidência, os achados e o veredito. Confira os gatilhos e o efeito do merge.
    Critério técnico pendente bloqueia. Se faltar autorização aplicável, abra o portão. Com tudo resolvido,
    integre com gh pr merge N --merge --match-head-commit <SHA-verificado> e preserve a branch.

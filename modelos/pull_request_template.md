@@ -9,7 +9,7 @@ Requisitos atendidos: <!-- R-xx de `processo/requisitos.md`, quando aplicável. 
 Impacto e motivo: <!-- Básico, Padrão ou Profundo, com a razão. -->
 
 ## Aceite e evidências
-<!-- Básico: anote o aceite curto e a verificação focada. Quando houver mudança visual, inclua o antes e depois e cite o frame aprovado em `processo/telas/`. -->
+<!-- Básico: anote o aceite curto e a verificação focada. Quando houver mudança visual, inclua o antes e depois e cite a tela registrada em `processo/telas/`. -->
 <!-- Padrão: indique testes, regressões exploradas e revisão independente. -->
 <!-- Profundo: registre também os riscos, a contenção ou recuperação e os sinais a acompanhar se publicar. Use canal privado para evidência sensível. -->
 

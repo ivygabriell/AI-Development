@@ -4,7 +4,7 @@ Este arquivo é lido automaticamente por qualquer sessão do Claude Code aberta 
 
 ## Objetivo deste repositório
 
-Este repositório mantém o fluxo de desenvolvimento do AI Development para Claude Code e Codex. O Agent Skills do Addy Osmani fornece as práticas de execução. O núcleo define as trilhas, os responsáveis e os portões. Aqui mantemos apenas o método, os modelos e os scripts de apoio.
+Este repositório mantém o fluxo de desenvolvimento do AI Development para Claude Code e Codex. O método usa só duas fontes de skills: o Agent Skills do Addy Osmani, que fornece as práticas de execução, e a `security-audit` da Cloudflare, na auditoria completa de segurança ([decisão 023](decisoes/023-addy-e-cloudflare-como-fontes.md)). O núcleo define as trilhas, os responsáveis e os portões. Aqui mantemos apenas o método, os modelos e os scripts de apoio.
 
 ## Como esta sessão trabalha
 

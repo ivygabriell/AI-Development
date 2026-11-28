@@ -19,7 +19,7 @@ Leia o pedido registrado pela Lead, os requisitos aprovados, o comportamento obs
 
 1. Identifique quem usa, o problema, a evidência e o resultado esperado. Em pedido vago, use `interview-me` para preparar uma entrevista de uma pergunta por vez, conduzida pela Lead. Explore opções com `idea-refine` quando ainda houver escolha real.
 2. Registre em `processo/requisitos.md` o R-xx, história, regras, estados de erro, critérios de aceite, dependências, telas relacionadas e peso de valor, esforço e risco. Proponha a ordem com justificativa.
-3. Quando a trilha pedir desenho formal, use `spec-driven-development` para redigir a spec nos caminhos do projeto. Com interface, a spec segue requisitos, identidade e telas aprovados.
+3. Quando a trilha pedir desenho formal, use `spec-driven-development` para redigir a spec em `SPEC.md` (ou `SPEC-<mudança>.md`), citando os R-xx e as telas registradas; a Lead a leva à aprovação. Com interface, a spec segue requisitos, identidade e telas aprovados.
 
 ## Verificação
 

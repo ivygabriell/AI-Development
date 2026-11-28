@@ -4,22 +4,25 @@ As dez fases (0 a 9) são a referência da ideia ao fechamento. O impacto da tar
 
 ## Ciclo do Agent Skills
 
-O [Agent Skills](https://github.com/addyosmani/agent-skills) fornece as práticas de desenvolvimento. A Lead escolhe a trilha e aplica as skills abaixo quando a evidência ou o risco pede. Use as aprovações, os caminhos e os responsáveis deste fluxo ao executar uma skill.
+O método usa só duas fontes de skills ([decisão 023](../decisoes/023-addy-e-cloudflare-como-fontes.md)). O [Agent Skills](https://github.com/addyosmani/agent-skills) do Addy Osmani orienta todas as fases. A [`security-audit` da Cloudflare](https://github.com/cloudflare/security-audit-skill) faz a auditoria completa de segurança. Este núcleo não reescreve as skills: ele diz quando cada uma entra, quem decide e onde fica a evidência.
 
 | Fase do AI Development | Prática do Addy | Entrega |
 |---|---|---|
 | 0–1 · Entender e investigar | `interview-me`, `idea-refine`, `context-engineering` e `source-driven-development`, conforme a lacuna | Intenção, estado atual e referências verificadas |
-| 2 · Definir | `spec-driven-development` e, se houver fronteira sensível, `security-and-hardening` | Aceite curto ou spec e riscos, conforme a trilha |
-| 3 · Planejar | `planning-and-task-breakdown` | Issue ou plano com entregas pequenas, dependências e verificações |
-| 4 · Construir | `incremental-implementation` e `test-driven-development` | Um resultado verificável por tarefa, com evidência |
-| 5 · Validar | `code-review-and-quality`; verificações de navegador, segurança ou desempenho conforme o risco | Parecer, resultados dos testes e pendências |
+| 2 · Definir | `spec-driven-development`, `constraint-driven-development` e, se houver fronteira sensível, `security-and-hardening` | `SPEC.md`, `CONSTRAINTS.md` e riscos, conforme a trilha |
+| 3 · Planejar | `planning-and-task-breakdown` | `tasks/plan.md`, `tasks/todo.md` e uma issue por tarefa |
+| 4 · Construir | `incremental-implementation` e `test-driven-development`; `doubt-driven-development` no Profundo | Um resultado verificável por tarefa, com evidência |
+| 5 · Validar | `code-review-and-quality`, `code-simplification`; navegador, segurança ou desempenho conforme o risco | Parecer, resultados dos testes e pendências |
 | 6 · Integrar | `git-workflow-and-versioning` | PR com CI verde e revisão no commit que será integrado |
-| 7 · Publicar | `shipping-and-launch` e, quando pertinente, `observability-and-instrumentation` | Decisão de prontidão, autorização e verificação após deploy |
-| 8–9 · Manter e fechar | `debugging-and-error-recovery` e `documentation-and-adrs` | Regressões cobertas, memória atualizada e decisões relevantes |
+| 7 · Publicar | `shipping-and-launch`, `observability-and-instrumentation` e a `security-audit` da Cloudflare antes da primeira publicação | Decisão de prontidão, autorização e verificação após deploy |
+| 8–9 · Manter e fechar | `debugging-and-error-recovery`, `deprecation-and-migration` e `documentation-and-adrs` | Regressões cobertas, memória atualizada e decisões relevantes |
 
+- **Artefatos nos caminhos do Addy.** A spec fica em `SPEC.md` na raiz. A mudança numa spec existente fica em `SPEC-<mudança>.md`. O plano fica em `tasks/plan.md` e a lista de tarefas em `tasks/todo.md`, e cada tarefa é uma issue que o plano cita. As metas de qualidade ficam em `CONSTRAINTS.md`. Assim os comandos do Addy encontram tudo sem adaptação. O resto do processo continua em `processo/`.
 - **Projeto novo:** defina os requisitos, aprove o desenho e a spec, planeje e entregue um incremento de cada vez.
-- **Projeto existente:** leia as regras, os testes e o comportamento relevante antes de mudar. Se faltar uma rede de segurança para o trecho afetado, fixe o comportamento atual em um teste de caracterização antes de refatorar. Para bug, registre o comportamento esperado e veja o teste falhar antes da correção.
-- **Ferramentas:** a Lead pode usar as personas no Claude Code para obter pareceres. No Codex, usa as skills em sessões de revisão. Comandos do pacote são úteis quando respeitam os caminhos e portões do projeto. `/build auto` fica restrito ao trecho já aprovado e para em novo gatilho. `/ship` produz um parecer de prontidão. A autorização de publicação vem da pessoa.
+- **Projeto existente:** comece por `context-engineering` e pelos testes do trecho afetado. Se faltar rede de segurança, fixe o comportamento atual num teste de caracterização antes de refatorar. Para bug, veja o teste falhar antes da correção.
+- **Comandos.** No Claude Code, use os comandos do plugin com o prefixo: `/agent-skills:spec`, `/agent-skills:plan`, `/agent-skills:build`, `/agent-skills:review`, `/agent-skills:ship`. O prefixo evita a colisão com os comandos `review` e `ship` do próprio Claude Code. `/agent-skills:build auto` roda o plano aprovado de uma vez e para nos pontos de risco. `/agent-skills:ship` devolve um parecer de prontidão; quem autoriza a publicação é a pessoa. No Codex, chame a skill com `@` (por exemplo, `@spec-driven-development`).
+- **Personas.** No Claude Code, a Lead pede pareceres a `code-reviewer`, `test-engineer`, `security-auditor`, `accessibility-auditor` e `web-performance-auditor`. No Codex, uma sessão independente recebe o mesmo recorte e a skill correspondente.
+- **Roteamento.** As duas ferramentas escolhem as skills sozinhas pela descrição. Não pré-carregue `using-agent-skills` no `CLAUDE.md`, no `AGENTS.md` nem num prompt.
 
 ## Classificação do pedido
 
@@ -41,7 +44,7 @@ A Lead classifica antes da implementação e registra na issue ou no PR, em uma 
 
 | Exemplo | Enquadramento |
 |---|---|
-| Trocar a cor de um botão local, dentro da identidade aprovada | **Básico.** Atualize apenas o frame afetado se o design mudou. Confira a cor, o contraste e os estados afetados no navegador. Aceite curto no PR, sem spec, divisão de tarefas, revisão em cinco eixos ou auditoria de segurança. |
+| Trocar a cor de um botão local, dentro da identidade aprovada | **Básico.** Atualize apenas a tela afetada no desenho e no registro, se o design mudou. Confira a cor, o contraste e os estados afetados no navegador. Aceite curto no PR, sem spec, divisão de tarefas, revisão em cinco eixos ou auditoria de segurança. |
 | Alterar uma cor compartilhada em várias telas ou criar um filtro numa listagem | **Padrão** se o alcance for conhecido e a volta for viável. Na cor compartilhada, confira contraste e estados nos usos afetados. No filtro, aprove o comportamento novo e teste resultados, estado vazio e filtros existentes. |
 | Permitir exportação de dados de clientes, corrigir falha de autorização ou executar uma migração destrutiva em produção | **Profundo.** Confirme o alcance, envolva Security ou Ops conforme o risco e passe pelo portão antes da ação. Na migração sem volta, registre a recuperação e a contenção possíveis. |
 
@@ -65,10 +68,11 @@ A Lead classifica antes da implementação e registra na issue ou no PR, em uma 
 - **Entrada:** entendimento e achados.
 - **Ordem** ([decisão 015](../decisoes/015-requisitos-e-telas-antes-do-codigo.md)): **requisitos → identidade → telas → spec**, cada um com o seu portão; sem interface, **requisitos → spec**. Tudo é aprovado antes do plano, e portanto antes de qualquer código, inclusive do back.
 - **Requisitos:** o Product (sem o modo com especialistas, a Lead), no papel de engenheiro de requisitos ou PO, descreve cada requisito numa ficha de `processo/requisitos.md`, pelo [modelo de requisitos](../modelos/modelo-requisitos.md): história, regras de negócio, casos de erro, critérios de aceite, dependências, telas e o peso (valor, esforço, risco), com a prioridade proposta. A pessoa aprova a lista, os pesos e a ordem.
-- **Identidade e todas as telas, no Figma** (com interface): o Designer ([decisão 017](../decisoes/017-agente-designer.md); sem o modo com especialistas, a Lead) começa **pedindo as referências da pessoa** (sites, apps, marcas de que ela gosta, e os formatos desejados: celular, tablet, desktop), sem as quais não cria nada, e segue a ordem **referências → identidade → telas nos formatos desejados**. Cria no Figma, pelo servidor MCP oficial, seguindo o padrão **do token à tela**: 1) tokens (cores, tipografia, espaçamentos, em duas camadas), 2) componentes base com variantes e estados, 3) padrões (formulário, lista, vazio, erro), 4) todas as telas de cada requisito, com os estados (vazio, carregando, erro, sucesso), celular e desktop, e 5) o fluxo navegável. Com celular entre os formatos, vale o **mobile-first**: o celular é desenhado e construído primeiro, e tablet e desktop acrescentam. A identidade (etapas 1 a 3, com logo, ícones e tom de voz) tem o seu portão antes das telas (etapas 4 e 5). A cada aprovação da pessoa, o registro entra no repositório por PR: `processo/telas/` com uma captura por tela e estado, a data e o link do frame, e `processo/telas/tokens.json` com os tokens do Figma, e o catálogo `processo/telas/design-system.md`, que o Frontend transforma no design system do código. O link do arquivo fica na linha `Telas:` do `processo/DESENVOLVIMENTO.md`. Toda mudança de tela começa no Figma; o código segue só a versão registrada. Escrever no Figma exige assento Full: ligar é decisão da pessoa (gatilho de custo); sem ele, a pessoa desenha no Figma e os agentes só leem.
-- **Passos da spec:** use `spec-driven-development` quando a trilha exigir uma decisão escrita. Compare abordagens quando houver uma escolha relevante, feche a que foi aprovada e registre objetivo, escopo, limites, comandos de verificação e critérios em `processo/specs/`.
+- **Identidade e todas as telas** (com interface): o Designer ([decisão 017](../decisoes/017-agente-designer.md); sem o modo com especialistas, a Lead) começa **pedindo as referências da pessoa** (sites, apps, marcas de que ela gosta, e os formatos desejados: celular, tablet, desktop), sem as quais não cria nada, e segue a ordem **referências → identidade → telas nos formatos desejados**. Desenha na ferramenta de desenho do projeto, seguindo o padrão **do token à tela**: 1) tokens (cores, tipografia, espaçamentos, em duas camadas), 2) componentes base com variantes e estados, 3) padrões (formulário, lista, vazio, erro), 4) todas as telas de cada requisito, com os estados (vazio, carregando, erro, sucesso), celular e desktop, e 5) o fluxo navegável. Com celular entre os formatos, vale o **mobile-first**: o celular é desenhado e construído primeiro, e depois a tela se adapta a tablet e desktop. A identidade (etapas 1 a 3, com logo, ícones e tom de voz) tem o seu portão antes das telas (etapas 4 e 5). A cada aprovação da pessoa, o registro entra no repositório por PR: `processo/telas/` com uma captura por tela e estado, a data e o caminho ou link do original, `processo/telas/tokens.json` com os tokens e o catálogo `processo/telas/design-system.md`, que o Frontend transforma no design system do código. A linha `Telas:` do `processo/DESENVOLVIMENTO.md` diz onde o desenho está. O registro é a fonte: toda mudança de tela começa no desenho e no registro, e o código segue só a versão registrada. Ferramenta de desenho paga é gatilho de custo.
+- **Passos da spec:** use `spec-driven-development` (no Claude Code, `/agent-skills:spec`) quando a trilha exigir uma decisão escrita. A spec vai para `SPEC.md`, ou para `SPEC-<mudança>.md` quando muda uma spec existente, e cita os R-xx e as telas registradas em vez de repeti-los.
+- **Metas de qualidade:** no projeto novo, use `constraint-driven-development` para registrar em `CONSTRAINTS.md` as metas que o CI cobra (cobertura, acessibilidade, desempenho, testes-guarda). Ninguém enfraquece uma meta para passar.
 - **Mapa de riscos de segurança**, no desenho inicial e quando uma mudança afeta exposição ou controles. Use `security-and-hardening` para registrar em `processo/seguranca.md` quem usa, quais fronteiras são afetadas e quais controles viram critérios de aceite. O Security conduz quando acionado, e a Lead assume nos outros modos. [Revisão de segurança](03-skills-e-testes.md#revisão-de-segurança)
-- **Resultado:** `processo/requisitos.md`, a identidade e as telas no Figma registradas em `processo/telas/` (com interface) e a spec versionada, com o mapa de riscos.
+- **Resultado:** `processo/requisitos.md`, a identidade e as telas registradas em `processo/telas/` (com interface), o `SPEC.md` e o `CONSTRAINTS.md` versionados, com o mapa de riscos.
 - **Portão:** a pessoa aprova, nesta ordem, os requisitos (com os pesos e a ordem), a identidade e todas as telas (com interface) e a spec escrita.
 
 ## Fase 3 · Plano
@@ -76,7 +80,7 @@ A Lead classifica antes da implementação e registra na issue ou no PR, em uma 
 - **Profundidade:** o Básico segue com o aceite registrado. No Padrão, a issue basta quando há um único passo verificável. No Profundo, registre a sequência, dependências, verificações e como parar ou recuperar, conforme a ação.
 - **Entrada:** aceite confirmado e spec aprovada quando ela existir.
 - **Passos:** separe em tarefas que entregam um resultado verificável. Cada tarefa indica dependências, arquivos permitidos, aceite e verificação esperada. Quando uma entrega exigir várias camadas, prefira um recorte que funcione de ponta a ponta. Antes de trabalho paralelo de Back e Front, feche o contrato conforme a regra deste método.
-- **Resultado:** uma issue quando ela bastar. Para várias tarefas, plano em `processo/planos/` com sequência, dependências e links das issues. A issue registra o estado de sua tarefa.
+- **Resultado:** uma issue quando ela bastar. Para várias tarefas, use `planning-and-task-breakdown` (no Claude Code, `/agent-skills:plan`): o plano vai para `tasks/plan.md`, com a linha `Source spec:`, e a lista para `tasks/todo.md`. Cada tarefa vira uma issue, e o plano lista as issues em ordem. A issue registra o estado da sua tarefa.
 - **Portão:** a pessoa aprova o plano de projeto novo, mudança arquitetural ou trabalho com gatilho. A Lead decide os passos dentro do que já foi aprovado e escolhe entre execução inline, sessões divididas e Orca, com especialistas quando o projeto tiver esse modo. A Lead fica por padrão no Claude Code. A linha `Lead:` e a tabela Ferramenta por papel em `processo/DESENVOLVIMENTO.md` registram a escolha. Veja [Sessões e papéis](02-sessoes-e-papeis.md).
 
 ## Fase 4 · Construir com TDD
@@ -110,13 +114,13 @@ A Lead pode integrar sem pedir nova validação da pessoa quando o PR atende aos
 2. **Evidência.** As verificações esperadas da trilha passaram. O PR aponta o commit, o resultado e as evidências. Revisões exigidas pelo projeto ou pela trilha cobrem o mesmo estado da mudança.
 3. **Estado do PR.** O PR está aberto, fora de rascunho, sem conflito e com as regras da branch atendidas. O CI esperado está presente e verde para o commit atual. Check ausente, pendente ou falho precisa ser resolvido.
 4. **Achados.** Críticos e importantes estão resolvidos. Evidência indispensável em falta bloqueia o merge. Achados menores podem virar pendências registradas.
-5. **Autorização.** A Lead confere os [gatilhos](#portões-de-aprovação). Uma autorização anterior serve quando identifica a mudança, abrange a integração e seus efeitos e mantém válidas as condições registradas. Aprovar spec, plano ou revisão técnica por si só autoriza apenas a ação indicada.
+5. **Autorização.** A pessoa aprova o que vai ser integrado, como na Definição de Pronto do Addy. Como no `/agent-skills:build auto`, a **aprovação do plano** (uma resposta inequívoca, não "parece bom") cobre a integração das tarefas dele quando a evidência está completa. Sem plano, a issue de um passo que a pessoa aprovou faz esse papel, e no Básico basta o pedido explícito dela. Registre a resposta na issue ou no PR. A Lead confere os [gatilhos](#portões-de-aprovação). Ela para e leva à pessoa uma falha sem correção óbvia ou uma ambiguidade que a spec não resolve, e pede autorização própria quando a tarefa toca autenticação ou permissões, migração destrutiva, pagamentos, exclusões, publicação, segredos ou qualquer coisa que `git revert` não desfaça.
 
 | Trilha | Quando integrar direto | Exemplos |
 |---|---|---|
 | **Básico** | Escopo aprovado, alteração reversível, verificação focada da Lead e todos os critérios comuns. | Correção de texto, ajuste visual local ou documentação interna. |
 | **Padrão** | Escopo aprovado e reversível, testes proporcionais e revisão independente. Em projeto com duas ferramentas, inclua a revisão cruzada. | Correção que restaura comportamento combinado, refatoração interna protegida por testes ou campo opcional compatível dentro do contrato aprovado. |
-| **Profundo** | Verificação independente especializada, contenção ou recuperação prevista e autorização explícita para integrar a mudança com os efeitos identificados. A Lead usa a autorização já registrada e válida. | Correção de permissão em PR cujo escopo, controles e integração a pessoa já autorizou. |
+| **Profundo** | Verificação independente especializada, contenção ou recuperação prevista e autorização explícita para integrar a mudança com os efeitos identificados. A aprovação do plano não basta: o ponto de risco tem autorização própria. | Correção de permissão em PR cujo escopo, controles e integração a pessoa já autorizou. |
 
 ### Resultado da verificação
 
@@ -130,7 +134,7 @@ Ao mudar o commit ou a base, confirme de novo as verificações e revisões afet
 
 - **Entrada:** `main` verde.
 - **Passos:** confirme a versão e o alvo da publicação. Para ajuste básico, verifique o ponto alterado após publicar e saiba como voltar. Amplie a verificação conforme o risco: configuração, endereço público, indexação, desempenho, acessibilidade, monitoramento e recuperação. Se houver dados fictícios de exemplo, **uma trava automática** impede a publicação enquanto eles existirem.
-- **Revisão de segurança abrangente:** antes da primeira publicação e após mudança relevante de exposição ou controles, o Security ou a Lead propõe o escopo com `security-and-hardening`. A pessoa aprova a revisão ou registra a dispensa. Achado confirmado crítico ou alto bloqueia a publicação até correção. [Roteiro de segurança](03-skills-e-testes.md#revisão-de-segurança)
+- **Auditoria completa de segurança:** antes da primeira publicação e após mudança relevante de exposição ou controles, o Security ou a Lead propõe o escopo da `security-audit` da Cloudflare. A auditoria custa cota e abre muitos subagentes, então a pessoa aprova o escopo ou registra a dispensa. Achado `confirmed` crítico ou alto bloqueia a publicação até a correção. [Roteiro de segurança](03-skills-e-testes.md#revisão-de-segurança)
 - **Resultado:** o produto no ar.
 - **Portão:** a pessoa autoriza a publicação. Se publicar for efeito do merge, esse portão vem antes de integrar. No Profundo, registre também o que observar após publicar e quando interromper ou reverter.
 
@@ -166,7 +170,7 @@ Sem gatilho, decide a Lead e registra na issue, no PR ou na memória do projeto.
 | Fica com a pessoa | Passa para a Lead |
 |---|---|
 | Entendimento ainda ambíguo, requisitos novos (com pesos e ordem), spec e plano formais | Integrar um PR que atenda à [integração direta](#integração-direta), com nenhum gatilho pendente |
-| A identidade e todas as telas (Figma e `processo/telas/`); tela ou requisito novo no meio do projeto | Ajuste pequeno numa tela aprovada, que não muda fluxo, conteúdo nem identidade (espaço, alinhamento, quebra de texto), feito no Figma primeiro e registrado |
+| A identidade e todas as telas (o desenho e o registro em `processo/telas/`); tela ou requisito novo no meio do projeto | Ajuste pequeno numa tela aprovada, que não muda fluxo, conteúdo nem identidade (espaço, alinhamento, quebra de texto), feito no desenho primeiro e registrado |
 | Mudança de escopo ou de critério de aceite já aprovado | Aceite curto e passos da tarefa dentro do escopo |
 | Contrato da API que **quebra** quem usa; migração que apaga ou transforma dados | Mudança **aditiva** no contrato (um campo novo opcional) |
 | Serviço ou plano pago, recurso de nuvem, auditoria completa de segurança | Dependência gratuita e comum, refatoração interna, testes, documentação, correção de bug que não muda o comportamento combinado |

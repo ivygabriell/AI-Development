@@ -126,7 +126,7 @@ fi
 
 linha_especialistas=""
 if [[ $especialistas -eq 1 ]]; then
-  linha_especialistas="- Com agentes especialistas: cada agente lê primeiro o seu harness em \`processo/agentes/\` e atua dentro dele. A Lead coordena os especialistas, e cada especialista abre as suas Builders. Exige no Orca: Settings → Orchestration → Nested worker depth = 2."
+  linha_especialistas="- Com agentes especialistas: cada agente lê primeiro o seu harness em \`processo/agentes/\` e atua dentro dele. A Lead abre todas as sessões, especialistas e Builders, e nenhuma sessão abre outra. No Orca, mantenha o padrão Settings → Orchestration → Nested worker depth = 1."
 fi
 
 # Ferramenta padrão de cada papel (decisão 013): a mista, ou uma só com --agente
@@ -139,9 +139,9 @@ mkdir -p "$alvo/processo/telas"
 cat > "$alvo/processo/telas/README.md" <<'DOC'
 # Telas aprovadas
 
-O registro das telas aprovadas pela pessoa no Figma (decisão 015 do método). A cada aprovação, o Designer (sem o modo com especialistas, a Lead) acrescenta, num PR: uma captura por tela e estado (`R-NN-nome-estado.png`), a data e o link do frame, e atualiza `tokens.json` com os tokens do Figma. O código segue só a versão registrada aqui; toda mudança de tela começa no Figma. Projeto sem interface: escreva "sem interface" nesta linha e deixe a pasta assim.
+O registro das telas aprovadas pela pessoa (decisões 015 e 023 do método). É a fonte do desenho: o código segue só o que está aqui. A cada aprovação, o Designer (sem o modo com especialistas, a Lead) acrescenta, num PR: uma captura por tela e estado (`R-NN-nome-estado.png`), a data e onde está o original, e atualiza `tokens.json` e o catálogo `design-system.md`. Toda mudança de tela começa no desenho e neste registro, antes do código. Projeto sem interface: escreva "sem interface" nesta linha e deixe a pasta assim.
 
-| Tela (frame) | Requisitos | Estados | Aprovada em | Link do frame |
+| Tela | Requisitos | Estados | Aprovada em | Onde está o original |
 |---|---|---|---|---|
 DOC
 cat > "$alvo/processo/DESENVOLVIMENTO.md" <<DOC
@@ -149,7 +149,7 @@ cat > "$alvo/processo/DESENVOLVIMENTO.md" <<DOC
 
 Versão do método: $versao
 Lead: $lead
-Telas: (link do arquivo do Figma; registro em processo/telas/; "sem interface" se não houver)
+Telas: (onde o desenho fica; o registro em processo/telas/ é a fonte; "sem interface" se não houver)
 
 Consulte o núcleo e os modelos na cópia local do método. Este documento registra o que vale neste projeto.
 
@@ -164,7 +164,7 @@ Consulte o núcleo e os modelos na cópia local do método. Este documento regis
 
 ## Ferramenta por papel
 
-Cada sessão usa a ferramenta do seu papel; a Builder usa a do papel de quem a abre e vai para a outra quando a cota aperta (com passagem pela issue). No Orca: \`--agent claude --model claude-opus-5-5\` (Claude Code) ou \`--agent codex --model gpt-6.1-sol\` (Codex). Mudar esta tabela é uma decisão da pessoa, registrada na memória.
+Cada sessão usa a ferramenta do seu papel; a Builder usa a do papel da tarefa (a Lead a abre com o harness desse papel) e vai para a outra quando a cota aperta (com passagem pela issue). No Orca: \`--agent claude --model claude-opus-5-5\` (Claude Code) ou \`--agent codex --model gpt-6.1-sol\` (Codex). Mudar esta tabela é uma decisão da pessoa, registrada na memória.
 
 | Papel | Ferramenta padrão |
 |---|---|
@@ -189,7 +189,7 @@ A Lead registra a trilha, o motivo, a verificação e o portão aplicável na is
 
 ## Agent Skills
 
-Use o ciclo do núcleo 01. Registre a spec em \`processo/specs/\` quando a trilha exigir. Se houver várias tarefas, use \`processo/planos/\` para a sequência e as dependências. A issue guarda o aceite e a evidência da tarefa. Antes de seguir para a próxima, registre o comando e o resultado da verificação.
+Use o ciclo do núcleo 01, só com o Agent Skills e a \`security-audit\` da Cloudflare. Os artefatos ficam nos caminhos do Addy: a spec em \`SPEC.md\` (ou \`SPEC-<mudança>.md\`), o plano em \`tasks/plan.md\` e a lista em \`tasks/todo.md\`, com uma issue por tarefa, e as metas em \`CONSTRAINTS.md\`. No Claude Code, os comandos levam o prefixo (\`/agent-skills:spec\`, \`/agent-skills:plan\`, \`/agent-skills:build auto\`). A aprovação do plano pela pessoa cobre a integração das tarefas dele. A issue guarda o aceite e a evidência da tarefa. Antes de seguir para a próxima, registre o comando e o resultado da verificação.
 
 ## Comandos do projeto
 
@@ -208,7 +208,7 @@ Use o ciclo do núcleo 01. Registre a spec em \`processo/specs/\` quando a trilh
 - Ferramentas: consulte a tabela por papel. O Claude Code lê o \`CLAUDE.md\`. O Codex lê o \`AGENTS.md\`, que orienta a leitura do \`CLAUDE.md\`. Em projetos com duas ferramentas, faça revisão cruzada no Padrão e no Profundo. Quando a cota acaba, registre commit, branch e ponto de retomada na issue. Com back e front em tarefas paralelas, aprove o contrato da API antes da construção.
 ${linha_especialistas:+$linha_especialistas
 }- Para trazer este projeto à versão mais nova do método: compare a versão com o CHANGELOG.md da cópia local e proponha os ajustes numa branch.
-- Requisitos: \`processo/requisitos.md\` (fichas R-xx com o peso). Com interface, a identidade e todas as telas são aprovadas no Figma e registradas em \`processo/telas/\` antes do plano; o código segue a versão registrada.
+- Requisitos: \`processo/requisitos.md\` (fichas R-xx com o peso). Com interface, a identidade e todas as telas são aprovadas pela pessoa e registradas em \`processo/telas/\` antes do plano; o código segue a versão registrada.
 - Memória do projeto: \`processo/memoria-do-projeto.md\`.
 
 ## Antes do primeiro push para um repositório público
