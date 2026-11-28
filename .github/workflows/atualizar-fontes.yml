@@ -1,0 +1,57 @@
+# Rotina das fontes de skills (decisão 023): o Agent Skills do Addy e a security-audit da Cloudflare.
+# Toda segunda-feira, confere se alguma fonte tem commit novo e, se tiver, abre um PR que troca os SHAs
+# fixados em fontes.json e nos links do fluxo ativo. Quem integra é a pessoa, como em todo PR deste repositório.
+# Exige em Settings → Actions → General: "Allow GitHub Actions to create and approve pull requests".
+name: Atualizar fontes
+
+on:
+  schedule:
+    - cron: '0 9 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: atualizar-fontes
+  cancel-in-progress: false
+
+jobs:
+  atualizar:
+    name: Atualizar fontes
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Conferir se já há um PR aberto das fontes
+        id: aberto
+        run: |
+          n="$(gh pr list --label fontes --state open --json number --jq 'length')"
+          echo "aberto=$n" >> "$GITHUB_OUTPUT"
+      - name: Atualizar as fontes
+        id: aplicar
+        if: steps.aberto.outputs.aberto == '0'
+        run: |
+          node scripts/atualizar-fontes.mjs --aplicar --corpo "$RUNNER_TEMP/corpo.md"
+          if git diff --quiet; then echo "mudou=nao" >> "$GITHUB_OUTPUT"; else echo "mudou=sim" >> "$GITHUB_OUTPUT"; fi
+      - name: Abrir o PR
+        if: steps.aplicar.outputs.mudou == 'sim'
+        run: |
+          versao="$(tr -d '[:space:]' < VERSION)"
+          branch="chore/fontes-$versao"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add -A
+          git commit -m "chore: atualiza as fontes de skills ($versao)"
+          git push -u origin "$branch"
+          gh label create fontes --color 0e8a16 --description "Atualização das fontes de skills" --force
+          gh pr create --base main --head "$branch" --label fontes --title "chore: atualiza as fontes de skills ($versao)" --body-file "$RUNNER_TEMP/corpo.md"
+          gh workflow run verificar.yml --ref "$branch"

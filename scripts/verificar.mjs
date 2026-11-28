@@ -76,6 +76,8 @@ const OBRIGATORIOS = [
   'decisoes/025-agentes-como-personas.md',
   'decisoes/026-matriz-de-verificacao-e-aprovacao.md',
   'decisoes/027-politica-de-integracao.md',
+  'fontes.json',
+  'scripts/atualizar-fontes.mjs',
   'decisoes/007-back-com-codex-e-front-com-claude.md',
   'decisoes/008-agentes-especialistas.md',
   'modelos/agentes/_modelo-harness.md',
@@ -781,6 +783,59 @@ checar('026: VERSION é 14.0.0 ou maior', Number(versao.split('.')[0]) >= 14, ve
 checar('027: o núcleo 01 diz como a regra é garantida (política, CI e hooks)', fluxo.includes('### Como a regra é garantida') && ['processo/aprovacoes.json', 'Política de integração', 'guardar-integracao.mjs', 'registrar-aprovacao.mjs'].every((t) => fluxo.includes(t)));
 checar('027: a aprovação é a frase "aprovo #N" escrita pela pessoa', fluxo.includes('aprovo #N') && lead.includes('aprovo #'));
 checar('027: VERSION é 15.0.0 ou maior', Number(versao.split('.')[0]) >= 15, versao);
+
+// 15.1.0: as fontes de skills ficam fixadas num lugar só (fontes.json) e se atualizam por PR automático
+const fontes = existsSync(join(RAIZ, 'fontes.json')) ? JSON.parse(ler('fontes.json')) : {};
+checar('fontes.json: fixa o Agent Skills e a security-audit por SHA completo', ['agent-skills', 'security-audit'].every((k) => /^[0-9a-f]{40}$/.test(fontes[k]?.sha || '') && fontes[k]?.repo && fontes[k]?.ramo));
+const PADRAO_FIXADO = /github\.com\/(addyosmani\/agent-skills|cloudflare\/security-audit-skill)\/(?:blob|tree)\/([0-9a-f]+)/g;
+const fixadosErrados = vivos.flatMap(([n, t]) => [...t.matchAll(PADRAO_FIXADO)].filter(([, repo, sha]) => sha !== Object.values(fontes).find((f) => f.repo === repo)?.sha).map(([m]) => `${n}: ${m}`));
+checar('fontes.json: todo link fixado usa o SHA de fontes.json', fixadosErrados.length === 0, fixadosErrados.slice(0, 4).join('; '));
+const wfFontes = existsSync(join(RAIZ, '.github/workflows/atualizar-fontes.yml')) ? ler('.github/workflows/atualizar-fontes.yml') : '';
+checar('atualizar-fontes: roda toda semana e sob demanda, e dispara o verificador no PR', wfFontes.includes('schedule:') && wfFontes.includes('workflow_dispatch:') && wfFontes.includes('scripts/atualizar-fontes.mjs') && wfFontes.includes('gh workflow run') && wfFontes.includes('gh pr create'));
+checar('atualizar-fontes: o verificador aceita workflow_dispatch', ler('.github/workflows/verificar.yml').includes('workflow_dispatch:'));
+{
+  const base = mkdtempSync(join(tmpdir(), 'metodo-fontes-'));
+  try {
+    const copia = join(base, 'metodo');
+    for (const arq of execFileSync('git', ['ls-files'], { cwd: RAIZ, encoding: 'utf8' }).split('\n').filter(Boolean)) {
+      if (!existsSync(join(RAIZ, arq))) continue;
+      mkdirSync(dirname(join(copia, arq)), { recursive: true });
+      writeFileSync(join(copia, arq), readFileSync(join(RAIZ, arq)));
+    }
+    for (const arq of ['fontes.json', 'scripts/atualizar-fontes.mjs']) if (existsSync(join(RAIZ, arq))) writeFileSync(join(copia, arq), readFileSync(join(RAIZ, arq)));
+    const NOVO_ADDY = 'a'.repeat(40);
+    const velho = fontes['agent-skills']?.sha || '';
+    const respostas = {
+      'repos/addyosmani/agent-skills/commits/main': { sha: NOVO_ADDY },
+      'repos/cloudflare/security-audit-skill/commits/main': { sha: fontes['security-audit']?.sha },
+      'repos/addyosmani/agent-skills/releases/latest': { tag_name: '0.7.0' },
+      [`repos/addyosmani/agent-skills/compare/${velho}...${NOVO_ADDY}`]: { html_url: 'https://github.com/addyosmani/agent-skills/compare/x', total_commits: 2, commits: [{ sha: NOVO_ADDY, commit: { message: 'feat: nova skill\n\ncorpo' } }], files: [{ filename: 'skills/code-review-and-quality/SKILL.md', status: 'modified' }, { filename: 'skills/interview-me/SKILL.md', status: 'removed' }] },
+      [`repos/addyosmani/agent-skills/git/trees/${NOVO_ADDY}?recursive=1`]: { tree: [] },
+    };
+    const fakeGh = join(base, 'gh-falso.mjs');
+    writeFileSync(fakeGh, `#!/usr/bin/env node\nconst r = ${JSON.stringify(respostas)};\nconst a = process.argv.slice(2);\nconst alvo = a.find((x) => x.startsWith('repos/'));\nif (!(alvo in r)) { process.stderr.write('sem resposta para ' + alvo); process.exit(1); }\nprocess.stdout.write(JSON.stringify(r[alvo]));\n`);
+    chmodSync(fakeGh, 0o755);
+    const corpo = join(base, 'corpo.md');
+    const rodarF = (...a) => spawnSync(process.execPath, [join(copia, 'scripts/atualizar-fontes.mjs'), '--raiz', copia, ...a], { encoding: 'utf8', env: { ...process.env, FONTES_GH: fakeGh } });
+    let r = rodarF('--verificar');
+    checar('atualizar-fontes --verificar acusa a fonte nova sem mudar arquivos', r.status === 0 && r.stdout.includes('agent-skills') && JSON.parse(readFileSync(join(copia, 'fontes.json'), 'utf8'))['agent-skills'].sha === velho, r.stdout + r.stderr);
+    r = rodarF('--aplicar', '--corpo', corpo);
+    const fontesNovas = existsSync(join(copia, 'fontes.json')) ? JSON.parse(readFileSync(join(copia, 'fontes.json'), 'utf8')) : {};
+    checar('atualizar-fontes --aplicar troca o SHA em fontes.json e registra a versão', r.status === 0 && fontesNovas['agent-skills']?.sha === NOVO_ADDY && fontesNovas['agent-skills']?.versao === '0.7.0', r.stdout + r.stderr);
+    const refLeadCopia = existsSync(join(copia, 'modelos/referencias/lead.md')) ? readFileSync(join(copia, 'modelos/referencias/lead.md'), 'utf8') : '';
+    checar('atualizar-fontes --aplicar troca os links fixados', refLeadCopia.includes(`agent-skills/blob/${NOVO_ADDY}/`) && !refLeadCopia.includes(velho));
+    const decisaoCopia = readFileSync(join(copia, 'decisoes/023-addy-e-cloudflare-como-fontes.md'), 'utf8');
+    checar('atualizar-fontes --aplicar não reescreve o histórico (decisões, planos, CHANGELOG antigo)', decisaoCopia === ler('decisoes/023-addy-e-cloudflare-como-fontes.md'));
+    const v = readFileSync(join(copia, 'VERSION'), 'utf8').trim();
+    checar('atualizar-fontes --aplicar sobe a versão de correção e registra no CHANGELOG', v === versao.replace(/\.(\d+)$/, (m, n) => `.${Number(n) + 1}`) && readFileSync(join(copia, 'CHANGELOG.md'), 'utf8').includes(`## ${v}`), v);
+    const corpoTxt = existsSync(corpo) ? readFileSync(corpo, 'utf8') : '';
+    checar('atualizar-fontes: o corpo do PR traz o que mudou e os links que deixaram de existir', ['compare/x', 'feat: nova skill', 'skills/code-review-and-quality/SKILL.md', 'interview-me', 'não existem mais'].every((t) => corpoTxt.includes(t)), corpoTxt.slice(0, 300));
+    r = rodarF('--verificar');
+    checar('atualizar-fontes sem novidade diz que está em dia', r.status === 0 && /em dia/.test(r.stdout), r.stdout + r.stderr);
+  } finally {
+    rmSync(base, { recursive: true, force: true });
+  }
+}
 // Resultado
 if (falhas.length) {
   console.log(`✗ ${falhas.length} de ${total} verificações falharam:\n`);
