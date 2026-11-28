@@ -128,7 +128,7 @@ O [Orca](https://github.com/stablyai/orca) coordena vários agentes de código, 
 
 ### Claude Code e passagens
 
-**Todas as sessões rodam no Claude Code**, com o modelo `claude-opus-5-5` ([decisão 024](../decisoes/024-so-claude-code.md)): a Lead, os especialistas, as Builders e os revisores. No Orca, toda sessão abre com `--agent claude --model claude-opus-5-5`, e cada uma lê o `CLAUDE.md` do projeto no início.
+**Todas as sessões rodam no Claude Code**, com o modelo `claude-opus-5-5` ([decisão 024](../decisoes/024-so-claude-code.md)): a Lead, o Designer, as Builders e os revisores. No Orca, toda sessão abre com `--agent claude --model claude-opus-5-5`, e cada uma lê o `CLAUDE.md` do projeto no início.
 
 - **Revisão independente:** no Padrão e no Profundo, o PR recebe a revisão de uma persona do Agent Skills (`code-reviewer`, `test-engineer` e as outras, conforme o risco) ou de outra sessão com contexto limpo. Nunca da sessão que construiu. No Básico, a revisão focada da Lead basta.
 - **Passagem quando a cota acaba no meio da tarefa:** a Builder faz commit, envia a branch e **comenta na issue onde parou** e qual é o próximo passo. Quando a cota volta, a Lead abre outra sessão na **mesma branch**, e ela continua a partir do comentário e do campo "Plano e passo" da issue. O estado vive no Git, na issue e no `tasks/todo.md`, nunca só na conversa.
@@ -139,7 +139,7 @@ O [Orca](https://github.com/stablyai/orca) coordena vários agentes de código, 
 
 ### Com agentes especialistas
 
-A Lead chama especialistas conforme a tarefa. Cada papel tem um harness que define as entradas, a abordagem, a verificação e a entrega esperada. [Decisão sobre os harnesses](../decisoes/020-harnesses-agent-skills.md)
+Cada papel tem um harness, e o harness é a única fonte de regras da sessão: os prompts só apontam para ele ([decisão 029](../decisoes/029-alinhamento-dos-agentes.md)). O gerador instala os harnesses em todo projeto. [Decisão sobre os harnesses](../decisoes/020-harnesses-agent-skills.md)
 
 **Orquestração de um nível** ([decisão 023](../decisoes/023-addy-e-cloudflare-como-fontes.md)), como no Agent Skills: a Lead é a sessão principal. Ela abre cada sessão e junta os pareceres. Nenhuma sessão abaixo dela abre outras, e ninguém só repassa trabalho. Quem constrói uma tarefa é uma Builder, com um harness único que tem uma seção por tipo de tarefa (API e dados, interface, CI e publicação). O Designer entrega as telas. Product e Architect são guias que a Lead aplica na própria sessão, por padrão ([decisão 028](../decisoes/028-agentes-enxutos-e-penpot.md)). As personas do Addy (`code-reviewer`, `test-engineer`, `security-auditor`, `accessibility-auditor`, `web-performance-auditor`) são pareceristas que a Lead chama.
 
@@ -152,7 +152,7 @@ A Lead chama especialistas conforme a tarefa. Cada papel tem um harness que defi
 | Architect | estrutura, contrato da API, decisões técnicas e mapa de riscos de segurança | guia que a Lead aplica na própria sessão; sessão própria só quando o volume pede | decisão técnica, contrato, desenho inicial, mudança de exposição |
 | Auditoria | a `security-audit` da Cloudflare, sem harness, sob as regras do núcleo 03 | sessão que a Lead abre, com a aprovação da pessoa | antes da primeira publicação e em mudança relevante de exposição |
 
-- **Harnesses:** o gerador com `--especialistas` copia os modelos de [`modelos/agentes/`](../modelos/agentes/) para `processo/agentes/`. Cada harness segue a anatomia das personas do Agent Skills ([decisão 025](../decisoes/025-agentes-como-personas.md)): frontmatter com `name` e `description`, um parágrafo de identidade, a abordagem em passos com perguntas verificáveis, um modelo de resposta em markdown, regras numeradas e o bloco de composição (chame diretamente quando, chame por, não chame de outra sessão). Modelo, esforço e worktree ficam na tabela de sessões do harness da Lead.
+- **Harnesses:** o gerador copia sempre os modelos de [`modelos/agentes/`](../modelos/agentes/) para `processo/agentes/`. Cada harness segue a anatomia das personas do Agent Skills ([decisão 025](../decisoes/025-agentes-como-personas.md)): frontmatter com `name` e `description`, um parágrafo de identidade, a abordagem em passos com perguntas verificáveis, um modelo de resposta em markdown, regras numeradas e o bloco de composição (chame diretamente quando, chame por, não chame de outra sessão). Modelo, esforço e worktree ficam na tabela de sessões do harness da Lead.
 - **Composição:** a Lead aciona as revisões especializadas e reúne os pareceres. Um parecerista recomenda outra revisão à Lead; não a chama. O escopo e os portões do projeto governam o uso de skills e personas.
 - **Modelo:** `claude-opus-5-5` em todas as sessões. O esforço varia por papel e vai em todo `worker-start` (`--agent claude --model claude-opus-5-5 --effort <esforço>`).
 - **No Orca:** mantenha o padrão **Settings → Orchestration → Nested worker depth = 1**. A Lead abre todas as sessões com `worker-start --worktree new-child`, da pasta principal. A dúvida de qualquer sessão (`ask`) chega direto à Lead, que leva à pessoa só o que é dela decidir.
@@ -165,4 +165,4 @@ A Lead chama especialistas conforme a tarefa. Cada papel tem um harness que defi
 
 ## Como iniciar
 
-Use o [prompt da sessão Builder](../modelos/prompt-builder.md) e o [prompt da Lead](../modelos/prompt-lead.md). No Orca, use o [prompt da Lead no Orca](../modelos/prompt-lead-orca.md): ele substitui os dois. No modo com especialistas, a Lead usa o [harness dela](../modelos/agentes/lead.md) no lugar do prompt. Um bom primeiro passo é um **piloto pequeno**: 1 Lead e 1 Builder numa tarefa quase só de estilo ou de conteúdo, enquanto a Lead não muda código.
+Os prompts ([Lead](../modelos/prompt-lead.md), [Lead no Orca](../modelos/prompt-lead-orca.md) e [Builder](../modelos/prompt-builder.md)) só dizem qual harness ler: a regra mora num lugar só, o [harness](../modelos/agentes/lead.md) do papel. Quando duas instruções divergem, vale a ordem do `CLAUDE.md` do projeto, que também diz o que fazer quando uma skill do Addy contradiz o método. Um bom primeiro passo é um **piloto pequeno**: 1 Lead e 1 Builder numa tarefa quase só de estilo ou de conteúdo, enquanto a Lead não muda código.
