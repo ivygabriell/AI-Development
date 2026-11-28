@@ -2,6 +2,25 @@
 
 Segue [versionamento semântico](https://semver.org/lang/pt-BR/): **maior** quando a estrutura ou uma regra do núcleo muda de forma incompatível, **menor** quando entra conteúdo novo (cenário, lição, modelo), **correção** para ajustes de texto. Cada versão grande ou média ganha uma tag Git (`v2.0.0`).
 
+## 13.1.0 (2026-11-28)
+
+A Lead passa a se apoiar em conceitos consagrados da engenharia, como as skills do Addy fazem. É o primeiro agente montado assim. [Plano e fontes](planos/2026-11-28-lead-fundamentado.md)
+
+- A base `modelos/referencias/lead.md` reúne nove fontes lidas: o padrão, a velocidade e o tamanho das revisões do Google, as decisões tipo 1 e tipo 2 da Amazon, o Tech Lead de Will Larson, a qualidade interna de Martin Fowler, os lançamentos e o postmortem do Google SRE e as métricas DORA.
+- O harness da Lead aplica cada conceito:
+  - portas de mão única e de mão dupla na classificação;
+  - PRs de uma coisa só, perto de 100 linhas;
+  - delegação e desbloqueio;
+  - aprovação pela saúde do código, com Nit;
+  - revisão logo que o PR fica pronto;
+  - divergência por consenso ou escalada;
+  - portão de lançamento, postmortem sem culpa e DORA sem virar meta.
+- A Lead ganha uma tabela de desculpas comuns e respostas, no estilo das skills do Addy.
+- **Auditoria das skills da Lead.** As 26 skills do Addy e a da Cloudflare foram classificadas na referência da Lead.
+  - **Entram 15:** `code-review-and-quality`, `planning-and-task-breakdown`, `context-engineering`, `constraint-driven-development`, `doubt-driven-development`, `git-workflow-and-versioning`, `shipping-and-launch`, `documentation-and-adrs`, `debugging-and-error-recovery`, `test-driven-development`, `interview-me`, `spec-driven-development`, `incremental-implementation`, `browser-testing-with-devtools` e a `security-audit` (no portão e na triagem).
+  - **Ficam com outro papel 11**, que a Lead cobre quando o papel não está ativo.
+  - **Não se pré-carrega** `using-agent-skills`.
+
 ## 13.0.0 (2026-11-28)
 
 Os oito agentes passam a seguir a anatomia das personas do Agent Skills. [Decisão 025](decisoes/025-agentes-como-personas.md) · [Auditoria](planos/2026-11-28-agentes-como-personas.md)
