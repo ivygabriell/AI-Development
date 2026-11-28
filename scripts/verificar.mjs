@@ -197,7 +197,7 @@ const HARNESS_PARTES = ['## Abordagem', '## Formato da resposta', '## Regras', '
 const HARNESSES = ['lead', 'architect', 'designer', 'product', 'builder'];
 const HARNESS_PROPRIO = {
   architect: ['contrato da API', 'portão', 'mapa de riscos', '`security-and-hardening`', 'STRIDE', 'processo/seguranca.md', 'guia que a Lead aplica'],
-  builder: ['contrato da API', 'design system', 'processo/telas/', 'accessibility-auditor', 'web-performance-auditor', 'merge_ready', 'recuperação', 'branch da tarefa', 'não abre outras sessões', 'needs_validation', 'mobile-first', '### API e dados', '### Interface', '### CI e publicação'],
+  builder: ['contrato da API', 'design system', 'processo/telas/', 'accessibility-auditor', 'web-performance-auditor', 'merge_ready', 'recuperação', 'branch da tarefa', 'não abre outras sessões', 'needs_validation', 'mobile-first', '## Mapa de cenários'],
   designer: ['processo/telas/', 'tokens.json', 'design system', 'não tem Builders', 'nunca escreve código do produto', 'do token à tela', 'processo/telas/design-system.md', 'Penpot', 'export_shape', 'W3C DTCG'],
   product: ['critérios de aceite', 'entrevista', 'guia que a Lead aplica'],
   lead: ['gate-create', 'gate-resolve', 'code-reviewer', 'test-engineer', 'Básico', 'Padrão', 'Profundo'],
@@ -868,6 +868,20 @@ checar('028: nenhum limite antigo de sessões fora do histórico', limiteVelho.l
 checar('028: a Lead abre uma Builder por padrão e a segunda só com fatias independentes', lead.includes('uma Builder por padrão') && lead.includes('fatias independentes') && lead.includes('4 sessões'));
 checar('028: o prompt da Lead no Orca segue o mesmo limite', ler('modelos/prompt-lead-orca.md').includes('uma Builder por padrão') && ler('modelos/prompt-lead-orca.md').includes('4 sessões'));
 checar('028: a Builder pega a próxima tarefa do plano depois do PR', ler('modelos/agentes/builder.md').includes('próxima tarefa'));
+
+// 16.0.0: o Builder tem o mapa de cenários e a auditoria das skills do Addy para construir
+{
+  const bld = ler('modelos/agentes/builder.md');
+  const refBld = ler('modelos/referencias/builder.md');
+  const SKILLS_DO_BUILDER = ['context-engineering', 'source-driven-development', 'incremental-implementation', 'test-driven-development', 'debugging-and-error-recovery', 'code-simplification', 'doubt-driven-development', 'git-workflow-and-versioning', 'code-review-and-quality', 'constraint-driven-development', 'api-and-interface-design', 'deprecation-and-migration', 'security-and-hardening', 'observability-and-instrumentation', 'frontend-ui-engineering', 'browser-testing-with-devtools', 'accessibility-engineering', 'performance-optimization', 'ci-cd-and-automation', 'shipping-and-launch', 'documentation-and-adrs'];
+  for (const sk of SKILLS_DO_BUILDER) checar(`agentes/builder: usa a skill ${sk}`, bld.includes(`\`${sk}\``));
+  for (const sk of [...SKILLS_ADDY, 'using-agent-skills', 'security-audit']) checar(`referências do Builder: classifica a skill ${sk}`, refBld.includes(`\`${sk}\``));
+  const mapa = (bld.split('## Mapa de cenários')[1] || '').split('\n## ')[0];
+  for (const cenario of ['Funcionalidade nova', 'Correção de bug', 'Refatoração', 'API ou contrato', 'Migração de dados', 'Tela ou componente', 'Desempenho', 'Integração externa', 'CI', 'Publicação', 'Framework ou biblioteca', 'Decisão de alto risco', 'Teste ou build quebrado'])
+    checar(`agentes/builder: o mapa de cenários cobre "${cenario}"`, mapa.includes(cenario));
+  for (const termo of ['Descubra a stack', 'subagente', 'autorrevisão', 'estética genérica', 'Hyrum', 'expandir e contrair', 'meça antes', 'Pare a linha', 'teste de caracterização', 'cerca de 100 linhas', 'outro modelo'])
+    checar(`agentes/builder: aplica "${termo}"`, bld.includes(termo));
+}
 // Resultado
 if (falhas.length) {
   console.log(`✗ ${falhas.length} de ${total} verificações falharam:\n`);

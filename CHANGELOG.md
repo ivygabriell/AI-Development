@@ -14,6 +14,7 @@ Menos agentes, uma Builder por padrão e o Penpot no Designer. [Decisão 028](de
 - **Product e Architect** viram guias que a Lead aplica na própria sessão, por padrão. Uma sessão própria só abre quando o volume pede.
 - **Uma Builder por padrão**, que segue o plano em sequência. A segunda só com fatias independentes. O limite único é de 4 sessões ao mesmo tempo, e as personas não contam.
 - **O Designer desenha no Penpot** pelo MCP oficial, com os tokens em W3C DTCG e as capturas exportadas dos boards. O README ensina a ligar o MCP.
+- **O Builder tem o mapa de cenários.** As 26 skills do Addy foram lidas, no `SKILL.md` de cada uma, e auditadas para o Builder. 21 entram, e o harness diz quais usar e em que ordem em 13 cenários: funcionalidade nova, correção de bug, refatoração, API ou contrato, migração de dados, tela ou componente, desempenho, integração externa, CI, publicação, framework ou biblioteca, decisão de alto risco e teste ou build quebrado. Entram também a descoberta dos comandos do repositório, a autorrevisão nos cinco eixos antes do PR, a lista "pedir antes" de `security-and-hardening` e o subagente para a revisão adversária, sem escalada para outro modelo.
 
 ## 15.2.0 (2026-11-28)
 

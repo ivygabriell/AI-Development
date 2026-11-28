@@ -23,7 +23,8 @@ A pessoa perguntou se todos os oito agentes precisavam existir. A revisão olhou
    - A auditoria completa é uma sessão "Auditoria" que a Lead abre com a `security-audit` da Cloudflare, sem harness, sob as regras do núcleo 03.
 4. **Product e Architect viram guias que a Lead aplica na própria sessão**, por padrão, na conversa com a pessoa. Uma sessão própria só abre quando o volume pede: projeto novo grande, contrato extenso ou várias decisões transversais.
 5. **Uma Builder por padrão.** Ela segue as tarefas do plano em sequência, um PR por tarefa, e pega a próxima depois de entregar. A segunda Builder só abre quando o plano marca fatias independentes (sem arquivos em comum, sem migração, com o contrato fechado). O limite é de **4 sessões** ao mesmo tempo, em qualquer modo: a Lead, o Designer e até duas Builders. As personas não contam.
-6. **O Designer desenha no Penpot**, pelo servidor MCP oficial. Tokens nativos em W3C DTCG viram o `processo/telas/tokens.json`, e boards exportados em PNG viram as capturas. O registro em `processo/telas/` continua sendo a fonte que a Builder segue. O código que roda no Penpot pelo MCP é desenho, não produto.
+6. **Um Builder bem definido.** Com uma Builder só para todo tipo de código, o harness traz um mapa de cenários: para cada tipo de trabalho, quais skills do Agent Skills usar, em que ordem e o que precisa estar provado. A auditoria leu as 26 skills e classificou cada uma.
+7. **O Designer desenha no Penpot**, pelo servidor MCP oficial. Tokens nativos em W3C DTCG viram o `processo/telas/tokens.json`, e boards exportados em PNG viram as capturas. O registro em `processo/telas/` continua sendo a fonte que a Builder segue. O código que roda no Penpot pelo MCP é desenho, não produto.
 
 ## Consequências
 
