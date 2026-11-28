@@ -806,19 +806,20 @@ checar('atualizar-fontes: o verificador aceita workflow_dispatch', ler('.github/
   }
 }
 
-// 15.2.0: o Product fundamentado em conceitos de produto, com as fontes lidas e a auditoria das skills
+// 17.2.0: o Product fundamentado só nas fontes do Addy (as skills de definição e o livro do Google)
 {
   const refProd = ler('modelos/referencias/product.md');
   const prod = ler('modelos/agentes/product.md');
-  for (const url of ['https://www.svpg.com/four-big-risks/', 'https://www.producttalk.org/opportunity-solution-trees/', 'https://www.gov.uk/service-manual/user-research/start-by-learning-user-needs', 'https://xp123.com/invest-in-good-stories-and-smart-tasks/', 'https://martinfowler.com/bliki/GivenWhenThen.html'])
+  for (const url of ['https://abseil.io/resources/swe-book/html/ch07.html', 'https://abseil.io/resources/swe-book/html/ch04.html', 'skills/interview-me/SKILL.md', 'skills/idea-refine/SKILL.md', 'skills/spec-driven-development/SKILL.md', 'skills/planning-and-task-breakdown/SKILL.md'])
     checar(`referências do Product: cita ${url}`, refProd.includes(url));
-  for (const termo of ['quatro riscos', 'usabilidade', 'viabilidade técnica', 'viabilidade do negócio', 'árvore de oportunidades', 'solução disfarçada', 'em palavras de quem usa', 'hipótese', 'INVEST', 'Dado', 'Quando', 'Então'])
+  for (const termo of ['confiança', 'uma pergunta por vez', 'palpite', 'Fora do escopo', 'Como poderíamos', 'premissas', 'critérios de sucesso', 'específicos e testáveis', 'Sempre', 'Perguntar antes', 'Nunca', 'objetivo, os sinais e as métricas', 'menos representado', 'em palavras de quem usa', 'hipótese'])
     checar(`agentes/product: aplica o conceito "${termo}"`, prod.includes(termo));
+  checar('agentes/product: sem conceitos de fora das fontes do Addy', !/quatro riscos|árvore de oportunidades|INVEST|Dado, Quando|solução disfarçada|Cagan|Torres/.test(prod));
   checar('agentes/product: tem a tabela de desculpas e respostas', prod.includes('## Desculpas comuns') && /\| Desculpa \| Resposta \|/.test(prod));
   for (const sk of ['interview-me', 'idea-refine', 'spec-driven-development']) checar(`agentes/product: usa a skill ${sk}`, prod.includes(`\`${sk}\``));
   for (const sk of [...SKILLS_ADDY, 'using-agent-skills', 'security-audit']) checar(`referências do Product: classifica a skill ${sk}`, refProd.includes(`\`${sk}\``));
   const modReq2 = ler('modelos/modelo-requisitos.md');
-  checar('modelo de requisitos: necessidade em palavras de quem usa, os quatro riscos e o aceite em Dado, Quando, Então', ['Necessidade', 'Dado', 'Quando', 'Então', 'usabilidade', 'viabilidade'].every((t) => modReq2.includes(t)));
+  checar('modelo de requisitos: necessidade, critérios de sucesso testáveis e premissas, sem os formatos de fora', ['Necessidade', 'Critérios de sucesso', 'Premissas'].every((t) => modReq2.includes(t)) && !/Dado <|INVEST|usabilidade \(/.test(modReq2));
 }
 
 // Decisão 028: menos agentes. Sessões: Lead, Designer e Builder. Guias: Product e Architect. Penpot no Designer
@@ -891,7 +892,7 @@ checar('028: a Builder pega a próxima tarefa do plano depois do PR', ler('model
   const aprovadas = (fontes.conceitos || []).map((c) => c.prefixo);
   checar('fontes.json: lista as fontes de conceitos aprovadas, com o motivo', aprovadas.length >= 5 && (fontes.conceitos || []).every((c) => c.prefixo?.startsWith('https://') && c.por));
   checar('fontes.json: o livro Software Engineering at Google e o guia de práticas estão entre as fontes', aprovadas.some((a) => a.includes('abseil.io/resources/swe-book')) && aprovadas.some((a) => a.includes('google.github.io/eng-practices')));
-  const REVISTOS = ['lead'];
+  const REVISTOS = ['lead', 'product'];
   for (const papel of REVISTOS) {
     const texto = ler(`modelos/referencias/${papel}.md`);
     const fora = [...texto.matchAll(/\]\((https?:\/\/[^)\s]+)\)/g)].map(([, u]) => u).filter((u) => !aprovadas.some((a) => u.startsWith(a)));
