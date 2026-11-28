@@ -1,6 +1,6 @@
 # Referência de Designer
 
-Requisitos, identidade e telas aprovadas no Figma orientam a construção. O registro em `processo/telas/` mantém frames, estados e tokens rastreáveis.
+Requisitos, identidade e telas aprovadas orientam a construção. O registro em `processo/telas/` é a fonte: mantém telas, estados e tokens rastreáveis, seja qual for a ferramenta de desenho do projeto.
 
 | Quando | Agent Skills | O que registrar |
 |---|---|---|

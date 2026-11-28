@@ -10,6 +10,7 @@ A infraestrutura que sustenta o método: branches, Pull Requests, verificação 
 - Nome: `feat/` (funcionalidade), `fix/` (correção), `chore/` (configuração e manutenção) ou `docs/` (documentação) + *slug* em minúsculas com hifens.
 - Commits em **Conventional Commits** (`feat: ...`, `fix: ...`, `chore: ...`, `docs: ...`), pequenos, com a mensagem dizendo o porquê. Se o projeto exige atribuição de coautoria, mantenha o trailer padrão em todos.
 - Envie a branch **antes** de integrar: `git push -u origin fix/menu-mobile`.
+- **Branches curtas e PRs pequenos**, como em `git-workflow-and-versioning`: a branch vive de 1 a 3 dias, e o PR fica perto de ~100 linhas. Acima de ~1000 linhas, divida pelo roteiro de `code-review-and-quality`. A única diferença em relação ao Addy é que a branch integrada não se apaga: ela fica no GitHub como histórico ([decisão 003](../decisoes/003-branches-integradas-ficam-no-github.md)).
 
 ## Fluxo de Pull Request
 

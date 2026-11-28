@@ -2,6 +2,20 @@
 
 Segue [versionamento semântico](https://semver.org/lang/pt-BR/): **maior** quando a estrutura ou uma regra do núcleo muda de forma incompatível, **menor** quando entra conteúdo novo (cenário, lição, modelo), **correção** para ajustes de texto. Cada versão grande ou média ganha uma tag Git (`v2.0.0`).
 
+## 11.0.0 (2026-11-28)
+
+O método passa a ter só duas fontes de skills: o Agent Skills do Addy Osmani como base e a `security-audit` da Cloudflare. As divergências com o Addy saem. [Decisão 023](decisoes/023-addy-e-cloudflare-como-fontes.md) · [Plano](planos/2026-11-28-alinhar-ao-addy.md)
+
+- **Cloudflare de volta.** A auditoria completa antes da primeira publicação usa a `security-audit`, com o portão da pessoa. O mapa de riscos e a revisão de PR seguem com `security-and-hardening` e `security-auditor`.
+- **Figma fora.** As telas continuam no fluxo, desenhadas na ferramenta que o projeto escolher. O registro em `processo/telas/` é a fonte que o Frontend segue.
+- **Caminhos do Addy.** A spec vai para `SPEC.md` ou `SPEC-<mudança>.md`, o plano para `tasks/plan.md` e `tasks/todo.md`, com uma issue por tarefa, e as metas para `CONSTRAINTS.md`. Sai `modelos/modelo-spec.md`.
+- **Um nível de orquestração.** A Lead abre todas as sessões. Backend, Frontend e Ops viram o harness da Builder de cada issue. O Orca fica no padrão Nested worker depth = 1.
+- **A aprovação do plano cobre a integração** das tarefas dele, como no `/agent-skills:build auto`. A Lead para e pede autorização nos pontos de risco que o Addy lista.
+- **Núcleo enxuto.** O núcleo 03 aponta para `test-driven-development`, `browser-testing-with-devtools`, `constraint-driven-development` e a Definição de Pronto do Addy em vez de reescrevê-los. O núcleo 05 adota branches curtas e PR de ~100 linhas.
+- **Comandos com prefixo** no Claude Code (`/agent-skills:review`, `/agent-skills:ship`) e `@<skill>` no Codex. As 25 skills de ciclo do Addy têm lugar no método.
+- **Mantidos de propósito:** as branches integradas continuam no GitHub (decisão 003) e as fichas R-xx em `processo/requisitos.md` (decisão 015).
+- **Verificador:** passa a acusar Figma, comandos sem prefixo, caminhos antigos de spec e plano, `--parent`, Nested worker depth = 2 e skills de fora das duas fontes.
+
 ## 10.0.1 (2026-11-28)
 
 Correções da auditoria da 10.0.0. Nenhuma regra muda.

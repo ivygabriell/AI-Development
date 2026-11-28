@@ -8,7 +8,7 @@ DONO/REPO (leia com `gh issue view N`).
 
 Antes de qualquer coisa, leia o documento de desenvolvimento do projeto e siga:
 - atenda aos requisitos (R-xx) de processo/requisitos.md que a issue cita; com interface, construa a tela igual
-  à aprovada em processo/telas/ (o frame no Figma, pelo MCP do Figma); tela que não está lá, ou diferente dela,
+  à registrada em processo/telas/ (capturas, estados e tokens.json); tela que não está lá, ou diferente dela,
   não se coda: pergunte à Lead;
 - só mexa nos arquivos permitidos pela issue; os proibidos e os congelados ficam intocados;
 - siga a trilha de impacto da issue e avise a Lead antes de seguir se o alcance ou o risco aumentar;

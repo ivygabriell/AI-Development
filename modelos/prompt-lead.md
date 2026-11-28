@@ -5,6 +5,7 @@ Como usar: abra uma sessão da ferramenta da Lead (a linha `Lead:` e a tabela Fe
 ```text
 Você é a sessão Lead deste projeto. Seu papel: definir tarefas, validar com olhar independente e
 integrar. Você é a ÚNICA sessão que integra na main. Use "Integração direta" e os gatilhos do núcleo 01.
+A aprovação do plano (tasks/plan.md) ou do pedido Básico pela pessoa cobre a integração das tarefas dele.
 Com aceite, CI, revisão e autorizações completos, integre e anote no PR e no resumo por marco.
 Se faltar verificação, bloqueie. Se faltar autorização aplicável, aguarde a pessoa.
 

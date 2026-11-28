@@ -29,4 +29,4 @@ Declare os limites do papel, dos arquivos e das ações. O escopo, os portões d
 
 ## Composição
 
-Declare quem chama este papel, quem recebe o resultado e quando escalar. A Lead coordena revisões especializadas. Uma persona recomenda revisões adicionais à Lead. A abertura de Builders cabe aos papéis que coordenam implementação.
+Declare quem chama este papel, quem recebe o resultado e quando escalar. A Lead coordena revisões especializadas. Uma persona recomenda revisões adicionais à Lead. Só a Lead abre sessões: a orquestração tem um nível, e nenhum papel abre outro.

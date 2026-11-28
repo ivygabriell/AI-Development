@@ -26,7 +26,7 @@ Gabarito para `processo/requisitos.md` (Fase 2, antes da identidade, das telas e
 - **Critérios de aceite:**
   - [ ] observável e medível
 - **Dependências:** os requisitos que precisam vir antes (R-xx), ou "nenhuma".
-- **Telas:** os frames do Figma ligados a ele (o nome do frame e o registro em `processo/telas/`), ou "sem interface".
+- **Telas:** as telas ligadas a ele (o nome da tela e o registro em `processo/telas/`), ou "sem interface".
 - **Peso:**
   - Valor (alto, médio, baixo): o quanto importa para quem usa e para o negócio, e por quê.
   - Esforço (P, M, G): o tamanho da construção e a cota de tokens que deve consumir, e por quê.

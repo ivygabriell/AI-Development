@@ -66,7 +66,8 @@ const OBRIGATORIOS = [
   'modelos/prompt-sessao-do-metodo.md',
   'modelos/prompt-auditoria-de-referencia.md',
   'modelos/modelo-criterios-de-aceite.md',
-  'modelos/modelo-spec.md',
+  'decisoes/023-addy-e-cloudflare-como-fontes.md',
+  'modelos/issue-config.yml',
   'modelos/memoria-do-projeto.md',
   'modelos/CLAUDE-projeto.md',
   'modelos/prompt-lead-orca.md',
@@ -90,8 +91,10 @@ const integracoesRemovidas = /\b(?:metodo|engineering|design|figma):[a-z-]+|\b(?
 const comDependenciasRemovidas = ARQUIVOS_VIVOS.filter((f) => integracoesRemovidas.test(readFileSync(f, 'utf8')));
 checar('018: o fluxo ativo não reintroduz as integrações removidas', comDependenciasRemovidas.length === 0, comDependenciasRemovidas.map((f) => relative(RAIZ, f)).join(', '));
 checar('018: o método encerrou a distribuição de skills e do seu plugin', !existsSync(join(RAIZ, 'skills')) && !existsSync(join(RAIZ, '.claude-plugin/marketplace.json')));
-const foraDoAddy = ARQUIVOS_VIVOS.filter((f) => /\bsecurity-audit\b|npx\s+skills\s+add\s+(?!https:\/\/github\.com\/addyosmani\/agent-skills\b|addyosmani\/agent-skills\b)/i.test(readFileSync(f, 'utf8')));
-checar('Agent Skills: o fluxo ativo usa o Addy como pacote de skills', foraDoAddy.length === 0, foraDoAddy.map((f) => relative(RAIZ, f)).join(', '));
+// Decisão 023: só duas fontes de skills, o Agent Skills do Addy e a security-audit da Cloudflare
+const FONTES = /^(?:https:\/\/github\.com\/)?(?:addyosmani\/agent-skills|cloudflare\/security-audit-skill)\b/;
+const foraDasFontes = ARQUIVOS_VIVOS.filter((f) => [...readFileSync(f, 'utf8').matchAll(/npx\s+skills\s+add\s+(\S+)/g)].some(([, alvo]) => !FONTES.test(alvo)));
+checar('023: o fluxo só instala skills do Addy e da Cloudflare', foraDasFontes.length === 0, foraDasFontes.map((f) => relative(RAIZ, f)).join(', '));
 const NOMES_ANTIGOS = /\b(integradoras?|trabalhadoras?|coordenadoras?|Back e Dados|Design e Front|back-e-dados|design-e-front)\b/i;
 const comNomeAntigo = ARQUIVOS_VIVOS.flatMap((f) => readFileSync(f, 'utf8').split('\n').map((l, i) => (NOMES_ANTIGOS.test(l) ? `${f.slice(RAIZ.length + 1)}:${i + 1}` : null)).filter(Boolean));
 checar('nomes antigos dos papéis fora do histórico', comNomeAntigo.length === 0, comNomeAntigo.slice(0, 5).join(', '));
@@ -148,7 +151,7 @@ checar('modelo de PR: campo "Gatilhos de aprovação"', ler('modelos/pull_reques
 checar('modelo de PR: registra commit e decisão de integração', ['Commit verificado:', 'Decisão de integração:'].every((termo) => ler('modelos/pull_request_template.md').includes(termo)));
 const sessoesTxt = ler('nucleo/02-sessoes-e-papeis.md');
 checar('sessões: o merge segue os gatilhos (Orca e sessões divididas)', ((sessoesTxt.split('## Ciclo de uma tarefa')[1] || '').split('\n## ')[0]).includes('gatilho') && ((sessoesTxt.split('## Com o Orca')[1] || '').split('\n### ')[0]).includes('gatilho'));
-checar('fluxo: Fase 7 pede a auditoria de segurança antes da primeira publicação, em qualquer modo', ((fluxo.split('## Fase 7')[1] || '').split('## Fase 8')[0]).includes('security-and-hardening'));
+checar('fluxo: Fase 7 pede a auditoria de segurança antes da primeira publicação, em qualquer modo', ((fluxo.split('## Fase 7')[1] || '').split('## Fase 8')[0]).includes('security-audit'));
 checar('fluxo: Fase 2 modela riscos com security-and-hardening', ((fluxo.split('## Fase 2')[1] || '').split('## Fase 3')[0]).includes('security-and-hardening') && ((fluxo.split('## Fase 2')[1] || '').split('## Fase 3')[0]).includes('mapa de riscos'));
 checar('prompt da Lead do Orca: auditoria de segurança antes da primeira publicação', ler('modelos/prompt-lead-orca.md').includes('security-and-hardening'));
 
@@ -186,12 +189,12 @@ const HARNESS_PARTES = ['## Entradas', '## Abordagem', '## Verificação', '## F
 const HARNESSES = ['lead', 'architect', 'backend', 'frontend', 'designer', 'security', 'product', 'ops'];
 const HARNESS_PROPRIO = {
   architect: ['contrato da API', 'portão'],
-  backend: ['worker-start', '--parent', '--worktree new-child', 'contrato da API'],
-  frontend: ['worker-start', '--parent', '--worktree new-child', 'design system', 'accessibility-auditor', 'web-performance-auditor'],
-  designer: ['processo/telas/', 'tokens.json', 'use_figma', 'design system', 'não tem Builders', 'nunca escreve código', 'do token à tela', 'processo/telas/design-system.md'],
-  security: ['mapa de riscos', 'needs_validation', 'security-auditor', '`security-and-hardening`', 'antes da primeira publicação'],
+  backend: ['contrato da API', 'branch da tarefa', 'não abre outras sessões'],
+  frontend: ['design system', 'accessibility-auditor', 'web-performance-auditor', 'branch da tarefa', 'não abre outras sessões'],
+  designer: ['processo/telas/', 'tokens.json', 'design system', 'não tem Builders', 'nunca escreve código', 'do token à tela', 'processo/telas/design-system.md', 'ferramenta de desenho do projeto'],
+  security: ['mapa de riscos', 'needs_validation', 'security-auditor', '`security-and-hardening`', '`security-audit`', 'antes da primeira publicação'],
   product: ['critérios de aceite', 'entrevista'],
-  ops: ['worker-start', '--parent', 'portão', 'merge_ready', 'recuperação'],
+  ops: ['portão', 'merge_ready', 'recuperação', 'branch da tarefa', 'não abre outras sessões'],
   lead: ['gate-create', 'gate-resolve', 'code-reviewer', 'test-engineer', 'Básico', 'Padrão', 'Profundo'],
 };
 const partesEmOrdem = (texto) =>
@@ -221,7 +224,9 @@ function checarHarness(nome) {
   const composicao = (texto.split('## Composição')[1] || '').split('\n## ')[0];
   if (nome !== 'lead') {
     checar(`agentes/${nome}: nunca integra segundo as regras`, /nunca integra/i.test(regras));
-    checar(`agentes/${nome}: aparece no Orca na sua worktree, filha da principal (sem --worktree current nem new-top-level)`, texto.includes(`**Onde trabalha:** na sua worktree \`${nome}\`, filha da worktree principal`) && !texto.includes('--worktree current') && !texto.includes('new-top-level'));
+    const ondeEsperado = ['backend', 'frontend', 'ops'].includes(nome) ? `**Onde trabalha:** na worktree da tarefa (\`${nome}-<N>-<slug>\`), filha da worktree principal` : `**Onde trabalha:** na sua worktree \`${nome}\`, filha da worktree principal`;
+    checar(`agentes/${nome}: aparece no Orca na sua worktree, filha da principal (sem --worktree current nem new-top-level)`, texto.includes(ondeEsperado) && !texto.includes('--worktree current') && !texto.includes('new-top-level'));
+    checar(`agentes/${nome}: não abre sessões (orquestração de um nível, decisão 023)`, !texto.includes('worker-start'));
     checar(`agentes/${nome}: sobe a decisão com orca orchestration send --type escalation`, composicao.includes('--type escalation'));
     checar(`agentes/${nome}: manda memória e consumo à Lead (--type status), sem escrever na memória do projeto`, texto.includes('--type status') && !/grava o estado na memória|Anota o consumo/.test(texto));
   } else {
@@ -230,16 +235,14 @@ function checarHarness(nome) {
   }
 }
 for (const nome of HARNESSES) checarHarness(nome);
-// Decisão 013: cada Builder tem nome com papel, issue, resumo e ferramenta; a worktree fica curta
-for (const [nome, papel] of [['backend', 'Backend'], ['frontend', 'Frontend'], ['ops', 'Ops']]) {
-  const abre = ler(`modelos/agentes/${nome}.md`).split('\n').filter((l) => l.includes('worker-start --'));
-  checar(`agentes/${nome}: abre a Builder com --name ${nome}-<N>-<slug> e --display-name "${papel} Builder #<N> · <resumo> · <ferramenta>"`, abre.length > 0 && abre.every((l) => l.includes(`--name ${nome}-<N>-<slug>`) && l.includes(`--display-name "${papel} Builder #<N> · <resumo> · <ferramenta>"`)));
-}
-const comandoLead = lead.split('\n').find((l) => l.includes('worker-start --')) || '';
-checar('agentes/lead: usa worktree filha e nome do papel ao iniciar especialista', ['--worktree new-child', '--display-name <Papel>', 'processo/agentes/<papel>.md'].every((termo) => comandoLead.includes(termo)));
+// Decisões 013 e 023: a Lead abre cada Builder com papel, issue, resumo e ferramenta no nome; a worktree fica curta
+const comandosLead = lead.split('\n').filter((l) => l.includes('worker-start --'));
+checar('agentes/lead: abre a Builder com --name <papel>-<N>-<slug> e --display-name "<Papel> Builder #<N> · <resumo> · <ferramenta>"', comandosLead.some((l) => l.includes('--name <papel>-<N>-<slug>') && l.includes('--display-name "<Papel> Builder #<N> · <resumo> · <ferramenta>"') && l.includes('processo/agentes/<papel>.md')));
+checar('agentes/lead: usa worktree filha e nome do papel ao iniciar especialista', comandosLead.some((l) => ['--worktree new-child', '--display-name <Papel>', 'processo/agentes/<papel>.md'].every((termo) => l.includes(termo))));
+checar('agentes/lead: nenhum comando pendura sessão em outra (sem --parent)', comandosLead.length >= 2 && comandosLead.every((l) => !l.includes('--parent')));
 checar('sessões: nome da Builder (Builder #<issue> · <resumo> · <ferramenta>) e a issue como identidade única', sessoes.includes('Builder #<issue> · <resumo> · <ferramenta>') && sessoes.includes('identidade única') && sessoes.includes('`backend-12-login`, branch `backend/12-login`'));
 const subsecaoEsp = (sessoes.split('### Com agentes especialistas')[1] || '').split('\n## ')[0];
-for (const termo of ['processo/agentes/', '--parent', '9 sessões', 'Nested worker depth', 'substitui o limite', 'contrato da API passa para o Architect', 'contam dentro das 9', 'filha da worktree principal'])
+for (const termo of ['processo/agentes/', '9 sessões', 'Nested worker depth = 1', 'um nível', 'substitui o limite', 'contrato da API passa para o Architect', 'contam dentro das 9', 'filha da worktree principal'])
   checar(`sessões: com agentes especialistas (${termo})`, subsecaoEsp.includes(termo));
 checar('fluxo: modo com agentes especialistas na Fase 3', (fluxo.split('## Fase 3')[1] || '').split('## Fase 4')[0].includes('especialistas'));
 checar('prompt da Lead do Orca: aponta para o harness da Lead no modo com especialistas', promptCoord.includes('lead.md'));
@@ -330,21 +333,20 @@ const modReq = ler('modelos/modelo-requisitos.md');
 for (const termo of ['R-01', 'História', 'Regras de negócio', 'Casos de erro', 'Critérios de aceite', 'Dependências', 'Telas', 'Valor', 'Esforço', 'Risco', 'Prioridade proposta'])
   checar(`modelo de requisitos: ${termo}`, modReq.includes(termo));
 const fase2 = (fluxo.split('## Fase 2')[1] || '').split('## Fase 3')[0];
-for (const termo of ['requisitos', 'identidade', 'todas as telas', 'Figma', 'processo/telas/', 'antes do plano'])
+for (const termo of ['requisitos', 'identidade', 'todas as telas', 'processo/telas/', 'antes do plano'])
   checar(`fluxo: a Fase 2 cobre ${termo}`, fase2.includes(termo));
 checar('aprovações: tela nova não fica mais com a Lead; todas as telas são da pessoa', !portoes.includes('Telas seguintes') && portoes.includes('todas as telas'));
 const harnessProduct = ler('modelos/agentes/product.md');
 checar('agentes/product: escreve as fichas R-xx com o peso', harnessProduct.includes('processo/requisitos.md') && harnessProduct.includes('R-') && harnessProduct.includes('peso'));
 const harnessFront = ler('modelos/agentes/frontend.md');
-checar('agentes/frontend: só constrói a partir das telas do Designer registradas em processo/telas/ (decisão 017)', ['Designer', 'processo/telas/', 'tokens.json', 'get_design_context'].every((t) => harnessFront.includes(t)));
+checar('agentes/frontend: só constrói a partir das telas do Designer registradas em processo/telas/ (decisão 017)', ['Designer', 'processo/telas/', 'tokens.json'].every((t) => harnessFront.includes(t)));
 const harnessDes = ler('modelos/agentes/designer.md');
-checar('agentes/designer: identidade e todas as telas no Figma antes de qualquer código, registradas em processo/telas/', ['use_figma', 'processo/telas/', 'antes do código', 'get_variable_defs', 'get_screenshot'].every((t) => harnessDes.includes(t)));
+checar('agentes/designer: identidade e todas as telas aprovadas antes de qualquer código, registradas em processo/telas/', ['processo/telas/', 'antes do código', 'capturas', 'tokens.json'].every((t) => harnessDes.includes(t)));
 for (const form of ['modelos/issue-tarefa.yml', 'modelos/issue-bug.yml'])
   checar(`${form}: campo obrigatório requisitos`, ler(form).split('  - type:').some((b) => b.includes('id: requisitos\n') && b.includes('required: true')));
 checar('modelo de PR: requisitos atendidos e telas conferidas', ler('modelos/pull_request_template.md').includes('Requisitos atendidos') && ler('modelos/pull_request_template.md').includes('processo/telas/'));
 for (const p of ['modelos/CLAUDE-projeto.md', 'modelos/AGENTS-projeto.md'])
-  checar(`${p}: nenhuma tela codada sem estar aprovada em processo/telas/; mudança começa no Figma`, ler(p).includes('processo/telas/') && ler(p).includes('Figma'));
-checar('README: instala o MCP do Figma no Codex', ler('README.md').includes('codex mcp add figma --url https://mcp.figma.com/mcp'));
+  checar(`${p}: nenhuma tela codada sem estar aprovada em processo/telas/; mudança de desenho vem antes do código`, ler(p).includes('processo/telas/') && ler(p).includes('antes do código'));
 checar('decisão 015: aceita sem caso real', ler('decisoes/015-requisitos-e-telas-antes-do-codigo.md').includes('sem caso real'));
 // Revisão do Codex da 5.0.0
 for (const p of ['modelos/prompt-lead.md', 'modelos/prompt-lead-orca.md', 'modelos/prompt-builder.md'])
@@ -357,7 +359,7 @@ checar('VERSION: 5.0.0 ou maior (decisão 015)', Number(versao.split('.')[0]) >=
 checar('VERSION: 7.0.0 ou maior (agente Designer, decisão 017)', Number(versao.split('.')[0]) >= 7, versao);
 const designerTxt = ler('modelos/agentes/designer.md');
 const frontendTxt = ler('modelos/agentes/frontend.md');
-checar('017: o Designer cria identidade e telas; o Frontend só lê o Figma e constrói', designerTxt.includes('identidade') && !frontendTxt.includes('Criar a identidade e as telas no Figma') && frontendTxt.includes('Designer') && !/use_figma/.test(frontendTxt));
+checar('017: o Designer cria identidade e telas; o Frontend só constrói a partir do registro', designerTxt.includes('identidade') && !frontendTxt.includes('Criar a identidade e as telas no Figma') && frontendTxt.includes('Designer') && !/use_figma/.test(frontendTxt));
 checar('017: o Designer não integra, não tem Builders e não codifica', /nunca integra/i.test(designerTxt) && designerTxt.includes('não tem Builders') && designerTxt.includes('nunca escreve código'));
 const fluxo01 = ler('nucleo/01-fluxo-de-ponta-a-ponta.md');
 checar('017: o Designer sempre pede referências à pessoa (pela Lead) antes de criar, e não cria sem elas', designerTxt.includes('Sempre pede referências antes de criar') && designerTxt.includes('não começa a identidade sem as referências') && fluxo01.includes('referências da pessoa'));
@@ -485,7 +487,7 @@ checar('prompt da Lead exige o navegador', /navegador/i.test(promptInt));
     const dev = existsSync(join(alvo, 'processo/DESENVOLVIMENTO.md')) ? readFileSync(join(alvo, 'processo/DESENVOLVIMENTO.md'), 'utf8') : '';
     checar('novo-projeto.sh carimba a versão do método', dev.includes(`Versão do método: ${versao}`));
     checar('novo-projeto.sh ensina o fluxo por impacto no documento gerado', ['## Impacto da tarefa', 'Básico', 'Padrão', 'Profundo'].every((termo) => dev.includes(termo)) && !dev.includes('Cenários aplicados'));
-    checar('novo-projeto.sh registra Agent Skills, spec e plano no projeto gerado', ['## Agent Skills', 'processo/specs/', 'processo/planos/'].every((termo) => dev.includes(termo)));
+    checar('novo-projeto.sh registra Agent Skills, spec e plano no projeto gerado (caminhos do Addy)', ['## Agent Skills', 'SPEC.md', 'tasks/plan.md', 'tasks/todo.md', 'CONSTRAINTS.md', '/agent-skills:build auto'].every((termo) => dev.includes(termo)));
     checar('novo-projeto.sh registra integração por trilha e commit', ['## Integração direta', '--match-head-commit', 'autorização de publicação'].every((termo) => dev.includes(termo)));
     checar('novo-projeto.sh: DESENVOLVIMENTO.md explica o modo Orca', dev.includes('Orca'));
     checar('novo-projeto.sh: DESENVOLVIMENTO.md cita o AGENTS.md', dev.includes('AGENTS.md'));
@@ -626,6 +628,40 @@ checar('016: o prefixo de branch docs/ continua em nucleo/05', ler('nucleo/05-gi
 checar('016: nova-tarefa.sh ainda aceita o tipo docs', ler('modelos/nova-tarefa.sh').includes('feat|fix|chore|docs'));
 checar('016: VERSION é 6.0.0 ou maior', Number(versao.split('.')[0]) >= 6, versao);
 checar('016: decisão 016 existe e o CHANGELOG tem a 6.0.0', existsSync(join(RAIZ, 'decisoes/016-processo-fora-da-raiz.md')) && ler('CHANGELOG.md').includes('## 6.0.0'));
+
+// Decisão 023: Agent Skills e Cloudflare como as duas fontes, telas sem Figma, artefatos e orquestração do Addy
+const fluxo023 = ler('nucleo/01-fluxo-de-ponta-a-ponta.md');
+const testes023 = ler('nucleo/03-skills-e-testes.md');
+const vivos = ARQUIVOS_VIVOS.map((f) => [relative(RAIZ, f), readFileSync(f, 'utf8')]);
+const comFigma = vivos.filter(([, t]) => /figma/i.test(t)).map(([n]) => n);
+checar('023: o Figma não é ferramenta do método fora do histórico', comFigma.length === 0, comFigma.join(', '));
+const SEM_PREFIXO = /(?<![\w.:\/-])\/(spec|plan|build|test|review|ship|webperf|a11y|constraints|code-simplify)\b/;
+const comandoSolto = vivos.flatMap(([n, t]) => t.split('\n').map((l, i) => (SEM_PREFIXO.test(l) ? `${n}:${i + 1}` : null)).filter(Boolean));
+checar('023: comandos do Addy com o prefixo /agent-skills: no Claude Code', comandoSolto.length === 0, comandoSolto.slice(0, 5).join(', '));
+checar('023: README instala a Cloudflare e o Agent Skills pelos repositórios oficiais', readme.includes('https://github.com/cloudflare/security-audit-skill') && readme.includes('https://github.com/addyosmani/agent-skills'));
+const fase7 = (fluxo023.split('## Fase 7')[1] || '').split('## Fase 8')[0];
+checar('023: a Fase 7 usa a security-audit da Cloudflare com o portão da pessoa', fase7.includes('`security-audit`') && fase7.includes('Cloudflare') && fase7.includes('aprova'));
+checar('023: o núcleo 03 separa o Addy (mapa e PR) da Cloudflare (auditoria completa)', ['security-and-hardening', 'security-auditor', '`security-audit`', 'cloudflare/security-audit-skill', 'needs_validation'].every((t) => testes023.includes(t)));
+checar('023: referências do Security apontam para a Cloudflare', ler('modelos/referencias/security.md').includes('cloudflare/security-audit-skill'));
+const SKILLS_ADDY = ['interview-me', 'idea-refine', 'spec-driven-development', 'constraint-driven-development', 'planning-and-task-breakdown', 'incremental-implementation', 'test-driven-development', 'context-engineering', 'source-driven-development', 'doubt-driven-development', 'frontend-ui-engineering', 'api-and-interface-design', 'browser-testing-with-devtools', 'debugging-and-error-recovery', 'code-review-and-quality', 'code-simplification', 'security-and-hardening', 'performance-optimization', 'accessibility-engineering', 'git-workflow-and-versioning', 'ci-cd-and-automation', 'deprecation-and-migration', 'documentation-and-adrs', 'observability-and-instrumentation', 'shipping-and-launch'];
+const textoVivo = vivos.map(([, t]) => t).join('\n');
+const skillsFora = SKILLS_ADDY.filter((sk) => !textoVivo.includes(`\`${sk}\``));
+checar('023: as 25 skills de ciclo do Addy têm lugar no método', skillsFora.length === 0, skillsFora.join(', '));
+checar('023: o ciclo diz para não pré-carregar using-agent-skills', fluxo023.includes('using-agent-skills') && fluxo023.includes('pré-carregue'));
+for (const termo of ['SPEC.md', 'SPEC-<mudança>.md', 'tasks/plan.md', 'tasks/todo.md', 'CONSTRAINTS.md', '/agent-skills:build auto'])
+  checar(`023: o núcleo 01 usa o artefato do Addy ${termo}`, fluxo023.includes(termo));
+const caminhosVelhos = vivos.filter(([, t]) => /processo\/(specs|planos)\b/.test(t)).map(([n]) => n);
+checar('023: sem processo/specs nem processo/planos fora do histórico', caminhosVelhos.length === 0, caminhosVelhos.join(', '));
+checar('023: sai o modelo de spec (a spec segue spec-driven-development)', !existsSync(join(RAIZ, 'modelos/modelo-spec.md')));
+const doisNiveis = vivos.filter(([, t]) => /--parent\b|Nested worker depth = 2/.test(t)).map(([n]) => n);
+checar('023: orquestração de um nível (sem --parent nem Nested worker depth = 2)', doisNiveis.length === 0, doisNiveis.join(', '));
+const integracao023 = (fluxo023.split('## Integração direta')[1] || '').split('## Fase 7')[0];
+checar('023: a aprovação do plano cobre a integração e para nos pontos de risco do Addy', integracao023.includes('aprovação do plano') && integracao023.includes('git revert'));
+checar('023: o núcleo 03 aponta para as skills em vez de reescrevê-las', !testes023.includes('## TDD na prática') && ['test-driven-development', 'browser-testing-with-devtools', 'constraint-driven-development', 'definition-of-done'].every((t) => testes023.includes(t)));
+checar('023: PR pequeno, de cerca de 100 linhas (git-workflow-and-versioning)', ler('nucleo/05-git-github-e-ci.md').includes('~100 linhas'));
+for (const p of ['modelos/CLAUDE-projeto.md', 'modelos/AGENTS-projeto.md'])
+  checar(`023: ${p} manda ler o CONSTRAINTS.md sem enfraquecê-lo`, ler(p).includes('CONSTRAINTS.md'));
+checar('023: VERSION é 11.0.0 ou maior', Number(versao.split('.')[0]) >= 11, versao);
 // Resultado
 if (falhas.length) {
   console.log(`✗ ${falhas.length} de ${total} verificações falharam:\n`);
