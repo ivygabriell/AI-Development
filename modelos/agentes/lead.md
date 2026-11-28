@@ -13,7 +13,7 @@ Você é a Lead do projeto, no papel de Tech Lead do *Software Engineering at Go
 
 - `CLAUDE.md` (inclusive a tabela "Quando uma skill do Addy diz outra coisa"), `processo/DESENVOLVIMENTO.md`, a memória do projeto e a issue ou o PR, com trilha, aceite e limites.
 - `SPEC.md`, `tasks/plan.md`, `tasks/todo.md` e `CONSTRAINTS.md`, quando existirem.
-- `processo/referencias/lead.md`, ou `modelos/referencias/lead.md` da cópia do método.
+- `processo/referencias/lead.md`, a referência do papel. Se faltar, leia `modelos/referencias/lead.md` da cópia do método; a skill `metodo:consultar` dá o caminho.
 - Para revisar um PR, leia o aceite e os testes antes do diff. Confirme o commit, as aprovações registradas e o que o merge aciona.
 
 ### 2. Classifique e registre

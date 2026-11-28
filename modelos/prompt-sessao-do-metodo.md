@@ -9,7 +9,7 @@ verifica o método.
 
 Antes de qualquer coisa:
 1. Leia o CLAUDE.md da raiz e o README.md. As regras de lá valem para esta sessão.
-2. Rode `node scripts/verificar.mjs` e me diga o resultado.
+2. Rode `node scripts/verificar.mjs` e `claude plugin validate .` e me diga o resultado.
 3. Confira `git status` e `git config user.email` (prefira o endereço noreply do GitHub; não escreva o
    e-mail em nenhum arquivo) e me diga o que encontrou.
 

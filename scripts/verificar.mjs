@@ -550,6 +550,11 @@ for (const termo of ['Impacto e motivo:', '## Aceite e evidências', '## Valida�
     for (const nome of HARNESSES)
       checar(`029: processo/agentes/${nome}.md igual ao do método`, copiados.includes(`${nome}.md`) && readFileSync(join(alvo, 'processo/agentes', `${nome}.md`), 'utf8') === ler(`modelos/agentes/${nome}.md`));
     checar('novo-projeto.sh: CLAUDE.md cita os harnesses em processo/agentes/', claudeProj.includes('processo/agentes/'));
+    // 030: a referência de cada papel vai junto do harness, que manda lê-la em processo/referencias/
+    const refsCopiadas = existsSync(join(alvo, 'processo/referencias')) ? readdirSync(join(alvo, 'processo/referencias')).sort() : [];
+    checar('030: todo projeto recebe as 5 referências dos papéis', JSON.stringify(refsCopiadas) === JSON.stringify(HARNESSES.map((n) => `${n}.md`).sort()), refsCopiadas.join(', '));
+    for (const nome of HARNESSES)
+      checar(`030: processo/referencias/${nome}.md igual à do método`, refsCopiadas.includes(`${nome}.md`) && readFileSync(join(alvo, 'processo/referencias', `${nome}.md`), 'utf8') === ler(`modelos/referencias/${nome}.md`));
     checar('novo-projeto.sh: memória anota o consumo por tarefa', memProj.includes('consumo'));
     const alvo_esp = join(base, 'projeto-opcao-velha');
     mkdirSync(alvo_esp);
@@ -1000,6 +1005,20 @@ checar('028: a Builder pega a próxima tarefa do plano depois do PR', ler('model
   for (const sk of [...SKILLS_ADDY, 'using-agent-skills', 'security-audit']) checar(`README técnico: lista a skill ${sk}`, readme.includes(`\`${sk}\``));
   for (const pe of ['code-reviewer', 'test-engineer', 'security-auditor', 'accessibility-auditor', 'web-performance-auditor']) checar(`README técnico: lista a persona ${pe}`, readme.includes(`\`${pe}\``));
   checar('README técnico: mostra os SHAs fixados das duas fontes', readme.includes(fontesJ['agent-skills']?.sha?.slice(0, 7)) && readme.includes(fontesJ['security-audit']?.sha?.slice(0, 7)));
+}
+
+// 030: divergências da passagem a plugin
+{
+  for (const h of [...HARNESSES, '_modelo-harness']) {
+    const t = ler(`modelos/agentes/${h}.md`);
+    checar(`030: agentes/${h} acha a cópia do método pela skill metodo:consultar`, !t.includes('da cópia do método') || t.includes('metodo:consultar'));
+  }
+  const des = ler('modelos/agentes/designer.md');
+  checar('030: agentes/designer acha o núcleo 04 pela metodo:consultar', !des.includes('na cópia do método') || /nucleo\/04[^\n]*metodo:consultar/.test(des));
+  checar('030: sessões: a Lead abre com /metodo:lead', ler('nucleo/02-sessoes-e-papeis.md').includes('/metodo:lead'));
+  checar('030: modelo de PR do método pede o claude plugin validate', ler('.github/pull_request_template.md').includes('claude plugin validate .'));
+  checar('030: prompt da sessão do método valida o plugin', ler('modelos/prompt-sessao-do-metodo.md').includes('claude plugin validate .'));
+  checar('030: o processo/ do núcleo 05 explica o que vem do gerador', /processo\/[^\n]*agentes\/[^\n]*referencias\//.test(ler('nucleo/05-git-github-e-ci.md')));
 }
 
 // Resultado

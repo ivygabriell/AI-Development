@@ -3,7 +3,7 @@
 # Uso: scripts/novo-projeto.sh <pasta-do-projeto>
 #   <pasta-do-projeto>  pasta que já existe (de preferência um repositório Git novo)
 #   Todas as sessões rodam no Claude Code (decisão 024).
-#   Os harnesses dos papéis vão sempre para processo/agentes/ (decisão 029).
+#   Os harnesses dos papéis vão sempre para processo/agentes/ (decisão 029), e as referências deles para processo/referencias/.
 # Copia: formulários de tarefa e de bug (com o config.yml que desliga a issue em branco), modelo de PR, CI,
 # a política de integração (processo/aprovacoes.json, o script, os hooks, .claude/settings.json e o workflow), scripts de worktree, e cria CLAUDE.md,
 # processo/DESENVOLVIMENTO.md e processo/memoria-do-projeto.md carimbados com a versão do método. Nunca sobrescreve arquivos existentes.
@@ -53,7 +53,7 @@ copias=(
   "modelos/ci-politica.yml|.github/workflows/politica.yml"
 )
 gerados=("processo/DESENVOLVIMENTO.md" "processo/telas")
-gerados+=("processo/agentes")
+gerados+=("processo/agentes" "processo/referencias")
 
 # Antes de escrever qualquer coisa, garante que nada será sobrescrito
 conflitos=()
@@ -84,6 +84,9 @@ for h in "$raiz"/modelos/agentes/*.md; do
   [[ "$(basename "$h")" == _* ]] && continue
   cp "$h" "$alvo/processo/agentes/"
 done
+# A referência de cada papel (conceitos e skills) vai junto do harness que a cita
+mkdir -p "$alvo/processo/referencias"
+cp "$raiz"/modelos/referencias/*.md "$alvo/processo/referencias/"
 
 # CLAUDE.md do projeto: toda sessão já nasce com o contexto
 if [[ -e "$alvo/CLAUDE.md" ]]; then

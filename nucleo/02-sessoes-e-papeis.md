@@ -39,7 +39,7 @@ Sinais de que dividir ajuda: a mesma sessão está construindo e conferindo o pr
 2. A Lead ou a Builder trabalha em branch própria. Quando há Builder em sessão separada, ela cria a worktree com `nova-tarefa.sh`.
 3. Quem constrói usa TDD para mudança de comportamento ou correção de bug e registra as verificações da trilha.
 4. Antes do PR, atualiza a branch com a `main`, repete as verificações afetadas e abre o PR com `Closes #N` quando houver issue.
-5. A Lead valida conforme a trilha e confere o CI. Veja [Testes e auditoria](03-skills-e-testes.md) e o [prompt da Lead](../modelos/prompt-lead.md).
+5. A Lead valida conforme a trilha e confere o CI. Veja [Testes e auditoria](03-skills-e-testes.md). A sessão principal abre como Lead com `/metodo:lead`, do plugin, ou com o [prompt da Lead](../modelos/prompt-lead.md).
 6. A Lead aplica os [critérios de integração direta](01-fluxo-de-ponta-a-ponta.md#integração-direta) e confere os gatilhos pendentes. Quando o merge publica automaticamente, a autorização de publicação vem antes. Registre a decisão e, após integrar, confira a `main` e o CI. Preserve a branch remota e siga a regra de remoção da worktree.
 
 ## Ciclo de um bug

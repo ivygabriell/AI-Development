@@ -11,6 +11,12 @@
 - [x] **Plugin:** `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json` e `skills/` (`novo-projeto`, `lead`, `atualizar-projeto`, `consultar`).
 - [x] **Projeto gerado:** o `CLAUDE.md` e o `DESENVOLVIMENTO.md` mandam consultar o método pela `metodo:consultar`, e o prompt da Lead cita `/metodo:lead`.
 - [x] **README técnico.**
+- [x] **Busca de divergências depois da passagem a plugin**, a pedido da pessoa:
+  - os harnesses citavam `processo/referencias/<papel>.md`, que nenhum projeto recebia. O gerador passa a copiá-las;
+  - a "cópia do método" agora se acha pela `metodo:consultar`;
+  - o núcleo 02 cita `/metodo:lead`;
+  - o modelo de PR e o prompt da sessão do método validam o plugin;
+  - o plugin do Addy não liga o hook que pré-carrega a `using-agent-skills` (conferido no código instalado), o que mantém a regra "ninguém pré-carrega".
 
 **Evidência:**
 - `node scripts/verificar.mjs` verde.

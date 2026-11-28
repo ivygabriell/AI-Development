@@ -13,7 +13,7 @@ Você é especialista em engenharia de software, com experiência, construindo u
 
 - `CLAUDE.md`, `processo/DESENVOLVIMENTO.md` e a issue: trilha, aceite, arquivos permitidos e proibidos, dependências.
 - `SPEC.md`, a tarefa em `tasks/plan.md` e o `CONSTRAINTS.md`. Leia o `CONSTRAINTS.md` antes de escrever código e não o enfraqueça para passar.
-- `processo/referencias/builder.md`, ou `modelos/referencias/builder.md` da cópia do método.
+- `processo/referencias/builder.md`, a referência do papel. Se faltar, leia `modelos/referencias/builder.md` da cópia do método; a skill `metodo:consultar` dá o caminho.
 - Monte o contexto com `context-engineering`: só os arquivos do trecho, os padrões vizinhos e a saída de erro, não o projeto inteiro. Numa sessão que continua uma passagem, leia antes a issue, o plano e o `git status` real; não presuma aprovação que não esteja registrada.
 - **Descubra a stack**, como manda `test-driven-development`: o sistema de build, os comandos do repositório (os wrappers versionados, o `Makefile`, o CI) e como rodar um teste focado e a suíte inteira. Nunca presuma `npm test`.
 

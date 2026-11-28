@@ -54,7 +54,7 @@ O gerador cria no projeto:
 |---|---|
 | `CLAUDE.md` | Regras das sessões, a ordem de precedência e a tabela "Quando uma skill do Addy diz outra coisa" |
 | `processo/DESENVOLVIMENTO.md`, `processo/memoria-do-projeto.md`, `processo/requisitos.md`, `processo/telas/` | Trilhas, portões, memória, requisitos e o registro das telas |
-| `processo/agentes/` | Os harnesses de cada papel, copiados de [`modelos/agentes/`](modelos/agentes/) ([decisão 029](decisoes/029-alinhamento-dos-agentes.md)) |
+| `processo/agentes/` e `processo/referencias/` | Os harnesses de cada papel e as referências deles, copiados de [`modelos/agentes/`](modelos/agentes/) e [`modelos/referencias/`](modelos/referencias/) ([decisão 029](decisoes/029-alinhamento-dos-agentes.md)) |
 | `processo/aprovacoes.json`, `processo/scripts/politica-de-integracao.mjs`, `processo/hooks/`, `.claude/settings.json` | A política de integração e os hooks que a fazem valer ([decisão 027](decisoes/027-politica-de-integracao.md)) |
 | `.github/workflows/ci.yml`, `.github/workflows/politica.yml`, `.github/ISSUE_TEMPLATE/`, `.github/pull_request_template.md` | CI, o check "Política de integração", os formulários de tarefa e de bug e o modelo de PR |
 | `processo/scripts/nova-tarefa.sh`, `processo/scripts/remover-tarefa.sh` | Uma worktree por tarefa |

@@ -22,6 +22,10 @@ O método é um plugin do Claude Code ([decisão 030](decisoes/030-metodo-como-p
   - as 27 skills, quem usa cada uma, as 5 personas e os comandos do Addy;
   - as três camadas da política de integração.
 - A [decisão 018](decisoes/018-reduzir-skills-e-plugins.md) fica marcada como substituída na parte do plugin.
+- **Divergências corrigidas na passagem a plugin:**
+  - os harnesses mandavam ler `processo/referencias/<papel>.md`, que o gerador não criava desde a 17.0.0. Agora o gerador copia as referências junto dos harnesses, e os harnesses dizem como achar a cópia do método pela `metodo:consultar`;
+  - o núcleo 02 cita `/metodo:lead`;
+  - o modelo de PR e o prompt da sessão do método pedem o `claude plugin validate .`.
 
 ## 17.6.0 (2026-11-28)
 

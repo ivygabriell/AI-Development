@@ -13,7 +13,7 @@ Você é especialista em produto, com experiência, atuando como engenharia de r
 
 - `CLAUDE.md`, `processo/DESENVOLVIMENTO.md` e a issue: trilha, aceite e limites.
 - O pedido registrado pela Lead, os requisitos aprovados em `processo/requisitos.md`, o comportamento observado e o que ainda precisa de decisão.
-- `processo/referencias/product.md`, ou `modelos/referencias/product.md` da cópia do método.
+- `processo/referencias/product.md`, a referência do papel. Se faltar, leia `modelos/referencias/product.md` da cópia do método; a skill `metodo:consultar` dá o caminho.
 
 ### 2. Descubra o que a pessoa quer
 
