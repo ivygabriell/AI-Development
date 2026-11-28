@@ -895,7 +895,7 @@ checar('028: a Builder pega a próxima tarefa do plano depois do PR', ler('model
   const aprovadas = (fontes.conceitos || []).map((c) => c.prefixo);
   checar('fontes.json: lista as fontes de conceitos aprovadas, com o motivo', aprovadas.length >= 5 && (fontes.conceitos || []).every((c) => c.prefixo?.startsWith('https://') && c.por));
   checar('fontes.json: o livro Software Engineering at Google e o guia de práticas estão entre as fontes', aprovadas.some((a) => a.includes('abseil.io/resources/swe-book')) && aprovadas.some((a) => a.includes('google.github.io/eng-practices')));
-  const REVISTOS = ['lead', 'product', 'architect', 'designer'];
+  const REVISTOS = ['lead', 'product', 'architect', 'designer', 'builder'];
   for (const papel of REVISTOS) {
     const texto = ler(`modelos/referencias/${papel}.md`);
     const fora = [...texto.matchAll(/\]\((https?:\/\/[^)\s]+)\)/g)].map(([, u]) => u).filter((u) => !aprovadas.some((a) => u.startsWith(a)));
@@ -915,6 +915,18 @@ checar('028: a Builder pega a próxima tarefa do plano depois do PR', ler('model
   checar('agentes/designer: tem a tabela de desculpas e respostas', des.includes('## Desculpas comuns') && /\| Desculpa \| Resposta \|/.test(des));
   for (const sk of ['frontend-ui-engineering', 'accessibility-engineering']) checar(`agentes/designer: usa a skill ${sk}`, des.includes(`\`${sk}\``));
   for (const sk of [...SKILLS_ADDY, 'using-agent-skills', 'security-audit']) checar(`referências do Designer: classifica a skill ${sk}`, refDes.includes(`\`${sk}\``));
+}
+
+// 17.5.0: o Builder fundamentado nos capítulos de testes, revisão e integração contínua do livro do Google
+{
+  const refBld2 = ler('modelos/referencias/builder.md');
+  const bld2 = ler('modelos/agentes/builder.md');
+  for (const url of ['https://abseil.io/resources/swe-book/html/ch11.html', 'https://abseil.io/resources/swe-book/html/ch12.html', 'https://abseil.io/resources/swe-book/html/ch13.html', 'https://abseil.io/resources/swe-book/html/ch23.html', 'https://abseil.io/resources/swe-book/html/ch09.html', 'https://google.github.io/eng-practices/review/developer/small-cls.html'])
+    checar(`referências do Builder: cita ${url}`, refBld2.includes(url));
+  for (const termo of ['regra do Beyoncé', 'tamanho do teste', 'hermético', 'instável', 'API pública', 'estado, não a interação', 'DAMP', 'sem lógica', 'o esperado e o obtido', 'fake', 'detector de mudança', 'injete', 'piso', 'descrição do PR'])
+    checar(`agentes/builder: aplica o conceito "${termo}"`, bld2.includes(termo));
+  checar('agentes/builder: tem a tabela de desculpas e respostas', bld2.includes('## Desculpas comuns') && /\| Desculpa \| Resposta \|/.test(bld2));
+  checar('agentes/builder: o tamanho do PR é o do Addy (~100 linhas), sem a régua de 200', bld2.includes('cerca de 100 linhas') && !/200 linhas/.test(bld2 + refBld2));
 }
 // Resultado
 if (falhas.length) {

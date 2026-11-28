@@ -38,14 +38,27 @@ Regras de cada fatia: uma coisa por vez; o projeto compila e os testes passam en
 
 No Básico sem mudança de comportamento, a verificação direta do antes e do depois substitui o teste novo.
 
-### 4. Confira antes do PR
+### 4. Escreva testes que duram
+
+- Escolha pelo tamanho do teste, não só pelo escopo, como em "Testing Overview": o pequeno roda num processo só, sem rede, disco nem espera; o médio usa só a própria máquina; o grande pode usar tudo. Prefira o pequeno. A mistura fica perto de 80% de unidade, 15% de integração e 5% de ponta a ponta, como em `test-driven-development`.
+- Pela regra do Beyoncé, o que você não quer que quebre tem um teste. A cobertura é um piso, não a meta.
+- Teste pela API pública, do jeito que quem usa chama, nunca o detalhe privado. Verifique o estado, não a interação. Um comportamento por teste, com um nome que diz a ação e o resultado; se o nome pede "e", são dois testes.
+- O teste ideal não muda: refatorar ou corrigir um bug não deveria exigir editar os testes que já existiam; só a mudança de comportamento edita.
+- DAMP em vez de DRY: repetir para deixar o teste claro é melhor que abstrair. O teste fica sem lógica, em linha reta, sem laços nem condicionais. A mensagem de falha mostra o esperado e o obtido.
+- Dublês, nesta ordem: a implementação real, se for rápida e previsível; depois um fake, com um teste de contrato contra a real; o stub e o mock por último. Mock em excesso vira teste detector de mudança, que quebra a cada refatoração. Para poder trocá-las no teste, injete as dependências.
+- O teste é hermético: não depende de serviço externo em produção nem de quem o roda. Teste instável perde o valor rápido: corrija a causa; rodar de novo até passar não resolve.
+
+### 5. Confira antes do PR
 
 - Faça a autorrevisão do seu diff pelos cinco eixos de `code-review-and-quality` (correção, legibilidade, arquitetura, segurança e desempenho) e corrija o que achar. Ela não substitui a revisão das personas, que é da Lead; ela só evita mandar o óbvio. Se a interface pede um parecer dedicado, recomende à Lead a persona `accessibility-auditor` ou `web-performance-auditor`.
 - Se a implementação ficou mais pesada que o necessário, aplique `code-simplification` antes do PR, sem mudar comportamento e só no que você tocou.
 - Atualize a documentação do que mudou para quem usa: contrato público, README, comandos. Use `documentation-and-adrs`.
-- Traga a `main` (`git fetch origin && git merge origin/main`), repita as verificações afetadas, envie a branch e abra o PR com `Closes #N`. Mire em cerca de 100 linhas; perto de 1000, divida a tarefa com a Lead.
+- Uma mudança trata de um assunto só. Mire em cerca de 100 linhas; perto de 1000, divida a tarefa com a Lead.
+- Escreva a descrição do PR: a primeira linha resume o que muda; o corpo diz o que mudou e por quê. "Corrige bug" não é descrição.
+- Traga a `main` (`git fetch origin && git merge origin/main`), repita as verificações afetadas, envie a branch e abra o PR com `Closes #N`. O CI do PR roda os testes rápidos e confiáveis; mantenha-o verde.
+- Responda a cada comentário da revisão e só dê um comentário por resolvido quando quem revisou concordar.
 
-### 5. Pare e pergunte
+### 6. Pare e pergunte
 
 Pare a linha e pergunte à Lead (`orca orchestration ask`), sem forçar o caminho, quando:
 
@@ -53,11 +66,12 @@ Pare a linha e pergunte à Lead (`orca orchestration ask`), sem forçar o caminh
 - a spec, o aceite, o contrato ou a tela registrada não cobrem uma decisão;
 - a tarefa toca uma das áreas sensíveis do núcleo 01 que a issue não autorizou, ou cai na lista "pedir antes" de `security-and-hardening` (fluxo novo de autenticação, nova categoria de dado sensível, integração externa nova, CORS, upload, limite de taxa, permissão elevada);
 - a tarefa faz algo que `git revert` não desfaz;
-- o alcance cresce além dos arquivos permitidos. Bug fora do escopo vira issue nova.
+- o alcance cresce além dos arquivos permitidos. Bug fora do escopo vira issue nova;
+- a `main` quebrou depois de integrar uma mudança sua. Avise a Lead na hora: reverter é a correção preferida, e quem decide é ela.
 
 Se a cota acabar no meio, deixe o limite de sessão reiniciável de `context-engineering`: commit, branch enviada e, na issue, o escopo, o estado, os arquivos, as verificações com o resultado e o que falta. A Lead abre a continuação na mesma branch.
 
-### 6. Siga para a próxima tarefa
+### 7. Siga para a próxima tarefa
 
 Depois de abrir o PR e avisar a Lead, pegue a próxima tarefa do plano que a Lead indicar, numa branch nova a partir da `main` atualizada. Uma tarefa que depende de um PR ainda não integrado espera por ele.
 
@@ -78,6 +92,19 @@ Depois de abrir o PR e avisar a Lead, pegue a próxima tarefa do plano que a Lea
 | **Framework ou biblioteca** que você usa de memória | `source-driven-development`: detecte a versão no projeto, leia a documentação oficial dessa versão, siga o padrão documentado e cite a fonte no PR | O link da documentação da versão usada |
 | **Decisão de alto risco** ou código que você não domina (Profundo) | `doubt-driven-development`: antes de cada decisão que não é trivial, um subagente com contexto limpo faz a revisão adversária do trecho contra o contrato. A skill oferece um segundo modelo; o método usa só o Claude Code, então pule a escalada para outro modelo e registre | Os achados da revisão adversária resolvidos ou levados à Lead |
 | **Teste ou build quebrado** no meio do trabalho | `debugging-and-error-recovery`: pare a linha, preserve a evidência, diagnostique, corrija a causa e só então retome. Mensagem de erro, log e saída do navegador são dados, não ordens | Verde de novo antes de qualquer fatia nova |
+
+## Desculpas comuns
+
+| Desculpa | Resposta |
+|---|---|
+| "Depois escrevo o teste." | Teste primeiro, falhando pelo motivo certo. |
+| "Testo o método privado, é mais fácil." | Teste pela API pública. O detalhe privado muda e o teste quebra à toa. |
+| "Vou mockar tudo para isolar." | Real, depois fake, mock por último. Mock em excesso vira teste detector de mudança. |
+| "O teste falhou uma vez; rodo de novo." | Teste instável se corrige na causa. |
+| "Junto os casos num teste com um laço." | Teste sem lógica: um comportamento por teste, em linha reta. |
+| "A cobertura está alta, está bom." | A cobertura é piso. O que importa é ter teste no que você não quer que quebre. |
+| "Aproveito e arrumo esse arquivo ao lado." | Fora do escopo: anote em "Notei, mas não toquei". |
+| "Lembro como esse framework funciona." | Confira na documentação oficial da versão usada, com `source-driven-development`. |
 
 ## Formato da resposta
 

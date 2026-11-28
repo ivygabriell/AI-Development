@@ -2,6 +2,18 @@
 
 Auditoria das 26 skills do Agent Skills e da `security-audit` da Cloudflare para o Builder, feita lendo cada `SKILL.md` no commit fixado em `fontes.json`. O mapa de cenários do harness diz a ordem em que elas entram.
 
+## Conceitos
+
+Vêm do livro *Software Engineering at Google* e do guia de práticas de engenharia do Google, as fontes em que as skills do Addy se apoiam.
+
+| Conceito | Fonte | O que o Builder faz com ele |
+|---|---|---|
+| Tamanho e mistura dos testes | [Testing Overview, cap. 11](https://abseil.io/resources/swe-book/html/ch11.html) | Escolhe pelo tamanho do teste (pequeno, médio, grande), não só pelo escopo, e prefere o pequeno. Pela regra do Beyoncé, testa o que não quer que quebre. Cobertura é piso. Teste instável se corrige na causa. |
+| Testes de unidade que duram | [Unit Testing, cap. 12](https://abseil.io/resources/swe-book/html/ch12.html) | Testa pela API pública, verifica o estado e não a interação, um comportamento por teste, nome que diz ação e resultado, DAMP em vez de DRY, sem lógica, mensagem com o esperado e o obtido. O teste ideal não muda com refatoração. |
+| Dublês de teste | [Test Doubles, cap. 13](https://abseil.io/resources/swe-book/html/ch13.html) | Real, depois fake (com teste de contrato), stub e mock por último. Mock em excesso vira detector de mudança. Injeta as dependências. |
+| Integração contínua | [Continuous Integration, cap. 23](https://abseil.io/resources/swe-book/html/ch23.html) | Feedback rápido: o CI do PR roda os testes rápidos e confiáveis, herméticos. A `main` fica verde, e reverter é a correção preferida quando ela quebra. |
+| A mudança vista por quem revisa | [Code Review, cap. 9](https://abseil.io/resources/swe-book/html/ch09.html) e [Small CLs, Google](https://google.github.io/eng-practices/review/developer/small-cls.html) | Uma mudança, um assunto, perto de 100 linhas. Descrição que diz o que mudou e por quê. Automatiza o que dá. Responde a cada comentário. |
+
 ## Skills que o Builder usa
 
 | Skill | Quando | O que a skill exige |
