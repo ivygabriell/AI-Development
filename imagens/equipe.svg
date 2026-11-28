@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="titulo descricao">
+<title id="titulo">Quem faz o quê</title>
+<desc id="descricao">Você fala só com a Lead. A Lead organiza o trabalho, aplica os guias do Product e do Architect, revisa e integra. Ela abre quatro tipos de trabalho: o Designer desenha a identidade e as telas no Penpot; a Builder constrói uma tarefa por vez; a Auditoria faz a auditoria completa de segurança da Cloudflare antes de publicar; as personas do Agent Skills revisam. Nenhuma sessão abre outra. Por padrão há uma Builder só, e no máximo 4 sessões ao mesmo tempo.</desc>
+<style>
+.bg{fill:#FFFFFF}.frame{fill:none;stroke:#D0D7DE}
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;fill:#1F2328}
+.m{fill:#59636E}.h{font-size:22px;font-weight:700}.b{font-size:16px;font-weight:650}.s{font-size:13.5px}.x{font-size:11px;font-weight:700;letter-spacing:.06em}.n{font-size:14px;font-weight:700;fill:#FFFFFF}
+.card{fill:#F6F8FA;stroke:#D0D7DE}.lead{fill:#EEF1FF;stroke:#5B6BD5}.you{fill:#FFFFFF;stroke:#1F2328}
+.basic{fill:#E8F6EE;stroke:#318458}.std{fill:#E8F1FC;stroke:#326CB0}.deep{fill:#FCECE8;stroke:#B44936}.gate{fill:#FFF4CF;stroke:#93741D}
+.dot{fill:#5B6BD5}.dbasic{fill:#318458}.dgate{fill:#93741D}
+.arrow{stroke:#8C959F;stroke-width:2;fill:none}.ah{fill:#8C959F}
+@media (prefers-color-scheme: dark){
+.bg{fill:#0D1117}.frame{stroke:#30363D}text{fill:#E6EDF3}.m{fill:#9198A1}.n{fill:#0D1117}
+.card{fill:#161B22;stroke:#30363D}.lead{fill:#1B2045;stroke:#8C9BFF}.you{fill:#0D1117;stroke:#E6EDF3}
+.basic{fill:#0F2A1C;stroke:#3FB96F}.std{fill:#0E2340;stroke:#58A6FF}.deep{fill:#3A1712;stroke:#F07B65}.gate{fill:#332A0A;stroke:#D4A72C}
+.dot{fill:#8C9BFF}.dbasic{fill:#3FB96F}.dgate{fill:#D4A72C}
+.arrow{stroke:#6E7681}.ah{fill:#6E7681}}
+</style>
+<rect class="bg" width="960" height="500" rx="14"/>
+<rect class="frame" x="0.5" y="0.5" width="959" height="499" rx="14"/>
+<text class="h" x="30" y="44">Quem faz o quê</text>
+<text class="s m" x="30" y="70">Só a Lead fala com você e abre as outras sessões. Nenhuma sessão abre outra.</text>
+<rect class="you" x="400" y="92" width="160" height="46" rx="23" stroke-width="1.5"/>
+<text class="b" x="480" y="121" text-anchor="middle">Você</text>
+<path class="arrow" d="M480,142 V170"/>
+<polygon class="ah" points="480,173 475,164 485,164"/>
+<polygon class="ah" points="480,141 475,150 485,150"/>
+<rect class="lead" x="290" y="176" width="380" height="96" rx="12" stroke-width="1.5"/>
+<text class="b" x="480" y="208" text-anchor="middle">Lead</text>
+<text class="s m" x="480" y="234" text-anchor="middle">Organiza, escolhe a trilha, revisa e integra.</text>
+<text class="s m" x="480" y="253" text-anchor="middle">Aplica os guias do Product e do Architect.</text>
+<path class="arrow" d="M480,272 V296"/>
+<path class="arrow" d="M135.0,296 H825.0"/>
+<path class="arrow" d="M135.0,296 V318"/>
+<polygon class="ah" points="135.0,321 130.0,312 140.0,312"/>
+<path class="arrow" d="M365.0,296 V318"/>
+<polygon class="ah" points="365.0,321 360.0,312 370.0,312"/>
+<path class="arrow" d="M595.0,296 V318"/>
+<polygon class="ah" points="595.0,321 590.0,312 600.0,312"/>
+<path class="arrow" d="M825.0,296 V318"/>
+<polygon class="ah" points="825.0,321 820.0,312 830.0,312"/>
+<rect class="card" x="30" y="324" width="210" height="128" rx="12" stroke-width="1.5"/>
+<text class="b" x="48" y="358">Designer</text>
+<text class="x m" x="222" y="357" text-anchor="end">SESSÃO</text>
+<text class="s m" x="48" y="386">Identidade e telas</text>
+<text class="s m" x="48" y="405">no Penpot, registradas</text>
+<text class="s m" x="48" y="424">em processo/telas/.</text>
+<rect class="card" x="260" y="324" width="210" height="128" rx="12" stroke-width="1.5"/>
+<text class="b" x="278" y="358">Builder</text>
+<text class="x m" x="452" y="357" text-anchor="end">SESSÃO</text>
+<text class="s m" x="278" y="386">Constrói uma tarefa</text>
+<text class="s m" x="278" y="405">por vez: teste primeiro,</text>
+<text class="s m" x="278" y="424">um PR por tarefa.</text>
+<rect class="card" x="490" y="324" width="210" height="128" rx="12" stroke-width="1.5"/>
+<text class="b" x="508" y="358">Auditoria</text>
+<text class="x m" x="682" y="357" text-anchor="end">SESSÃO</text>
+<text class="s m" x="508" y="386">Auditoria completa de</text>
+<text class="s m" x="508" y="405">segurança antes de</text>
+<text class="s m" x="508" y="424">publicar (Cloudflare).</text>
+<rect class="card" x="720" y="324" width="210" height="128" rx="12" stroke-width="1.5"/>
+<text class="b" x="738" y="358">Revisão</text>
+<text class="x m" x="912" y="357" text-anchor="end">PERSONAS</text>
+<text class="s m" x="738" y="386">Código, testes,</text>
+<text class="s m" x="738" y="405">segurança, acessibilidade</text>
+<text class="s m" x="738" y="424">e desempenho.</text>
+<text class="s m" x="30" y="482">Por padrão, uma Builder só. A segunda entra só com tarefas independentes, e no máximo 4 sessões ao mesmo tempo.</text>
+</svg>

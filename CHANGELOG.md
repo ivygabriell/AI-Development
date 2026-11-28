@@ -2,6 +2,18 @@
 
 Segue [versionamento semântico](https://semver.org/lang/pt-BR/): **maior** quando a estrutura ou uma regra do núcleo muda de forma incompatível, **menor** quando entra conteúdo novo (cenário, lição, modelo), **correção** para ajustes de texto. Cada versão grande ou média ganha uma tag Git (`v2.0.0`).
 
+## 17.6.0 (2026-11-28)
+
+O README fica simples e ganha imagens do fluxo. [Plano](planos/2026-11-28-readme-simples.md)
+
+- **Quatro figuras em `imagens/`**, em SVG, que se ajustam ao tema claro ou escuro do GitHub:
+  - o fluxo do pedido ao produto no ar, com os pontos em que a pessoa aprova;
+  - as três trilhas e quanto cuidado cada uma recebe;
+  - quem faz o quê;
+  - o que a Lead integra sozinha e o que precisa do `aprovo #N`.
+- **README:** de 151 para 79 linhas. Cada seção tem uma figura, uma ou duas frases e o link para o detalhe no núcleo. A adoção cai para cinco passos. Saem os dois diagramas Mermaid.
+- O verificador confere as figuras (texto alternativo, título e descrição, os dois temas, nada externo) e se cada uma continua fiel ao método.
+
 ## 17.5.0 (2026-11-28)
 
 O Builder ganha fundamentos, só com as fontes do Addy. É o último passo do [plano](planos/2026-11-28-fundamentos-do-addy.md): os cinco agentes agora citam só fontes aprovadas.

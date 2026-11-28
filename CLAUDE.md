@@ -27,6 +27,7 @@ decisoes/    por que uma regra do método mudou (NNN-slug.md)
 modelos/     o que se copia para um projeto: issue, PR, CI, CLAUDE.md do projeto, scripts de worktree, prompts, gabaritos
 planos/      os planos de implementação das mudanças do método (AAAA-MM-DD-slug.md)
 scripts/     verificar.mjs, novo-projeto.sh, atualizar-fontes.mjs
+imagens/     as figuras do README (SVG, tema claro e escuro)
 fontes.json  o SHA fixado das duas fontes de skills (Agent Skills e security-audit)
 CHANGELOG.md e VERSION   versão do método (semver)
 ```

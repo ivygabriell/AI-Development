@@ -108,9 +108,37 @@ checar('nomes antigos dos papéis fora do histórico', comNomeAntigo.length === 
 
 // 2) Conteúdo mínimo de cada documento
 const readme = ler('README.md');
-const diagramas = [...readme.matchAll(/```mermaid\n([\s\S]+?)\n```/g)].map(([, bloco]) => bloco);
-for (const tipo of ['flowchart', 'sequenceDiagram'])
-  checar(`README: diagrama Mermaid ${tipo} com descrição acessível`, diagramas.some((bloco) => bloco.startsWith(tipo) && bloco.includes('accTitle:') && bloco.includes('accDescr:')));
+// 17.6.0: README simples, com quatro imagens do fluxo (SVG acessível, claro e escuro) no lugar dos diagramas Mermaid
+{
+  const IMAGENS = ['imagens/fluxo.svg', 'imagens/trilhas.svg', 'imagens/equipe.svg', 'imagens/aprovacao.svg'];
+  const imagensReadme = [...readme.matchAll(/!\[([^\]]*)\]\((imagens\/[^)]+\.svg)\)/g)].map(([, alt, cam]) => ({ alt, cam }));
+  checar('README: mostra as quatro imagens do fluxo', IMAGENS.every((c) => imagensReadme.some((i) => i.cam === c)), imagensReadme.map((i) => i.cam).join(', '));
+  for (const { alt, cam } of imagensReadme) {
+    checar(`README: a imagem ${cam} tem texto alternativo que a descreve`, alt.trim().length >= 40);
+    const svg = existsSync(join(RAIZ, cam)) ? ler(cam) : '';
+    checar(`${cam}: SVG com título e descrição acessíveis`, svg.startsWith('<svg') && svg.includes('role="img"') && /<title[^>]*>[^<]+<\/title>/.test(svg) && /<desc[^>]*>[^<]+<\/desc>/.test(svg));
+    checar(`${cam}: legível no tema claro e no escuro`, svg.includes('prefers-color-scheme: dark'));
+    checar(`${cam}: sem recurso externo`, svg !== '' && !/(href|src)="https?:/.test(svg));
+    checar(`${cam}: textos abertos e fechados`, svg !== '' && (svg.match(/<text\b/g) || []).length === (svg.match(/<\/text>/g) || []).length);
+  }
+  const textoSvg = (c) => (existsSync(join(RAIZ, c)) ? ler(c).replace(/<[^>]+>/g, ' ') : '');
+  const conteudo = {
+    'imagens/fluxo.svg': ['Você pede', 'Lead', 'Penpot', 'Plano', 'Builder', 'Revisão', 'Integra', 'Publica', 'Você aprova', 'aprovo #N'],
+    'imagens/trilhas.svg': ['Básico', 'Padrão', 'Profundo', 'git revert', 'área sensível'],
+    'imagens/equipe.svg': ['Você', 'Lead', 'Designer', 'Builder', 'Auditoria', 'Product', 'Architect', 'Nenhuma sessão abre outra', 'no máximo 4'],
+    'imagens/aprovacao.svg': ['A Lead integra sozinha', 'aprovo #N', 'área sensível', 'git revert', 'GitHub'],
+  };
+  for (const [cam, termos] of Object.entries(conteudo)) {
+    const t = textoSvg(cam);
+    for (const termo of termos) checar(`${cam}: mostra "${termo}"`, t.includes(termo));
+  }
+  const linhasReadme = readme.split('\n').length;
+  checar('README: curto, com até 120 linhas', linhasReadme <= 120, `${linhasReadme} linhas`);
+  for (const sec of ['## Como funciona', '## Quanto cuidado cada tarefa recebe', '## Quem faz o quê', '## Quem aprova o quê'])
+    checar(`README: seção "${sec.slice(3)}"`, readme.includes(sec));
+  checar('README: sem diagramas Mermaid (as imagens os substituem)', !readme.includes('```mermaid'));
+  checar('CLAUDE.md: a estrutura cita imagens/', ler('CLAUDE.md').includes('imagens/'));
+}
 checar('README: seção dos 7 princípios', readme.includes('## Os 7 princípios'));
 const trechoPrincipios = readme.slice(readme.indexOf('## Os 7 princípios')).split(/\n## (?!Os 7)/)[0];
 const principios = trechoPrincipios.split('\n').filter((l) => /^[1-7]\.\s+\*\*/.test(l));
