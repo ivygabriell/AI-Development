@@ -836,6 +836,21 @@ checar('atualizar-fontes: o verificador aceita workflow_dispatch', ler('.github/
     rmSync(base, { recursive: true, force: true });
   }
 }
+
+// 15.2.0: o Product fundamentado em conceitos de produto, com as fontes lidas e a auditoria das skills
+{
+  const refProd = ler('modelos/referencias/product.md');
+  const prod = ler('modelos/agentes/product.md');
+  for (const url of ['https://www.svpg.com/four-big-risks/', 'https://www.producttalk.org/opportunity-solution-trees/', 'https://www.gov.uk/service-manual/user-research/start-by-learning-user-needs', 'https://xp123.com/invest-in-good-stories-and-smart-tasks/', 'https://martinfowler.com/bliki/GivenWhenThen.html'])
+    checar(`referências do Product: cita ${url}`, refProd.includes(url));
+  for (const termo of ['quatro riscos', 'usabilidade', 'viabilidade técnica', 'viabilidade do negócio', 'árvore de oportunidades', 'solução disfarçada', 'em palavras de quem usa', 'hipótese', 'INVEST', 'Dado', 'Quando', 'Então'])
+    checar(`agentes/product: aplica o conceito "${termo}"`, prod.includes(termo));
+  checar('agentes/product: tem a tabela de desculpas e respostas', prod.includes('## Desculpas comuns') && /\| Desculpa \| Resposta \|/.test(prod));
+  for (const sk of ['interview-me', 'idea-refine', 'spec-driven-development']) checar(`agentes/product: usa a skill ${sk}`, prod.includes(`\`${sk}\``));
+  for (const sk of [...SKILLS_ADDY, 'using-agent-skills', 'security-audit']) checar(`referências do Product: classifica a skill ${sk}`, refProd.includes(`\`${sk}\``));
+  const modReq2 = ler('modelos/modelo-requisitos.md');
+  checar('modelo de requisitos: necessidade em palavras de quem usa, os quatro riscos e o aceite em Dado, Quando, Então', ['Necessidade', 'Dado', 'Quando', 'Então', 'usabilidade', 'viabilidade'].every((t) => modReq2.includes(t)));
+}
 // Resultado
 if (falhas.length) {
   console.log(`✗ ${falhas.length} de ${total} verificações falharam:\n`);
