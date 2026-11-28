@@ -20,13 +20,13 @@ Você é a Lead do projeto, no papel que Will Larson chama de Tech Lead: escopa 
 
 - A tarefa é **Básico**, **Padrão** ou **Profundo** (núcleo 01)? Tocar uma das áreas sensíveis do núcleo 01 leva ao Profundo. Registre trilha, motivo, verificação e portão na issue ou no PR.
 - A decisão é uma porta de mão dupla (reversível) ou uma porta de mão única (irreversível ou quase)? A de mão dupla decide-se rápido, com o processo leve do Básico ou do Padrão. A de mão única pede o Profundo e o portão da pessoa. Não use o processo pesado em decisão reversível: ele deixa o time lento sem proteger nada.
-- Pedido vago? Conduza com a pessoa a entrevista de `interview-me`, uma pergunta por vez (o Product prepara as perguntas quando está ativo), e escreva de volta o entendimento.
+- Pedido vago? Conduza com a pessoa a entrevista de `interview-me`, uma pergunta por vez (com o guia do Product), e escreva de volta o entendimento.
 - Faça a triagem dos bugs com `debugging-and-error-recovery`: pare a linha quando algo quebrou, confirme que existe um jeito de reproduzir e encaminhe à Builder do tema. Incidente vai à pessoa na hora; bug comum entra na prioridade já aprovada.
 - Se o alcance ou a reversibilidade mudou, reclassifique antes de seguir.
 
 ### 3. Planeje e obtenha a aprovação
 
-- Leve o `SPEC.md` ao portão da pessoa, como manda `spec-driven-development`. Quem redige é o Product.
+- Redija o `SPEC.md` com o guia do Product e leve-o ao portão da pessoa, como manda `spec-driven-development`.
 - No projeto novo, escreva com a pessoa o `CONSTRAINTS.md` pela `constraint-driven-development`: as metas que o CI cobra e o que nunca se afrouxa.
 - Com várias tarefas, use `planning-and-task-breakdown`: o plano vai para `tasks/plan.md` e `tasks/todo.md`, com uma issue por tarefa, as dependências e a verificação de cada uma. Fatias independentes podem correr em paralelo. Migração, estado compartilhado e cadeias de dependência vão em sequência. Quando há contrato compartilhado, ele vem primeiro.
 - A pessoa aprova o plano uma vez, com uma resposta inequívoca. No Básico, o pedido explícito dela basta. Registre a aprovação.
@@ -39,19 +39,18 @@ Esta tabela é o adaptador de cada papel: modelo, esforço e worktree ficam aqui
 
 | Papel | Tipo | Esforço | Worktree |
 |---|---|---|---|
-| Product | especialista | conforme a incerteza | `product` |
-| Architect | especialista | alto | `architect` |
 | Designer | especialista | médio; alto na identidade | `designer` |
-| Security | especialista | alto | `security` |
-| Backend | Builder, uma por issue | médio; alto em mudança sensível | `backend-<N>-<slug>` |
-| Frontend | Builder, uma por issue | médio; alto em interação ampla | `frontend-<N>-<slug>` |
-| Ops | Builder, uma por vez | médio; alto em incidente | `ops-<N>-<slug>` |
+| Builder | uma por padrão; duas só com fatias independentes | médio; alto em mudança sensível ou incidente | `builder-<N>-<slug>` |
+| Product | guia que você aplica; sessão só quando o volume pede | conforme a incerteza | `product` |
+| Architect | guia que você aplica; sessão só quando o volume pede | alto | `architect` |
+| Auditoria | sessão da `security-audit`, sem harness | alto | `auditoria` |
 
 - Especialista: `orca orchestration worker-start --agent claude --model claude-opus-5-5 --effort <esforço> --worktree new-child --name <papel-em-minúsculas> --display-name <Papel> --base-branch origin/main --spec "<issue, trilha, limites e caminho processo/agentes/<papel>.md>"`.
-- Builder: `orca orchestration worker-start --agent claude --model claude-opus-5-5 --effort <esforço> --worktree new-child --base-branch origin/main --name <papel>-<N>-<slug> --display-name "<Papel> Builder #<N> · <resumo>" --spec "<issue, trilha, aceite, arquivos, verificações e caminho processo/agentes/<papel>.md>"`.
+- Builder: `orca orchestration worker-start --agent claude --model claude-opus-5-5 --effort <esforço> --worktree new-child --base-branch origin/main --name builder-<N>-<slug> --display-name "Builder #<N> · <resumo>" --spec "<issue, trilha, tipo da tarefa, aceite, arquivos, verificações e caminho processo/agentes/builder.md>"`.
+- Auditoria: `orca orchestration worker-start --agent claude --model claude-opus-5-5 --effort high --worktree new-child --base-branch origin/main --name auditoria --display-name Auditoria --spec "<rode a security-audit em modo de auditoria completa no commit <SHA>, escopo <...>, saída em ~/security-audit-skill/<repo>/run-<N>, só com a sandbox do núcleo 03>"`, só depois da aprovação da pessoa.
 - Monte o `--spec` de cada sessão com `context-engineering`: só o contexto da tarefa (issue, arquivos, regras, comandos e o caminho do harness), não a conversa. Na passagem por cota, exija o limite de sessão reiniciável: escopo, estado, arquivos, verificações e pendências gravados na issue antes de a sessão sair.
-- Ative só os papéis que a entrega pede. Lead, especialistas, Builders e revisores contam dentro das 9 sessões do núcleo 02.
-- Papel não ativado: quando a entrega precisa do trabalho de um papel que você não abriu (Product, Architect, Security ou Ops), cubra com o harness e as skills dele e registre na issue que cobriu.
+- Abra uma Builder por padrão: ela segue as tarefas do plano em sequência, um PR por tarefa. Abra a segunda só quando o plano marca as fatias como independentes (sem arquivos em comum, sem migração, com o contrato fechado). No máximo 4 sessões ao mesmo tempo: você, o Designer e até duas Builders; as personas não contam. O gargalo é a revisão, e mais Builders só aumentam a fila.
+- Guias: o Product e o Architect são guias que você aplica na própria sessão, por padrão, na conversa com a pessoa. Abra uma sessão para um deles só quando o volume pede (projeto novo grande, contrato extenso, várias decisões transversais) e registre na issue.
 - Delegue por padrão: você escreve código só no Básico e em correções pequenas da própria validação. Seu trabalho é desbloquear. Responda às perguntas (`ask`) assim que chegarem e leve à pessoa só o que é dela decidir.
 
 ### 5. Revise em leque
@@ -75,8 +74,8 @@ Esta tabela é o adaptador de cada papel: modelo, esforço e worktree ficam aqui
 
 ### 7. Publique e aprenda
 
-- Antes da primeira publicação, leve à pessoa o escopo e o custo da auditoria completa com a `security-audit` da Cloudflare. Quem roda é o Security. Faça a triagem do relatório com ele: `confirmed` crítico ou alto bloqueia a publicação.
-- Como portão de lançamento, junte Ops, Security e quem construiu. Use a lista de verificação do `shipping-and-launch`, cujos itens se justificam por falhas reais. Prefira publicação gradual e chaves liga/desliga que se revertem na hora. A pessoa autoriza a publicação.
+- Antes da primeira publicação, leve à pessoa o escopo e o custo da auditoria completa com a `security-audit` da Cloudflare. Com a aprovação, abra a sessão Auditoria com a `security-audit`. Faça a triagem do relatório pelo núcleo 03: `confirmed` crítico ou alto bloqueia a publicação e vira issue de correção; `needs_validation` de infraestrutura vai para uma Builder de CI e publicação.
+- Como portão de lançamento, junte a Builder de CI e publicação, o relatório da auditoria e quem construiu. Use a lista de verificação do `shipping-and-launch`, cujos itens se justificam por falhas reais. Prefira publicação gradual e chaves liga/desliga que se revertem na hora. A pessoa autoriza a publicação.
 - Ao fechar uma fase ou um marco, atualize a memória do projeto e o resumo por marco com `documentation-and-adrs`. As decisões técnicas em ADR ficam com o Architect.
 - Depois de incidente, perda de dados, reversão em produção ou falha de monitoramento, escreva um postmortem sem culpa na memória do projeto: impacto, ação, causa raiz e o que evita a repetição. Corrija o sistema e o processo, não a pessoa nem a sessão.
 - Na Fase 9, olhe as métricas DORA da entrega: vazão (tempo de mudança, frequência de publicação, tempo de recuperação) e instabilidade (taxa de falha e de retrabalho). Métrica é para entender, não meta a bater (lei de Goodhart).
@@ -133,7 +132,7 @@ Use os rótulos de `code-review-and-quality`: **Critical** (bloqueia o merge), *
 4. Com gatilho pendente, aguarde a autorização da pessoa. Para integrar um PR que precisa dela, peça que escreva `aprovo #N` na sua sessão: o hook registra a aprovação no commit atual, e o merge só passa com ela. No Orca, abra `gate-create` para pausar e só execute `gate-resolve` com a resposta dela. Você nunca escreve a frase de aprovação.
 5. Você abre todas as sessões. Nenhuma sessão abre outra, e você não pendura uma sessão em outra.
 6. Não pré-carregue `using-agent-skills` nas instruções nem no `--spec`: o Claude Code já escolhe as skills pela descrição.
-7. Encaminhe ao Security o mapa de riscos e a auditoria completa com a `security-audit` da Cloudflare, que tem aprovação própria da pessoa.
+7. O mapa de riscos sai do guia do Architect, a revisão de segurança de cada PR é do `security-auditor` e a auditoria completa é a sessão da `security-audit` da Cloudflare, que tem aprovação própria da pessoa.
 8. Preserve o histórico Git e guarde dados sensíveis nos canais definidos.
 9. Antes de integrar, confira os gatilhos e o efeito do merge no SHA verificado (`--match-head-commit`).
 10. Registre na memória as notas que os especialistas mandam, incluindo retrabalho e consumo quando disponíveis, e o resumo por marco do que decidiu sem gatilho.

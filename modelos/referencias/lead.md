@@ -36,22 +36,22 @@ Auditoria das 26 skills do Agent Skills e da `security-audit` da Cloudflare: o q
 | [`spec-driven-development`](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/spec-driven-development/SKILL.md) | Na aprovação da spec | A Lead leva o `SPEC.md` ao portão da pessoa. Quem redige é o Product. |
 | [`incremental-implementation`](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/incremental-implementation/SKILL.md) | No Básico que ela mesma executa | Uma fatia pequena, verificada e commitada. |
 | [`browser-testing-with-devtools`](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/browser-testing-with-devtools/SKILL.md) | Na verificação focada do Básico com interface | Conferir o elemento e os estados afetados no navegador. |
-| [`security-audit`](https://github.com/cloudflare/security-audit-skill/tree/c1c8a8c1471069fb0e188eeaff69b8e8db6564a8) | No portão da auditoria completa | A Lead leva escopo e custo à pessoa e faz a triagem do relatório com o Security: `confirmed` crítico ou alto bloqueia. Quem roda é o Security. |
+| [`security-audit`](https://github.com/cloudflare/security-audit-skill/tree/c1c8a8c1471069fb0e188eeaff69b8e8db6564a8) | No portão da auditoria completa | A Lead leva escopo e custo à pessoa e faz a triagem do relatório pelo núcleo 03: `confirmed` crítico ou alto bloqueia. Quem roda é a sessão Auditoria que a Lead abre. |
 
-**Ficam com outro papel.** Quando o papel não está ativo, a Lead o cobre com o harness e as skills dele e registra isso na issue.
+**Ficam com outro papel.** Os guias do Product e do Architect a Lead aplica na própria sessão, por padrão; as skills deles ela usa por meio do guia.
 
 | Skill | Papel |
 |---|---|
 | [`idea-refine`](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/idea-refine/SKILL.md) | Product |
-| [`source-driven-development`](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/source-driven-development/SKILL.md) | Architect e Builders |
-| [`api-and-interface-design`](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/api-and-interface-design/SKILL.md) | Architect e Backend |
-| [`frontend-ui-engineering`](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/frontend-ui-engineering/SKILL.md) | Designer e Frontend |
-| [`accessibility-engineering`](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/accessibility-engineering/SKILL.md) | Designer e Frontend; a Lead chama a persona `accessibility-auditor` |
-| [`performance-optimization`](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/performance-optimization/SKILL.md) | Frontend; a Lead chama a persona `web-performance-auditor` |
-| [`security-and-hardening`](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/security-and-hardening/SKILL.md) | Security; a Lead chama a persona `security-auditor` |
-| [`ci-cd-and-automation`](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/ci-cd-and-automation/SKILL.md) | Ops |
-| [`observability-and-instrumentation`](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/observability-and-instrumentation/SKILL.md) | Ops |
-| [`deprecation-and-migration`](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/deprecation-and-migration/SKILL.md) | Architect e Backend |
-| [`code-simplification`](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/code-simplification/SKILL.md) | A Builder do tema, numa tarefa que a Lead abre quando o `code-reviewer` aponta complexidade |
+| [`source-driven-development`](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/source-driven-development/SKILL.md) | Architect e Builder |
+| [`api-and-interface-design`](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/api-and-interface-design/SKILL.md) | Architect e Builder |
+| [`frontend-ui-engineering`](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/frontend-ui-engineering/SKILL.md) | Designer e Builder |
+| [`accessibility-engineering`](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/accessibility-engineering/SKILL.md) | Designer e Builder; a Lead chama a persona `accessibility-auditor` |
+| [`performance-optimization`](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/performance-optimization/SKILL.md) | Builder; a Lead chama a persona `web-performance-auditor` |
+| [`security-and-hardening`](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/security-and-hardening/SKILL.md) | Architect (mapa de riscos) e Builder; a Lead chama a persona `security-auditor` |
+| [`ci-cd-and-automation`](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/ci-cd-and-automation/SKILL.md) | Builder (CI e publicação) |
+| [`observability-and-instrumentation`](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/observability-and-instrumentation/SKILL.md) | Builder (CI e publicação) |
+| [`deprecation-and-migration`](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/deprecation-and-migration/SKILL.md) | Architect e Builder |
+| [`code-simplification`](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/code-simplification/SKILL.md) | Builder, numa tarefa que a Lead abre quando o `code-reviewer` aponta complexidade |
 
 **Não se pré-carrega.** `using-agent-skills` é o roteador do Addy. O Claude Code já escolhe as skills pela descrição, e carregá-lo nas instruções duplicaria o roteamento.

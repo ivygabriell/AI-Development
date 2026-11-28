@@ -2,6 +2,20 @@
 
 Segue [versionamento semântico](https://semver.org/lang/pt-BR/): **maior** quando a estrutura ou uma regra do núcleo muda de forma incompatível, **menor** quando entra conteúdo novo (cenário, lição, modelo), **correção** para ajustes de texto. Cada versão grande ou média ganha uma tag Git (`v2.0.0`).
 
+## 16.0.0 (2026-11-28)
+
+Menos agentes, uma Builder por padrão e o Penpot no Designer. [Decisão 028](decisoes/028-agentes-enxutos-e-penpot.md)
+
+- **Três sessões:** a Lead, o Designer e o Builder. O Builder é um harness só, com uma seção por tipo de tarefa (API e dados, interface, CI e publicação). Saem Backend, Frontend e Ops.
+- **O Security sai:**
+  - o mapa de riscos vai para o guia do Architect;
+  - a revisão de PR fica com a persona `security-auditor`;
+  - a auditoria completa vira a sessão "Auditoria" que a Lead abre com a `security-audit`.
+- **Product e Architect** viram guias que a Lead aplica na própria sessão, por padrão. Uma sessão própria só abre quando o volume pede.
+- **Uma Builder por padrão**, que segue o plano em sequência. A segunda só com fatias independentes. O limite único é de 4 sessões ao mesmo tempo, e as personas não contam.
+- **O Designer desenha no Penpot** pelo MCP oficial, com os tokens em W3C DTCG e as capturas exportadas dos boards. O README ensina a ligar o MCP.
+- **O Builder tem o mapa de cenários.** As 26 skills do Addy foram lidas, no `SKILL.md` de cada uma, e auditadas para o Builder. 21 entram, e o harness diz quais usar e em que ordem em 13 cenários: funcionalidade nova, correção de bug, refatoração, API ou contrato, migração de dados, tela ou componente, desempenho, integração externa, CI, publicação, framework ou biblioteca, decisão de alto risco e teste ou build quebrado. Entram também a descoberta dos comandos do repositório, a autorrevisão nos cinco eixos antes do PR, a lista "pedir antes" de `security-and-hardening` e o subagente para a revisão adversária, sem escalada para outro modelo.
+
 ## 15.2.0 (2026-11-28)
 
 O Product passa a se apoiar em conceitos consagrados de produto, como a Lead. [Plano e fontes](planos/2026-11-28-product-fundamentado.md)

@@ -76,6 +76,7 @@ const OBRIGATORIOS = [
   'decisoes/025-agentes-como-personas.md',
   'decisoes/026-matriz-de-verificacao-e-aprovacao.md',
   'decisoes/027-politica-de-integracao.md',
+  'decisoes/028-agentes-enxutos-e-penpot.md',
   'fontes.json',
   'scripts/atualizar-fontes.mjs',
   'decisoes/007-back-com-codex-e-front-com-claude.md',
@@ -163,7 +164,7 @@ checar('prompt da Lead do Orca: auditoria de segurança antes da primeira public
 const sessoes = ler('nucleo/02-sessoes-e-papeis.md');
 for (const termo of ['## Quando dividir', '## Quando NÃO dividir', 'Lead', 'Builder', '## Modos de falha'])
   checar(`sessões: ${termo}`, sessoes.includes(termo));
-checar('sessões: limite de sessões em paralelo (no máximo 1 Lead e 2 Builders)', /no máximo\s+\*{0,2}1 Lead e 2 Builders/i.test(sessoes));
+checar('sessões: limite único de sessões (Lead, Designer e até duas Builders; uma Builder por padrão)', sessoes.includes('No máximo **4 sessões**') && sessoes.includes('Uma Builder por padrão') && !/9 sessões|até 3 agentes|1 Lead e 2 Builders/.test(sessoes));
 for (const termo of ['## Com o Orca', 'Lead', 'orchestration worker-start', 'gate-create', 'orchestration ask'])
   checar(`sessões: modo Orca (${termo})`, sessoes.includes(termo));
 checar('fluxo: Orca como modo de execução na Fase 3', (fluxo.split('## Fase 3')[1] || '').split('## Fase 4')[0].includes('Orca'));
@@ -192,15 +193,13 @@ checar('decisão 008: a ferramenta por tema substituída pela 010', ler('decisoe
 // Cada papel usa a estrutura das personas do Agent Skills e acrescenta os limites do método.
 // Decisão 025: a anatomia das personas do Addy (abordagem, resposta, regras numeradas e composição)
 const HARNESS_PARTES = ['## Abordagem', '## Formato da resposta', '## Regras', '## Composição'];
-const HARNESSES = ['lead', 'architect', 'backend', 'frontend', 'designer', 'security', 'product', 'ops'];
+// Decisão 028: cinco harnesses. Backend, Frontend e Ops viram o Builder; o Security sai
+const HARNESSES = ['lead', 'architect', 'designer', 'product', 'builder'];
 const HARNESS_PROPRIO = {
-  architect: ['contrato da API', 'portão'],
-  backend: ['contrato da API', 'branch da tarefa', 'não abre outras sessões'],
-  frontend: ['design system', 'accessibility-auditor', 'web-performance-auditor', 'branch da tarefa', 'não abre outras sessões'],
-  designer: ['processo/telas/', 'tokens.json', 'design system', 'não tem Builders', 'nunca escreve código', 'do token à tela', 'processo/telas/design-system.md', 'ferramenta de desenho do projeto'],
-  security: ['mapa de riscos', 'needs_validation', 'security-auditor', '`security-and-hardening`', '`security-audit`', 'antes da primeira publicação'],
-  product: ['critérios de aceite', 'entrevista'],
-  ops: ['portão', 'merge_ready', 'recuperação', 'branch da tarefa', 'não abre outras sessões'],
+  architect: ['contrato da API', 'portão', 'mapa de riscos', '`security-and-hardening`', 'STRIDE', 'processo/seguranca.md', 'guia que a Lead aplica'],
+  builder: ['contrato da API', 'design system', 'processo/telas/', 'accessibility-auditor', 'web-performance-auditor', 'merge_ready', 'recuperação', 'branch da tarefa', 'não abre outras sessões', 'needs_validation', 'mobile-first', '## Mapa de cenários'],
+  designer: ['processo/telas/', 'tokens.json', 'design system', 'não tem Builders', 'nunca escreve código do produto', 'do token à tela', 'processo/telas/design-system.md', 'Penpot', 'export_shape', 'W3C DTCG'],
+  product: ['critérios de aceite', 'entrevista', 'guia que a Lead aplica'],
   lead: ['gate-create', 'gate-resolve', 'code-reviewer', 'test-engineer', 'Básico', 'Padrão', 'Profundo'],
 };
 const partesEmOrdem = (texto) =>
@@ -250,12 +249,12 @@ function checarHarness(nome) {
 for (const nome of HARNESSES) checarHarness(nome);
 // Decisões 013 e 023: a Lead abre cada Builder com papel, issue, resumo e ferramenta no nome; a worktree fica curta
 const comandosLead = lead.split('\n').filter((l) => l.includes('worker-start --'));
-checar('agentes/lead: abre a Builder com --name <papel>-<N>-<slug> e --display-name "<Papel> Builder #<N> · <resumo>"', comandosLead.some((l) => l.includes('--name <papel>-<N>-<slug>') && l.includes('--display-name "<Papel> Builder #<N> · <resumo>"') && l.includes('processo/agentes/<papel>.md')));
+checar('agentes/lead: abre a Builder com --name builder-<N>-<slug> e --display-name "Builder #<N> · <resumo>"', comandosLead.some((l) => l.includes('--name builder-<N>-<slug>') && l.includes('--display-name "Builder #<N> · <resumo>"') && l.includes('processo/agentes/builder.md')));
 checar('agentes/lead: usa worktree filha e nome do papel ao iniciar especialista', comandosLead.some((l) => ['--worktree new-child', '--display-name <Papel>', 'processo/agentes/<papel>.md'].every((termo) => l.includes(termo))));
 checar('agentes/lead: nenhum comando pendura sessão em outra (sem --parent)', comandosLead.length >= 2 && comandosLead.every((l) => !l.includes('--parent')));
-checar('sessões: nome da Builder (Builder #<issue> · <resumo>) e a issue como identidade única', sessoes.includes('Builder #<issue> · <resumo>`') && sessoes.includes('identidade única') && sessoes.includes('`backend-12-login`, branch `backend/12-login`'));
+checar('sessões: nome da Builder (Builder #<issue> · <resumo>) e a issue como identidade única', sessoes.includes('Builder #<issue> · <resumo>`') && sessoes.includes('identidade única') && sessoes.includes('`builder-12-login`, branch `builder/12-login`'));
 const subsecaoEsp = (sessoes.split('### Com agentes especialistas')[1] || '').split('\n## ')[0];
-for (const termo of ['processo/agentes/', '9 sessões', 'Nested worker depth = 1', 'um nível', 'substitui o limite', 'contrato da API passa para o Architect', 'contam dentro das 9', 'filha da worktree principal'])
+for (const termo of ['processo/agentes/', 'Nested worker depth = 1', 'um nível', 'guia que a Lead aplica', 'Limite de sessões', 'filha da worktree principal'])
   checar(`sessões: com agentes especialistas (${termo})`, subsecaoEsp.includes(termo));
 checar('fluxo: modo com agentes especialistas na Fase 3', (fluxo.split('## Fase 3')[1] || '').split('## Fase 4')[0].includes('especialistas'));
 checar('prompt da Lead do Orca: aponta para o harness da Lead no modo com especialistas', promptCoord.includes('lead.md'));
@@ -265,8 +264,8 @@ for (const termo of ['modelos/agentes/', '--especialistas', 'Nested worker depth
 const testes = ler('nucleo/03-skills-e-testes.md');
 for (const termo of ['## Revisão de segurança', 'security-and-hardening', 'security-auditor', 'Fase 2', 'Fase 7', 'escopo', 'processo/seguranca.md', '## Testes: micro e macro', '## Verificação no navegador'])
   checar('testes e auditoria: ' + termo, testes.toLowerCase().includes(termo.toLowerCase()));
-checar('Security: usa security-and-hardening desde o primeiro mapa de riscos', ler('modelos/agentes/security.md').includes('desde o primeiro mapa de riscos'));
-checar('referências do Security: skill e persona do Addy', ['security-and-hardening', 'security-auditor'].every((p) => ler('modelos/referencias/security.md').includes(p)));
+checar('Architect: faz o mapa de riscos com security-and-hardening desde o desenho (decisão 028)', ler('modelos/agentes/architect.md').includes('desde o primeiro mapa de riscos'));
+checar('referências do Architect: skill e persona de segurança do Addy', ['security-and-hardening', 'security-auditor'].every((p) => ler('modelos/referencias/architect.md').includes(p)));
 
 const refs = ler('nucleo/04-referencias-e-engenharia-reversa.md');
 for (const termo of ['## Quando usar a engenharia reversa', 'Não copie', 'título exato', 'curl', '## Passo a passo para um site público', '## Limites legais e éticos', 'observação', 'inferência'])
@@ -349,8 +348,8 @@ for (const termo of ['requisitos', 'identidade', 'todas as telas', 'processo/tel
 checar('aprovações: tela nova não fica mais com a Lead; todas as telas são da pessoa', !portoes.includes('Telas seguintes') && portoes.includes('todas as telas'));
 const harnessProduct = ler('modelos/agentes/product.md');
 checar('agentes/product: escreve as fichas R-xx com o peso', harnessProduct.includes('processo/requisitos.md') && harnessProduct.includes('R-') && harnessProduct.includes('peso'));
-const harnessFront = ler('modelos/agentes/frontend.md');
-checar('agentes/frontend: só constrói a partir das telas do Designer registradas em processo/telas/ (decisão 017)', ['Designer', 'processo/telas/', 'tokens.json'].every((t) => harnessFront.includes(t)));
+const harnessFront = ler('modelos/agentes/builder.md');
+checar('agentes/builder: na interface, só constrói a partir das telas do Designer registradas em processo/telas/ (decisão 017)', ['Designer', 'processo/telas/', 'tokens.json'].every((t) => harnessFront.includes(t)));
 const harnessDes = ler('modelos/agentes/designer.md');
 checar('agentes/designer: identidade e todas as telas aprovadas antes de qualquer código, registradas em processo/telas/', ['processo/telas/', 'antes do código', 'capturas', 'tokens.json'].every((t) => harnessDes.includes(t)));
 for (const form of ['modelos/issue-tarefa.yml', 'modelos/issue-bug.yml'])
@@ -364,12 +363,12 @@ for (const p of ['modelos/prompt-lead.md', 'modelos/prompt-lead-orca.md', 'model
   checar(`${p}: requisitos e telas aprovadas (decisão 015)`, ler(p).includes('processo/requisitos.md') && ler(p).includes('processo/telas/'));
 checar('sessões: a especificação da tarefa leva os requisitos e as telas', (sessoes.split('**Ciclo de uma tarefa:**')[1] || '').slice(0, 600).includes('requisitos (R-xx)'));
 checar('fluxo: o portão da Fase 2 só exige identidade e telas com interface', /\(com interface\)/.test((fase2.split('- **Portão:**')[1] || '').split('\n')[0]));
-checar('sessões: Frontend presente em tarefa de interface', /\| Frontend \|.*\| em tarefa de interface \|/.test(sessoes));
+checar('sessões: o Builder entra em tarefa de construção (API, interface, CI)', /\| Builder \|.*\| em tarefa de construção/.test(sessoes));
 checar('modelo de requisitos: sem link relativo (é copiado para processo/requisitos.md)', !/\]\((?!https?:)[^)]+\)/.test(modReq));
 checar('VERSION: 5.0.0 ou maior (decisão 015)', Number(versao.split('.')[0]) >= 5, versao);
 checar('VERSION: 7.0.0 ou maior (agente Designer, decisão 017)', Number(versao.split('.')[0]) >= 7, versao);
 const designerTxt = ler('modelos/agentes/designer.md');
-const frontendTxt = ler('modelos/agentes/frontend.md');
+const frontendTxt = ler('modelos/agentes/builder.md');
 checar('017: o Designer cria identidade e telas; o Frontend só constrói a partir do registro', designerTxt.includes('identidade') && !frontendTxt.includes('Criar a identidade e as telas no Figma') && frontendTxt.includes('Designer') && !/use_figma/.test(frontendTxt));
 checar('017: o Designer não integra, não tem Builders e não codifica', /nunca integra/i.test(designerTxt) && designerTxt.includes('não tem Builders') && designerTxt.includes('nunca escreve código'));
 const fluxo01 = ler('nucleo/01-fluxo-de-ponta-a-ponta.md');
@@ -504,7 +503,6 @@ checar('prompt da Lead exige o navegador', /navegador/i.test(promptInt));
     checar('novo-projeto.sh: DESENVOLVIMENTO.md explica o modo Orca', dev.includes('Orca'));
     checar('novo-projeto.sh: não cria AGENTS.md nem o cita (decisão 024)', !existsSync(join(alvo, 'AGENTS.md')) && !dev.includes('AGENTS.md'));
     const linhaPapel = (texto, papel) => (texto.match(new RegExp(`^\\| ${papel} \\| ([^|]+) \\|`, 'm')) || [])[1]?.trim();
-    const PAPEIS = ['Lead', 'Product', 'Architect', 'Frontend', 'Designer', 'Backend', 'Security', 'Ops'];
     checar('novo-projeto.sh: o projeto usa só o Claude Code, com claude-opus-5-5', dev.includes('Ferramenta: Claude Code') && dev.includes('claude-opus-5-5') && !/codex|gpt-6|Ferramenta por papel/i.test(dev));
     checar('novo-projeto.sh: DESENVOLVIMENTO.md tem a seção Aprovações com os seis gatilhos', dev.includes('## Aprovações') && ['o que** será construído', 'desfazer', 'usuários reais', 'dinheiro ou muita cota', 'aceita um risco', 'regras do jogo'].every((g) => (dev.split('## Aprovações')[1] || '').includes(g)));
     const memProj = existsSync(join(alvo, 'processo/memoria-do-projeto.md')) ? readFileSync(join(alvo, 'processo/memoria-do-projeto.md'), 'utf8') : '';
@@ -544,7 +542,7 @@ checar('prompt da Lead exige o navegador', /navegador/i.test(promptInt));
     const esp = rodar(alvo_esp, '--especialistas');
     checar('novo-projeto.sh com --especialistas conclui', esp.status === 0, esp.stderr);
     const copiados = existsSync(join(alvo_esp, 'processo/agentes')) ? readdirSync(join(alvo_esp, 'processo/agentes')).sort() : [];
-    checar('novo-projeto.sh com --especialistas copia os 8 harnesses, sem o modelo', JSON.stringify(copiados) === JSON.stringify(HARNESSES.map((n) => `${n}.md`).sort()), copiados.join(', '));
+    checar('novo-projeto.sh com --especialistas copia os 5 harnesses, sem o modelo', JSON.stringify(copiados) === JSON.stringify(HARNESSES.map((n) => `${n}.md`).sort()), copiados.join(', '));
     for (const nome of HARNESSES)
       checar(`novo-projeto.sh com --especialistas: processo/agentes/${nome}.md igual ao do método`, copiados.includes(`${nome}.md`) && readFileSync(join(alvo_esp, 'processo/agentes', `${nome}.md`), 'utf8') === ler(`modelos/agentes/${nome}.md`));
     const devEsp = existsSync(join(alvo_esp, 'processo/DESENVOLVIMENTO.md')) ? readFileSync(join(alvo_esp, 'processo/DESENVOLVIMENTO.md'), 'utf8') : '';
@@ -579,7 +577,7 @@ checar('prompt da Lead exige o navegador', /navegador/i.test(promptInt));
   }
 }
 
-checar('Ops: recebe do Security os needs_validation de infraestrutura', ler('modelos/agentes/ops.md').includes('needs_validation'));
+checar('Builder: recebe os needs_validation de infraestrutura da auditoria', ler('modelos/agentes/builder.md').includes('needs_validation'));
 checar('Designer: usa o roteiro de estudo de referência', ler('modelos/agentes/designer.md').includes('04-referencias-e-engenharia-reversa.md'));
 for (const prompt of ['modelos/prompt-lead.md', 'modelos/prompt-builder.md'])
   checar(prompt + ': roda no Claude Code', ler(prompt).includes('Claude Code') && !/codex/i.test(ler(prompt)));
@@ -629,7 +627,7 @@ checar('023: README instala a Cloudflare e o Agent Skills pelos repositórios of
 const fase7 = (fluxo023.split('## Fase 7')[1] || '').split('## Fase 8')[0];
 checar('023: a Fase 7 usa a security-audit da Cloudflare com o portão da pessoa', fase7.includes('`security-audit`') && fase7.includes('Cloudflare') && fase7.includes('aprova'));
 checar('023: o núcleo 03 separa o Addy (mapa e PR) da Cloudflare (auditoria completa)', ['security-and-hardening', 'security-auditor', '`security-audit`', 'cloudflare/security-audit-skill', 'needs_validation'].every((t) => testes023.includes(t)));
-checar('023: referências do Security apontam para a Cloudflare', ler('modelos/referencias/security.md').includes('cloudflare/security-audit-skill'));
+checar('023: o núcleo 03 aponta para a Cloudflare na auditoria completa', ler('nucleo/03-skills-e-testes.md').includes('cloudflare/security-audit-skill'));
 const SKILLS_ADDY = ['interview-me', 'idea-refine', 'spec-driven-development', 'constraint-driven-development', 'planning-and-task-breakdown', 'incremental-implementation', 'test-driven-development', 'context-engineering', 'source-driven-development', 'doubt-driven-development', 'frontend-ui-engineering', 'api-and-interface-design', 'browser-testing-with-devtools', 'debugging-and-error-recovery', 'code-review-and-quality', 'code-simplification', 'security-and-hardening', 'performance-optimization', 'accessibility-engineering', 'git-workflow-and-versioning', 'ci-cd-and-automation', 'deprecation-and-migration', 'documentation-and-adrs', 'observability-and-instrumentation', 'shipping-and-launch'];
 const textoVivo = vivos.map(([, t]) => t).join('\n');
 const skillsFora = SKILLS_ADDY.filter((sk) => !textoVivo.includes(`\`${sk}\``));
@@ -663,8 +661,8 @@ checar('025: a Fase 5 usa os rótulos do Addy (Critical, Required, Optional, Nit
 const rotuloVelho = vivos.filter(([, t]) => /cr[ií]ticos? (e|ou) importantes?/i.test(t)).map(([n]) => n);
 checar('025: sem o rótulo antigo "crítico ou importante" fora do histórico', rotuloVelho.length === 0, rotuloVelho.join(', '));
 checar('025: a Lead não revisa a qualidade sozinha no Padrão e no Profundo', lead.includes('você não revisa a qualidade sozinha'));
-checar('025: o Security deixa a revisão de PR para a persona security-auditor', ler('modelos/agentes/security.md').includes('A revisão de segurança de cada PR é da persona `security-auditor`'));
-for (const nome of ['backend', 'frontend', 'ops'])
+checar('028: a revisão de segurança de cada PR é da persona security-auditor, chamada pela Lead', lead.includes('security-auditor') && ler('nucleo/03-skills-e-testes.md').includes('security-auditor'));
+for (const nome of ['builder'])
   checar(`025: agentes/${nome} segue o ciclo do /agent-skills:build e para nos pontos de risco`, ler(`modelos/agentes/${nome}.md`).includes('/agent-skills:build') && ler(`modelos/agentes/${nome}.md`).includes('git revert') && ler(`modelos/agentes/${nome}.md`).includes('tasks/todo.md'));
 checar('025: VERSION é 13.0.0 ou maior', Number(versao.split('.')[0]) >= 13, versao);
 
@@ -690,7 +688,7 @@ checar('agentes/lead: tem a tabela de desculpas e respostas, como as skills do A
 const SKILLS_DA_LEAD = ['code-review-and-quality', 'planning-and-task-breakdown', 'git-workflow-and-versioning', 'shipping-and-launch', 'context-engineering', 'constraint-driven-development', 'doubt-driven-development', 'documentation-and-adrs', 'debugging-and-error-recovery', 'test-driven-development', 'interview-me', 'spec-driven-development', 'incremental-implementation', 'browser-testing-with-devtools', 'security-audit'];
 for (const sk of SKILLS_DA_LEAD) checar(`agentes/lead: usa a skill ${sk}`, lead.includes(`\`${sk}\``));
 for (const sk of [...SKILLS_ADDY, 'using-agent-skills', 'security-audit']) checar(`referências da Lead: classifica a skill ${sk}`, refLead.includes(`\`${sk}\``));
-checar('agentes/lead: cobre o papel não ativado com o harness e as skills dele', lead.includes('Papel não ativado'));
+checar('agentes/lead: aplica os guias do Product e do Architect na própria sessão (decisão 028)', lead.includes('Guias:') && lead.includes('guia que você aplica'));
 checar('agentes/lead: não pré-carrega using-agent-skills', lead.includes('using-agent-skills') && lead.includes('pré-carregue'));
 
 // Decisão 026: matriz única de verificação e de aprovação, e de onde vem a aprovação da pessoa
@@ -850,6 +848,39 @@ checar('atualizar-fontes: o verificador aceita workflow_dispatch', ler('.github/
   for (const sk of [...SKILLS_ADDY, 'using-agent-skills', 'security-audit']) checar(`referências do Product: classifica a skill ${sk}`, refProd.includes(`\`${sk}\``));
   const modReq2 = ler('modelos/modelo-requisitos.md');
   checar('modelo de requisitos: necessidade em palavras de quem usa, os quatro riscos e o aceite em Dado, Quando, Então', ['Necessidade', 'Dado', 'Quando', 'Então', 'usabilidade', 'viabilidade'].every((t) => modReq2.includes(t)));
+}
+
+// Decisão 028: menos agentes. Sessões: Lead, Designer e Builder. Guias: Product e Architect. Penpot no Designer
+for (const velho of ['backend', 'frontend', 'ops', 'security'])
+  checar(`028: sai o harness ${velho} (agentes e referências)`, !existsSync(join(RAIZ, `modelos/agentes/${velho}.md`)) && !existsSync(join(RAIZ, `modelos/referencias/${velho}.md`)));
+const papelVelho = vivos.filter(([n, t]) => /\b(Backend|Frontend|Ops|Security) Builder\b|\| (Backend|Frontend|Ops|Security) \||harness d[oe] (Backend|Frontend|Ops|Security)\b|\bo Security\b|\bdo Security\b|\bao Security\b/.test(t)).map(([n]) => n);
+checar('028: nenhum papel removido citado como agente fora do histórico', papelVelho.length === 0, papelVelho.join(', '));
+const espec028 = (sessoes.split('### Com agentes especialistas')[1] || '').split('\n## ')[0];
+checar('028: o núcleo 02 separa sessões (Lead, Designer, Builder) de guias que a Lead aplica (Product, Architect)', ['| Lead |', '| Designer |', '| Builder |', '| Product |', '| Architect |', 'guia que a Lead aplica'].every((t) => espec028.includes(t)));
+checar('028: a auditoria completa é uma sessão que a Lead abre com a security-audit', lead.includes('Auditoria') && lead.includes('`security-audit`') && lead.includes('--display-name Auditoria'));
+checar('028: o README ensina a ligar o Penpot pelo MCP oficial', readme.includes('https://help.penpot.app/mcp/') && readme.includes('Penpot'));
+checar('028: o núcleo 01 diz que as telas se desenham no Penpot', fluxo.includes('Penpot'));
+checar('028: VERSION é 16.0.0 ou maior', Number(versao.split('.')[0]) >= 16, versao);
+
+// Decisão 028: uma Builder por padrão, no máximo duas em paralelo, quando o plano marca fatias independentes
+const limiteVelho = vivos.filter(([, t]) => /9 sessões|até 3 agentes|no máximo 3 agentes|1 Lead e 2 Builders/.test(t)).map(([n]) => n);
+checar('028: nenhum limite antigo de sessões fora do histórico', limiteVelho.length === 0, limiteVelho.join(', '));
+checar('028: a Lead abre uma Builder por padrão e a segunda só com fatias independentes', lead.includes('uma Builder por padrão') && lead.includes('fatias independentes') && lead.includes('4 sessões'));
+checar('028: o prompt da Lead no Orca segue o mesmo limite', ler('modelos/prompt-lead-orca.md').includes('uma Builder por padrão') && ler('modelos/prompt-lead-orca.md').includes('4 sessões'));
+checar('028: a Builder pega a próxima tarefa do plano depois do PR', ler('modelos/agentes/builder.md').includes('próxima tarefa'));
+
+// 16.0.0: o Builder tem o mapa de cenários e a auditoria das skills do Addy para construir
+{
+  const bld = ler('modelos/agentes/builder.md');
+  const refBld = ler('modelos/referencias/builder.md');
+  const SKILLS_DO_BUILDER = ['context-engineering', 'source-driven-development', 'incremental-implementation', 'test-driven-development', 'debugging-and-error-recovery', 'code-simplification', 'doubt-driven-development', 'git-workflow-and-versioning', 'code-review-and-quality', 'constraint-driven-development', 'api-and-interface-design', 'deprecation-and-migration', 'security-and-hardening', 'observability-and-instrumentation', 'frontend-ui-engineering', 'browser-testing-with-devtools', 'accessibility-engineering', 'performance-optimization', 'ci-cd-and-automation', 'shipping-and-launch', 'documentation-and-adrs'];
+  for (const sk of SKILLS_DO_BUILDER) checar(`agentes/builder: usa a skill ${sk}`, bld.includes(`\`${sk}\``));
+  for (const sk of [...SKILLS_ADDY, 'using-agent-skills', 'security-audit']) checar(`referências do Builder: classifica a skill ${sk}`, refBld.includes(`\`${sk}\``));
+  const mapa = (bld.split('## Mapa de cenários')[1] || '').split('\n## ')[0];
+  for (const cenario of ['Funcionalidade nova', 'Correção de bug', 'Refatoração', 'API ou contrato', 'Migração de dados', 'Tela ou componente', 'Desempenho', 'Integração externa', 'CI', 'Publicação', 'Framework ou biblioteca', 'Decisão de alto risco', 'Teste ou build quebrado'])
+    checar(`agentes/builder: o mapa de cenários cobre "${cenario}"`, mapa.includes(cenario));
+  for (const termo of ['Descubra a stack', 'subagente', 'autorrevisão', 'estética genérica', 'Hyrum', 'expandir e contrair', 'meça antes', 'Pare a linha', 'teste de caracterização', 'cerca de 100 linhas', 'outro modelo'])
+    checar(`agentes/builder: aplica "${termo}"`, bld.includes(termo));
 }
 // Resultado
 if (falhas.length) {

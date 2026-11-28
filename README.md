@@ -13,7 +13,7 @@ flowchart TB
     P["Pedido"] --> I{"Qual é o impacto?"}
     I -->|"Local e reversível"| B["Básico<br/>Aceite curto e evidência focada"]
     I -->|"Comportamento ou efeito compartilhado"| S["Padrão<br/>Testes e revisão independente"]
-    I -->|"Risco alto ou difícil de desfazer"| A["Profundo<br/>Risco, especialistas e recuperação"]
+    I -->|"Risco alto ou difícil de desfazer"| A["Profundo<br/>Risco, revisão especializada e recuperação"]
     B --> R["PR com aceite, evidência e CI verde"]
     S --> R
     A --> R
@@ -43,15 +43,15 @@ Um ajuste Básico no escopo pode passar com evidência focada. No Padrão, uma c
 
 ## Agentes e harnesses
 
-A Lead pode executar o Básico em uma sessão. A orquestração tem um nível, como no Agent Skills: a Lead abre cada sessão e reúne os pareceres. Nenhuma sessão abre outra. Um especialista (Product, Architect, Designer, Security) entrega o artefato ou o parecer do seu tema. Uma Builder constrói uma issue com o harness de Backend, Frontend ou Ops. Para revisão, a Lead escolhe a persona ou a sessão adequada.
+A Lead pode executar o Básico em uma sessão. A orquestração tem um nível, como no Agent Skills: a Lead abre cada sessão e reúne os pareceres, e nenhuma sessão abre outra. Na conversa com você, a Lead aplica os guias do Product e do Architect. O Designer desenha as telas no Penpot. Uma Builder constrói as issues do plano, uma de cada vez. Para revisar, a Lead chama as personas do Agent Skills.
 
 ```mermaid
 sequenceDiagram
     accTitle: Da tarefa ao parecer de revisão
-    accDescr: A pessoa aprova o plano, a Lead abre o especialista ou a Builder de cada tarefa e solicita revisão independente quando a trilha exige. A Lead integra as tarefas cobertas pela aprovação do plano.
+    accDescr: A pessoa aprova o plano, a Lead abre o Designer ou a Builder de cada tarefa e solicita revisão independente quando a trilha exige. A Lead integra as tarefas cobertas pela aprovação do plano.
     participant P as Pessoa
     participant L as Lead
-    participant E as Especialista
+    participant D as Designer
     participant B as Builder
     participant R as Revisão
     P->>L: Pedido ou decisão
@@ -62,11 +62,11 @@ sequenceDiagram
     end
     alt Ajuste básico em uma sessão
         L->>L: Executar e conferir em passagem separada
-    else Artefato ou parecer de um tema
-        L->>E: Issue, trilha e limites
-        E-->>L: Entrega ou parecer
+    else Telas de um requisito
+        L->>D: Requisito, referências e formatos
+        D-->>L: Telas no Penpot e registro em processo/telas/
     else Construção de uma issue
-        L->>B: Issue, harness do papel e worktree
+        L->>B: Issue, harness do Builder e worktree
         B-->>L: PR e evidência
     end
     opt A trilha pede revisão independente
@@ -82,16 +82,14 @@ sequenceDiagram
 
 | Papel | Quando entra | Entrega |
 |---|---|---|
-| [**Lead**](modelos/agentes/lead.md) | Em toda tarefa | Trilha, aceite, veredito e integração |
-| [**Product**](modelos/agentes/product.md) | Intenção, prioridade ou comportamento novo | Requisitos R-xx e critérios de aceite |
-| [**Architect**](modelos/agentes/architect.md) | Contratos, estrutura ou risco técnico transversal | Contrato da API ou decisão técnica |
-| [**Designer**](modelos/agentes/designer.md) | Identidade, tela nova ou mudança de desenho | Telas aprovadas e registro em `processo/telas/` |
-| [**Backend**](modelos/agentes/backend.md) | Regras de negócio, API ou dados | PR verificado contra testes e contrato |
-| [**Frontend**](modelos/agentes/frontend.md) | Interface ou regressão visual | PR verificado contra a tela registrada, estados e navegador |
-| [**Security**](modelos/agentes/security.md) | Fronteira sensível, vulnerabilidade ou auditoria autorizada | Alcance, evidência, gravidade e correções |
-| [**Ops**](modelos/agentes/ops.md) | CI, publicação, recuperação ou incidente | Verificações, plano de operação e portão |
+| [**Lead**](modelos/agentes/lead.md) | Em toda tarefa | Trilha, requisitos, spec, contrato, plano, veredito e integração |
+| [**Designer**](modelos/agentes/designer.md) | Identidade, tela nova ou mudança de desenho | Telas no Penpot e registro em `processo/telas/` |
+| [**Builder**](modelos/agentes/builder.md) | Cada issue do plano: API e dados, interface ou CI e publicação | PR verificado contra o aceite, o contrato e a tela registrada |
+| [**Product**](modelos/agentes/product.md) (guia) | Intenção, prioridade ou comportamento novo | Requisitos R-xx, riscos e aceite. A Lead aplica o guia na própria sessão |
+| [**Architect**](modelos/agentes/architect.md) (guia) | Contrato, estrutura, decisão transversal ou mudança de exposição | Contrato da API, decisão técnica e mapa de riscos. A Lead aplica o guia na própria sessão |
+| Auditoria | Antes da primeira publicação | A `security-audit` da Cloudflare numa sessão que a Lead abre, com a sua aprovação |
 
-Os arquivos em `modelos/agentes/` seguem a anatomia das personas do Addy: identidade, abordagem em passos, modelo de resposta, regras numeradas e composição ([decisão 025](decisoes/025-agentes-como-personas.md)). Backend, Frontend e Ops são personas que constroem; os outros produzem requisitos, contrato, telas ou o parecer de segurança. Cada papel seleciona as skills pertinentes. Todas as sessões rodam no Claude Code, com `claude-opus-5-5`. [Modelo de harness](modelos/agentes/_modelo-harness.md) · [Sessões e papéis](nucleo/02-sessoes-e-papeis.md) · [Decisão de usar só o Claude Code](decisoes/024-so-claude-code.md)
+Os arquivos em `modelos/agentes/` seguem a anatomia das personas do Addy: identidade, abordagem em passos, modelo de resposta, regras numeradas e composição ([decisão 025](decisoes/025-agentes-como-personas.md)). São três sessões (Lead, Designer e Builder) e dois guias que a Lead aplica na própria conversa com você (Product e Architect). Por padrão há uma Builder só, que segue o plano em sequência; no máximo 4 sessões ao mesmo tempo ([decisão 028](decisoes/028-agentes-enxutos-e-penpot.md)). Cada papel seleciona as skills pertinentes. Todas as sessões rodam no Claude Code, com `claude-opus-5-5`. [Modelo de harness](modelos/agentes/_modelo-harness.md) · [Sessões e papéis](nucleo/02-sessoes-e-papeis.md) · [Decisão de usar só o Claude Code](decisoes/024-so-claude-code.md)
 
 ### Agent Skills
 
@@ -114,7 +112,7 @@ Em projeto novo, feche requisitos, desenho e spec. Em projeto existente, comece 
 1. Instale Git, Node.js, GitHub CLI e o Claude Code. Clone este repositório para ter a cópia local do método.
 2. Instale as duas fontes de skills do método, e só elas ([decisão 023](decisoes/023-addy-e-cloudflare-como-fontes.md)). Desligue outros plugins de skills nas sessões do projeto.
    - O [Agent Skills](https://github.com/addyosmani/agent-skills) pelo plugin do Claude Code, que traz as skills, as personas e os comandos `/agent-skills:`. [Guia de instalação](https://github.com/addyosmani/agent-skills#quick-start)
-   - A [`security-audit` da Cloudflare](https://github.com/cloudflare/security-audit-skill/tree/c1c8a8c1471069fb0e188eeaff69b8e8db6564a8), no Claude Code. As duas fontes ficam fixadas por SHA em `fontes.json`, e a rotina semanal `atualizar-fontes` abre um PR quando alguma delas muda. Quem conduz a auditoria é o Security no modo com especialistas, e a Lead nos outros. [Instalação](https://github.com/cloudflare/security-audit-skill#installation)
+   - A [`security-audit` da Cloudflare](https://github.com/cloudflare/security-audit-skill/tree/c1c8a8c1471069fb0e188eeaff69b8e8db6564a8), no Claude Code. As duas fontes ficam fixadas por SHA em `fontes.json`, e a rotina semanal `atualizar-fontes` abre um PR quando alguma delas muda. A auditoria roda numa sessão que a Lead abre, com a sua aprovação. [Instalação](https://github.com/cloudflare/security-audit-skill#installation)
 
 3. Prepare um repositório Git para o produto. Da cópia local do método, gere os modelos.
 
@@ -124,7 +122,7 @@ Em projeto novo, feche requisitos, desenho e spec. Em projeto existente, comece 
 
 4. Todas as sessões rodam no Claude Code, com `claude-opus-5-5` ([decisão 024](decisoes/024-so-claude-code.md)). O gerador cria o `CLAUDE.md` do projeto e a **política de integração**: `processo/aprovacoes.json`, os hooks em `.claude/settings.json` e o check "Política de integração" no CI. Com eles, a Lead só integra o que a regra permite, e o que precisa de você só passa quando você escreve `aprovo #N` na sessão dela ([decisão 027](decisoes/027-politica-de-integracao.md)). Ajuste os caminhos das áreas sensíveis à stack no primeiro PR.
 5. Se escolher [Orca](https://github.com/stablyai/orca) com agentes especialistas, passe `--especialistas` e mantenha o padrão **Nested worker depth = 1**: a Lead abre todas as sessões. O gerador copia os harnesses para `processo/agentes/`. A Lead ativa os papéis conforme a entrega.
-6. Em projetos com interface, registre na linha `Telas:` do `processo/DESENVOLVIMENTO.md` onde o desenho fica. O método não depende de uma ferramenta de desenho: a fonte é o registro em `processo/telas/`.
+6. Em projetos com interface, o Designer desenha no [Penpot](https://penpot.app/) pelo [servidor MCP oficial](https://help.penpot.app/mcp/). Conecte o MCP no Claude Code como a página do Penpot ensina, deixe a aba do arquivo aberta com o plugin conectado e registre o link do arquivo na linha `Telas:` do `processo/DESENVOLVIMENTO.md`. O registro em `processo/telas/` continua sendo a fonte que a Builder segue.
 7. Faça o primeiro commit e push após autorização. Confira CI, proteção da `main` quando disponível e a [Fase 0](nucleo/01-fluxo-de-ponta-a-ponta.md#fase-0--descobrir-a-intenção). O primeiro PR da stack ajusta os comandos e o CI do projeto.
 
 ### Atualizar um projeto que já usa o método

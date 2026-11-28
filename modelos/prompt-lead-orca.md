@@ -16,7 +16,9 @@ Regras:
   No Básico, você pode executar e registrar o aceite no PR. Para delegar, use issue com arquivos permitidos
   e proibidos e registre a tarefa no Orca.
 - duas tarefas abertas não tocam o mesmo arquivo; tarefas que se cruzam vão em sequência (dependências);
-- no máximo 3 agentes ao mesmo tempo; você abre todos, e nenhum agente abre outro (um nível de orquestração);
+- uma Builder por padrão, que segue as tarefas do plano em sequência; a segunda só quando o plano marca fatias
+  independentes. No máximo 4 sessões ao mesmo tempo (você, o Designer e até duas Builders). Você abre todas,
+  e nenhum agente abre outro (um nível de orquestração);
 - a spec fica em SPEC.md, o plano em tasks/plan.md e tasks/todo.md, com uma issue por tarefa. A aprovação
   do plano pela pessoa cobre a integração das tarefas dele; nos pontos de risco do núcleo 01, peça autorização própria;
 - todo agente é uma sessão do Claude Code: --agent claude --model claude-opus-5-5. Ele lê o CLAUDE.md

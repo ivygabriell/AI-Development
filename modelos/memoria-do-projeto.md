@@ -38,7 +38,7 @@ Pendências (em aberto):
 - ...
 
 Tarefas (issue · trilha · especialista · passagens · retrabalho · consumo):
-- #N · Padrão · Backend · nenhuma · sem retrabalho · consumo da sessão
+- #N · Padrão · Builder (API e dados) · nenhuma · sem retrabalho · consumo da sessão
 
 **Why:** por que esta memória existe.
 **How to apply:** como usar nas próximas sessões.
