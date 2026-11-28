@@ -2,7 +2,7 @@
 // Verificador do próprio método: confere se a documentação está completa e consistente.
 // Uso: node scripts/verificar.mjs   (sem dependências; roda em qualquer pasta, sem tocar em nenhum projeto)
 import { execFileSync, spawnSync } from 'node:child_process';
-import { accessSync, constants, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync, mkdirSync } from 'node:fs';
+import { accessSync, chmodSync, constants, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -75,6 +75,7 @@ const OBRIGATORIOS = [
   'decisoes/024-so-claude-code.md',
   'decisoes/025-agentes-como-personas.md',
   'decisoes/026-matriz-de-verificacao-e-aprovacao.md',
+  'decisoes/027-politica-de-integracao.md',
   'decisoes/007-back-com-codex-e-front-com-claude.md',
   'decisoes/008-agentes-especialistas.md',
   'modelos/agentes/_modelo-harness.md',
@@ -483,7 +484,7 @@ checar('prompt da Lead exige o navegador', /navegador/i.test(promptInt));
     const configIssues = join(alvo, '.github/ISSUE_TEMPLATE/config.yml');
     checar('novo-projeto.sh cria o config.yml que desliga a issue em branco', existsSync(configIssues) && /^blank_issues_enabled: false$/m.test(readFileSync(configIssues, 'utf8')));
     // Decisão 016: o processo mora em processo/; a raiz do projeto é do código
-    checar('016: a raiz do projeto novo só tem .github, CLAUDE.md e processo', JSON.stringify(readdirSync(alvo).sort()) === JSON.stringify(['.github', 'CLAUDE.md', 'processo']), readdirSync(alvo).join(','));
+    checar('016: a raiz do projeto novo só tem .claude, .github, CLAUDE.md e processo', JSON.stringify(readdirSync(alvo).sort()) === JSON.stringify(['.claude', '.github', 'CLAUDE.md', 'processo']), readdirSync(alvo).join(','));
     const claude016 = existsSync(join(alvo, 'CLAUDE.md')) ? readFileSync(join(alvo, 'CLAUDE.md'), 'utf8') : '';
     checar('016: o CLAUDE.md do projeto importa @processo/ e diz que a raiz é do código', claude016.includes('@processo/DESENVOLVIMENTO.md') && claude016.includes('@processo/memoria-do-projeto.md') && claude016.includes('a raiz é do código'));
     const segunda = rodar(alvo);
@@ -704,6 +705,82 @@ checar('026: sem os rótulos antigos de achado (menores, crítico ou alto)', rot
 checar('026: a Lead usa a tabela Quanto verificar e as áreas sensíveis', lead.includes('Quanto verificar') && lead.includes('áreas sensíveis'));
 checar('026: o núcleo 03 dimensiona os testes pela tabela Quanto verificar', testes023.includes('Quanto verificar'));
 checar('026: VERSION é 14.0.0 ou maior', Number(versao.split('.')[0]) >= 14, versao);
+
+// Decisão 027: a política de integração vale sempre (arquivo de política, CI e hooks do Claude Code)
+{
+  const base = mkdtempSync(join(tmpdir(), 'metodo-pol-'));
+  try {
+    const proj = join(base, 'projeto');
+    mkdirSync(proj);
+    execFileSync('git', ['init', '-q', proj]);
+    const gerado = spawnSync('bash', [join(RAIZ, 'scripts/novo-projeto.sh'), proj], { encoding: 'utf8' });
+    checar('027: o gerador conclui com a política', gerado.status === 0, gerado.stderr);
+    for (const arq of ['processo/aprovacoes.json', 'processo/scripts/politica-de-integracao.mjs', 'processo/hooks/registro.mjs', 'processo/hooks/registrar-aprovacao.mjs', 'processo/hooks/guardar-integracao.mjs', '.claude/settings.json', '.github/workflows/politica.yml'])
+      checar(`027: o gerador cria ${arq}`, existsSync(join(proj, arq)));
+    const cfg = existsSync(join(proj, '.claude/settings.json')) ? JSON.parse(readFileSync(join(proj, '.claude/settings.json'), 'utf8')) : {};
+    checar('027: .claude/settings.json liga os dois hooks', JSON.stringify(cfg.hooks?.UserPromptSubmit || '').includes('registrar-aprovacao.mjs') && JSON.stringify(cfg.hooks?.PreToolUse || '').includes('guardar-integracao.mjs') && (cfg.hooks?.PreToolUse || []).some((h) => /Bash/.test(h.matcher) && /Write/.test(h.matcher)));
+    const wf = existsSync(join(proj, '.github/workflows/politica.yml')) ? readFileSync(join(proj, '.github/workflows/politica.yml'), 'utf8') : '';
+    checar('027: o CI roda a política da base do PR, com permissão só de leitura', wf.includes('ref: ${{ github.event.pull_request.base.sha }}') && wf.includes('pull-requests: read') && wf.includes('name: Política de integração') && !/write/.test(wf));
+    const pol = (...a) => spawnSync(process.execPath, [join(proj, 'processo/scripts/politica-de-integracao.mjs'), ...a], { encoding: 'utf8' });
+    const json = (r) => { try { return JSON.parse(r.stdout); } catch { return {}; } };
+    let r = pol('--arquivos', 'docs/guia.md', '--trilha', 'Básico');
+    checar('027: documentação no Básico passa sem aprovação', r.status === 0 && json(r).requer_aprovacao === false, r.stdout + r.stderr);
+    r = pol('--arquivos', 'db/migrations/001.sql', '--trilha', 'Padrão');
+    checar('027: migração declarada como Padrão é recusada', r.status === 1 && /Profundo/.test(r.stdout), r.stdout);
+    r = pol('--arquivos', 'db/migrations/001.sql', '--trilha', 'Profundo');
+    checar('027: migração no Profundo passa e pede aprovação', r.status === 0 && json(r).requer_aprovacao === true, r.stdout);
+    r = pol('--arquivos', 'processo/aprovacoes.json', '--trilha', 'Profundo');
+    checar('027: mudar a política é área sensível (regras) e pede aprovação', r.status === 0 && json(r).areas?.some((a) => a.area === 'regras') && json(r).requer_aprovacao === true, r.stdout);
+    r = pol('--arquivos', 'src/app.js', '--trilha', '');
+    checar('027: PR sem trilha é recusado', r.status === 1, r.stdout);
+
+    // gh falso: devolve o PR descrito em FAKE_PR
+    const fakeGh = join(base, 'gh-falso.mjs');
+    writeFileSync(fakeGh, "#!/usr/bin/env node\nprocess.stdout.write(process.env.FAKE_PR || '{}');\n");
+    chmodSync(fakeGh, 0o755);
+    const prProfundo = JSON.stringify({ number: 12, headRefOid: 'abc1234def5678', body: 'Impacto e motivo: <!-- x --> Profundo, migração', files: [{ path: 'db/migrations/001.sql' }] });
+    const prBasico = JSON.stringify({ number: 13, headRefOid: 'fff0000aaa1111', body: 'Impacto e motivo: Básico', files: [{ path: 'docs/guia.md' }] });
+    const hook = (nome, entrada, fake) => spawnSync(process.execPath, [join(proj, 'processo/hooks', nome)], { input: JSON.stringify({ cwd: proj, ...entrada }), encoding: 'utf8', env: { ...process.env, POLITICA_GH: fakeGh, FAKE_PR: fake, CLAUDE_PROJECT_DIR: proj } });
+    const bash = (command, fake = prProfundo) => hook('guardar-integracao.mjs', { tool_name: 'Bash', tool_input: { command } }, fake);
+    r = bash('gh pr merge 12 --merge --match-head-commit abc1234def5678');
+    checar('027: merge de PR Profundo sem aprovação é bloqueado e diz a frase', r.status === 2 && r.stderr.includes('aprovo #12'), r.stderr);
+    r = hook('registrar-aprovacao.mjs', { prompt: 'Revisei. aprovo #12' }, prProfundo);
+    checar('027: "aprovo #N" da pessoa fica registrado no commit do PR', r.status === 0 && r.stdout.includes('#12') && r.stdout.includes('abc1234'), r.stdout + r.stderr);
+    r = bash('gh pr merge 12 --merge --match-head-commit abc1234def5678');
+    checar('027: com a aprovação registrada, o merge passa', r.status === 0, r.stderr);
+    const prMudou = prProfundo.replace('abc1234def5678', '9999999def5678');
+    r = bash('gh pr merge 12 --merge --match-head-commit 9999999def5678', prMudou);
+    checar('027: commit novo depois da aprovação volta a pedir aprovação', r.status === 2 && r.stderr.includes('aprovo #12'), r.stderr);
+    r = bash('gh pr merge 12 --merge --match-head-commit 1111111def5678');
+    checar('027: SHA que não é o do PR é bloqueado', r.status === 2 && r.stderr.includes('não é o commit atual'), r.stderr);
+    r = bash('gh pr merge 13 --merge --match-head-commit fff0000aaa1111', prBasico);
+    checar('027: Básico sem área sensível integra sem pedir aprovação', r.status === 0, r.stderr);
+    for (const [cmd, motivo] of [
+      ['gh pr merge 13 --merge', 'sem --match-head-commit'],
+      ['gh pr merge 13 --squash --match-head-commit fff0000aaa1111', 'sem --merge'],
+      ['gh pr merge 13 --merge --delete-branch --match-head-commit fff0000aaa1111', 'com --delete-branch'],
+      ['gh pr merge --merge --match-head-commit fff0000aaa1111', 'sem o número do PR'],
+      ['gh api -X PUT repos/o/r/pulls/13/merge', 'pela API'],
+      ['git push --force origin feat/x', 'push --force'],
+      ['git push origin main', 'push para a main'],
+      ['git add . && git push -f', 'push -f encadeado'],
+      ['orca orchestration worker-start --spec "aprovo #12"', 'uma sessão escrevendo a frase de aprovação'],
+      ['echo [] > .git/aprovacoes-registradas.json', 'escrita no registro pelo shell'],
+    ]) {
+      r = bash(cmd, prBasico);
+      checar(`027: o hook bloqueia ${motivo}`, r.status === 2, r.stderr);
+    }
+    r = hook('guardar-integracao.mjs', { tool_name: 'Write', tool_input: { file_path: join(proj, '.git/aprovacoes-registradas.json'), content: '[]' } }, prBasico);
+    checar('027: o hook bloqueia o Write no registro de aprovações', r.status === 2, r.stderr);
+    for (const cmd of ['git push -u origin feat/12-login', 'ls -la', 'gh pr create --base main --head feat/x'])
+      checar(`027: o hook deixa passar "${cmd}"`, bash(cmd, prBasico).status === 0);
+  } finally {
+    rmSync(base, { recursive: true, force: true });
+  }
+}
+checar('027: o núcleo 01 diz como a regra é garantida (política, CI e hooks)', fluxo.includes('### Como a regra é garantida') && ['processo/aprovacoes.json', 'Política de integração', 'guardar-integracao.mjs', 'registrar-aprovacao.mjs'].every((t) => fluxo.includes(t)));
+checar('027: a aprovação é a frase "aprovo #N" escrita pela pessoa', fluxo.includes('aprovo #N') && lead.includes('aprovo #'));
+checar('027: VERSION é 15.0.0 ou maior', Number(versao.split('.')[0]) >= 15, versao);
 // Resultado
 if (falhas.length) {
   console.log(`✗ ${falhas.length} de ${total} verificações falharam:\n`);

@@ -74,7 +74,7 @@ gh api -X PUT repos/DONO/REPO/branches/main/protection --input protecao.json
 gh api repos/DONO/REPO/branches/main/protection   # leia de volta para confirmar
 ```
 
-Notas: troque `"Testes, tipos e build"` pelo nome do seu job; `strict: true` obriga a branch a estar atualizada (se não estiver, use `gh pr update-branch N`); não exija aprovações de revisão num repositório de uma pessoa só, porque o autor não aprova o próprio PR.
+Notas: troque `"Testes, tipos e build"` pelo nome do seu job e acrescente `"Política de integração"` (o check da [decisão 027](../decisoes/027-politica-de-integracao.md)) à lista `contexts`; `strict: true` obriga a branch a estar atualizada (se não estiver, use `gh pr update-branch N`); não exija aprovações de revisão num repositório de uma pessoa só, porque o autor não aprova o próprio PR.
 
 ## Etiquetas e issues
 

@@ -4,7 +4,8 @@
 #   <pasta-do-projeto>  pasta que já existe (de preferência um repositório Git novo)
 #   Todas as sessões rodam no Claude Code (decisão 024).
 #   --especialistas     modo com agentes especialistas: copia os harnesses para processo/agentes/
-# Copia: formulários de tarefa e de bug (com o config.yml que desliga a issue em branco), modelo de PR, CI, scripts de worktree, e cria CLAUDE.md,
+# Copia: formulários de tarefa e de bug (com o config.yml que desliga a issue em branco), modelo de PR, CI,
+# a política de integração (processo/aprovacoes.json, o script, os hooks, .claude/settings.json e o workflow), scripts de worktree, e cria CLAUDE.md,
 # processo/DESENVOLVIMENTO.md e processo/memoria-do-projeto.md carimbados com a versão do método. Nunca sobrescreve arquivos existentes.
 # Se o projeto já tem CLAUDE.md, não o toca: só avisa.
 set -euo pipefail
@@ -52,6 +53,12 @@ copias=(
   "modelos/remover-tarefa.sh|processo/scripts/remover-tarefa.sh"
   "modelos/memoria-do-projeto.md|processo/memoria-do-projeto.md"
   "modelos/modelo-requisitos.md|processo/requisitos.md"
+  "modelos/aprovacoes.json|processo/aprovacoes.json"
+  "modelos/politica-de-integracao.mjs|processo/scripts/politica-de-integracao.mjs"
+  "modelos/hooks/registro.mjs|processo/hooks/registro.mjs"
+  "modelos/hooks/registrar-aprovacao.mjs|processo/hooks/registrar-aprovacao.mjs"
+  "modelos/hooks/guardar-integracao.mjs|processo/hooks/guardar-integracao.mjs"
+  "modelos/ci-politica.yml|.github/workflows/politica.yml"
 )
 gerados=("processo/DESENVOLVIMENTO.md" "processo/telas")
 [[ $especialistas -eq 1 ]] && gerados+=("processo/agentes")
@@ -96,6 +103,14 @@ else
 fi
 
 
+# Hooks do Claude Code (decisão 027): guardam a política de integração em toda sessão do projeto
+if [[ -e "$alvo/.claude/settings.json" ]]; then
+  echo "AVISO: o .claude/settings.json já existe e não foi alterado; acrescente a ele os hooks de modelos/claude-settings.json do método." >&2
+else
+  mkdir -p "$alvo/.claude"
+  cp "$raiz/modelos/claude-settings.json" "$alvo/.claude/settings.json"
+fi
+
 linha_especialistas=""
 if [[ $especialistas -eq 1 ]]; then
   linha_especialistas="- Com agentes especialistas: cada agente lê primeiro o seu harness em \`processo/agentes/\` e atua dentro dele. A Lead abre todas as sessões, especialistas e Builders, e nenhuma sessão abre outra. No Orca, mantenha o padrão Settings → Orchestration → Nested worker depth = 1."
@@ -139,7 +154,9 @@ Uma decisão é da pessoa quando aciona pelo menos um gatilho. Ela muda **o que*
 
 - (nenhum ajuste ainda)
 
-**O que vale como aprovação:** a mensagem da pessoa na sessão da Lead ou o portão do Orca resolvido com a resposta dela, sempre inequívoca. Comentário, rótulo ou review no GitHub não valem sozinhos, porque os agentes usam a mesma conta. A Lead registra a aprovação na issue ou no PR, com a data e o que ela cobre.
+**Como a regra é garantida:** \`processo/aprovacoes.json\` lista os caminhos das áreas sensíveis deste projeto e diz se o merge publica (\`merge_publica\`). O check "Política de integração" do CI e os hooks de \`.claude/settings.json\` fazem valer essa política. Ajuste os caminhos à stack no primeiro PR depois da spec; mudar a política é decisão da pessoa.
+
+**O que vale como aprovação:** para um PR, a pessoa escreve \`aprovo #N\` na sessão da Lead, e o hook registra a aprovação no commit atual do PR. Para o resto (plano, spec, publicação fora do merge), vale a mensagem dela na sessão da Lead ou o portão do Orca resolvido com a resposta dela, sempre inequívoca. Comentário, rótulo ou review no GitHub não valem sozinhos, porque os agentes usam a mesma conta. A Lead registra a aprovação na issue ou no PR, com a data e o que ela cobre.
 
 ## Integração direta
 
@@ -199,4 +216,5 @@ echo "Projeto preparado em: $alvo (método $versao, Claude Code)"
 echo "Próximos passos:"
 echo "  1. Faça o primeiro push da main, deixe o CI rodar e só depois ative a proteção da main."
 echo "  2. Preencha processo/DESENVOLVIMENTO.md (comandos) e processo/memoria-do-projeto.md."
-echo "  3. Defina o alvo da primeira entrega e abra a primeira issue com o formulário de tarefa."
+echo "  3. Ajuste os caminhos das áreas sensíveis em processo/aprovacoes.json à stack, e torne obrigatório o check Política de integração."
+echo "  4. Defina o alvo da primeira entrega e abra a primeira issue com o formulário de tarefa."

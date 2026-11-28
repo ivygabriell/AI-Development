@@ -218,8 +218,25 @@ Sem gatilho, decide a Lead e registra na issue, no PR ou na memória do projeto.
 - **Parâmetros por projeto:** a tabela vai para a seção "Aprovações" do `processo/DESENVOLVIMENTO.md`. Quando a pessoa disser "isso a Lead pode decidir daqui para frente" (ou o contrário), a mudança fica anotada ali e na memória.
 ### O que vale como aprovação
 
-- **Vale:** a mensagem da pessoa na sessão da Lead ou o portão do Orca resolvido (`gate-resolve`) com a resposta dela. A resposta precisa ser inequívoca: respostas como "parece bom", "acho que sim" ou "talvez" não aprovam.
+- **Vale:** a pessoa escreve `aprovo #N` na sessão da Lead (no Orca, no terminal da Lead). O hook registra a aprovação do PR N no commit em que ele está naquele momento. Para o que não é um PR (um plano, uma spec, uma publicação fora do merge), vale a mensagem dela na sessão da Lead ou o portão do Orca resolvido com a resposta dela. A resposta precisa ser inequívoca: respostas como "parece bom", "acho que sim" ou "talvez" não aprovam.
 - **Não vale sozinho:** comentário, rótulo, review ou aprovação no GitHub. Os agentes usam a mesma conta da pessoa, então um registro escrito por um agente fica igual a um escrito por ela.
 - **Registro:** a Lead copia a aprovação para a issue ou o PR, com a data, o texto da pessoa e o que ela cobre. O registro documenta a aprovação, mas não a substitui.
-- **Cobertura:** a aprovação é anterior à ação e cobre só o escopo e os efeitos registrados. Peça nova autorização se a próxima ação ficar fora dela.
+- **Cobertura:** a aprovação é anterior à ação e cobre só o escopo e os efeitos registrados. Um commit novo no PR depois da aprovação pede aprovação de novo. Peça nova autorização se a próxima ação ficar fora dela.
+
+### Como a regra é garantida
+
+A regra não depende só da disciplina das sessões. Três camadas a fazem valer em todo projeto ([decisão 027](../decisoes/027-politica-de-integracao.md)):
+
+1. **A política escrita.** `processo/aprovacoes.json` traduz as [áreas sensíveis](#áreas-sensíveis) em caminhos do projeto (migrações, autenticação, workflows, segredos, a própria política) e diz se o merge publica (`merge_publica`). O script `processo/scripts/politica-de-integracao.mjs` lê o PR e decide: a trilha declarada em "Impacto e motivo:" é coerente com os arquivos tocados? O PR precisa da aprovação da pessoa?
+2. **O CI.** O workflow "Política de integração" roda esse script em todo PR, a partir da base do PR, para que um PR não afrouxe a própria checagem. PR sem trilha, ou que toca área sensível sem declarar Profundo, fica vermelho.
+3. **Os hooks do Claude Code.** O `.claude/settings.json` do projeto liga dois hooks, que valem em toda sessão, porque quem os executa é o Claude Code, não o agente.
+   - `registrar-aprovacao.mjs` registra a frase `aprovo #N` quando é a pessoa que escreve.
+   - `guardar-integracao.mjs` só deixa passar `gh pr merge N --merge --match-head-commit <SHA>` quando a política aceita o PR, o SHA é o atual e, se a aprovação for necessária, ela existe para aquele commit.
+   - O mesmo hook bloqueia o merge pela API, o `--delete-branch`, o push direto na `main`, o `push --force`, a escrita no registro de aprovações e qualquer sessão que tente escrever a frase de aprovação.
+
+Com a proteção da `main` disponível, torne obrigatórios os checks do CI e da "Política de integração" ([núcleo 05](05-git-github-e-ci.md#proteção-da-main)).
+
+**Limites conhecidos:**
+- As camadas evitam erro e excesso de uma sessão, mas não impedem quem contorne de propósito, por exemplo com uma chamada direta à API.
+- Áreas que não aparecem no caminho do arquivo (dados pessoais num arquivo comum, entrada não confiável) dependem da trilha declarada e da revisão. Acrescente os caminhos do projeto à política sempre que um deles virar área sensível.
 - **No repositório do método** nada disso muda: a pessoa aprova cada PR, como manda o `CLAUDE.md` dele.

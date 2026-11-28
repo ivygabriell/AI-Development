@@ -2,6 +2,19 @@
 
 Segue [versionamento semântico](https://semver.org/lang/pt-BR/): **maior** quando a estrutura ou uma regra do núcleo muda de forma incompatível, **menor** quando entra conteúdo novo (cenário, lição, modelo), **correção** para ajustes de texto. Cada versão grande ou média ganha uma tag Git (`v2.0.0`).
 
+## 15.0.0 (2026-11-28)
+
+A política de integração passa a valer sempre, sem depender da disciplina das sessões. [Decisão 027](decisoes/027-politica-de-integracao.md)
+
+- `processo/aprovacoes.json` lista os caminhos das áreas sensíveis do projeto e diz se o merge publica. O script `processo/scripts/politica-de-integracao.mjs` decide se o PR segue a política e se precisa da pessoa.
+- **Check "Política de integração"** no CI. Ele roda a política da base do PR e recusa PR sem trilha ou que toca área sensível sem declarar Profundo.
+- **Hooks do Claude Code** em `.claude/settings.json`. A pessoa aprova escrevendo `aprovo #N` na sessão da Lead, e o hook registra a aprovação no commit atual. O merge só passa como `gh pr merge N --merge --match-head-commit <SHA>`, com a política aceita e, quando preciso, a aprovação daquele commit. O hook também bloqueia:
+  - o merge pela API e o `--delete-branch`;
+  - o push na `main` e o `push --force`;
+  - a escrita no registro;
+  - uma sessão escrevendo a frase de aprovação.
+- O verificador testa a política e os hooks num projeto gerado, com um `gh` falso: 25 cenários de política, bloqueio e passagem.
+
 ## 14.0.0 (2026-11-28)
 
 Uma regra só para quanto verificar, quem aprova e o que vale como aprovação. [Decisão 026](decisoes/026-matriz-de-verificacao-e-aprovacao.md)

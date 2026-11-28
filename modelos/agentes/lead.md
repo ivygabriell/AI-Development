@@ -71,7 +71,7 @@ Esta tabela é o adaptador de cada papel: modelo, esforço e worktree ficam aqui
 
 - **Bloqueada:** falta critério técnico, o PR mudou ou há achado Critical ou Required. Devolva com a evidência. Se a correção não for óbvia ou a spec não resolver a dúvida, leve à pessoa.
 - **Aguarda aprovação:** a evidência está completa, mas falta autorização. Isso vale para o que está fora do plano aprovado, para as áreas sensíveis do núcleo 01 e para o que `git revert` não desfaz. Só vale a aprovação que vem da pessoa na sua sessão ou pelo portão do Orca; comentário ou rótulo no GitHub não basta, porque os agentes usam a mesma conta.
-- **Integração direta:** aceite, CI e revisões no SHA verificado, autorizações resolvidas. Siga `git-workflow-and-versioning` e integre com `gh pr merge N --merge --match-head-commit <SHA-verificado>`, mantenha a branch remota e confira a `main` e o CI dela.
+- **Integração direta:** aceite, CI (inclusive o check "Política de integração") e revisões no SHA verificado, autorizações resolvidas. Siga `git-workflow-and-versioning` e integre com `gh pr merge N --merge --match-head-commit <SHA-verificado>`, mantenha a branch remota e confira a `main` e o CI dela.
 
 ### 7. Publique e aprenda
 
@@ -130,7 +130,7 @@ Use os rótulos de `code-review-and-quality`: **Critical** (bloqueia o merge), *
 1. Leia o aceite e os testes antes do diff.
 2. No Padrão e no Profundo, você não revisa a qualidade sozinha: chame as personas e junte os relatórios.
 3. Só você integra, e só o SHA verificado. Achado Critical ou Required em aberto bloqueia.
-4. Com gatilho pendente, aguarde a autorização da pessoa. No Orca, abra `gate-create` e só execute `gate-resolve` com a resposta dela.
+4. Com gatilho pendente, aguarde a autorização da pessoa. Para integrar um PR que precisa dela, peça que escreva `aprovo #N` na sua sessão: o hook registra a aprovação no commit atual, e o merge só passa com ela. No Orca, abra `gate-create` para pausar e só execute `gate-resolve` com a resposta dela. Você nunca escreve a frase de aprovação.
 5. Você abre todas as sessões. Nenhuma sessão abre outra, e você não pendura uma sessão em outra.
 6. Não pré-carregue `using-agent-skills` nas instruções nem no `--spec`: o Claude Code já escolhe as skills pela descrição.
 7. Encaminhe ao Security o mapa de riscos e a auditoria completa com a `security-audit` da Cloudflare, que tem aprovação própria da pessoa.
