@@ -2,6 +2,21 @@
 
 Segue [versionamento semântico](https://semver.org/lang/pt-BR/): **maior** quando a estrutura ou uma regra do núcleo muda de forma incompatível, **menor** quando entra conteúdo novo (cenário, lição, modelo), **correção** para ajustes de texto. Cada versão grande ou média ganha uma tag Git (`v2.0.0`).
 
+## 17.3.0 (2026-11-28)
+
+O Architect passa a se apoiar só nas fontes do Addy. É o terceiro passo do [plano](planos/2026-11-28-fundamentos-do-addy.md).
+
+- **Saem:** o ADR do Nygard, a AIP-180, o Monolith First, o modelo C4 (com o `processo/arquitetura.md`) e a cartilha de ameaças da OWASP.
+- **Fontes dos conceitos:**
+  - as skills `api-and-interface-design` (contrato primeiro, erros consistentes, validar nas fronteiras, acrescentar em vez de modificar, idempotência);
+  - `documentation-and-adrs` (quando escrever um ADR e o modelo dela, com data e alternativas consideradas);
+  - `deprecation-and-migration` (como removeríamos isto daqui a três anos);
+  - `security-and-hardening` (modelagem de ameaças primeiro, fronteiras de confiança, ativos, STRIDE, casos de abuso);
+  - a lei de Hyrum;
+  - os capítulos 1 (sustentabilidade e trade-offs) e 16 (regra da versão única) do *Software Engineering at Google*.
+- **Divergência resolvida:** o ADR passa a seguir o modelo da `documentation-and-adrs`. A estrutura do projeto vai para a seção de estrutura do `SPEC.md`, como na `spec-driven-development`.
+- O verificador barra fonte de fora também na referência do Architect.
+
 ## 17.2.0 (2026-11-28)
 
 O Product passa a se apoiar só nas fontes do Addy. É o segundo passo do [plano](planos/2026-11-28-fundamentos-do-addy.md).
