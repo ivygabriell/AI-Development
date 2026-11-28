@@ -175,7 +175,7 @@ Não se gasta no Básico: spec, plano, Builder, personas ou auditoria. Não se g
 
 ## Agent Skills
 
-Use o ciclo do núcleo 01, só com o Agent Skills e a \`security-audit\` da Cloudflare. Os artefatos ficam nos caminhos do Addy: a spec em \`SPEC.md\` (ou \`SPEC-<mudança>.md\`), o plano em \`tasks/plan.md\`, com uma issue por tarefa (as issues são a lista de tarefas), e as metas em \`CONSTRAINTS.md\`. No Claude Code, os comandos levam o prefixo (\`/agent-skills:spec\`, \`/agent-skills:plan\`, \`/agent-skills:build\`, uma tarefa por vez; não se usa o \`build auto\`, que junta o plano numa branch só). A aprovação do plano pela pessoa cobre a integração das tarefas dele. A issue guarda o aceite e a evidência da tarefa. Antes de seguir para a próxima, registre o comando e o resultado da verificação.
+Use o ciclo do núcleo 01, só com o Agent Skills e a \`security-audit\` da Cloudflare. Os artefatos ficam nos caminhos do Addy: a spec em \`SPEC.md\` (ou \`SPEC-<mudança>.md\`), o plano em \`tasks/plan.md\`, com uma issue por tarefa (as issues são a lista de tarefas), e as metas em \`CONSTRAINTS.md\`. No Claude Code, os comandos levam o prefixo (\`/agent-skills:spec\`, \`/agent-skills:plan\`, \`/agent-skills:build\`, uma issue por sessão; não se usa o \`build auto\`, que junta o plano numa branch só). A aprovação do plano pela pessoa cobre a integração das tarefas dele. A issue guarda o aceite e a evidência da tarefa. Antes de a Lead abrir a próxima issue, registre o comando e o resultado da verificação.
 
 ## Comandos do projeto
 

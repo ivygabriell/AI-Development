@@ -104,7 +104,7 @@ A trilha define quantos testes, revisões e personas a tarefa recebe. [Quanto ve
 | **Product** | Guia que a Lead aplica | [harness](modelos/agentes/product.md) · [referência](modelos/referencias/product.md) | `interview-me`, `idea-refine`, `spec-driven-development`, cap. 4 e 7 do livro |
 | **Architect** | Guia que a Lead aplica | [harness](modelos/agentes/architect.md) · [referência](modelos/referencias/architect.md) | Lei de Hyrum, regra da versão única, ADR da `documentation-and-adrs`, STRIDE |
 | **Designer** | Sessão | [harness](modelos/agentes/designer.md) · [referência](modelos/referencias/designer.md) | WCAG 2.2 AA, padrões ARIA (APG) do W3C, tokens e componentes do Penpot |
-| **Builder** | Sessão, uma por padrão | [harness](modelos/agentes/builder.md) · [referência](modelos/referencias/builder.md) | Cap. 9, 11, 12, 13 e 23 do livro: testes, dublês, CI e revisão |
+| **Builder** | Sessão, uma por issue, aberta pela Lead em sequência ([decisão 031](decisoes/031-builder-por-issue-e-issues-como-lista.md)) | [harness](modelos/agentes/builder.md) · [referência](modelos/referencias/builder.md) | Cap. 9, 11, 12, 13 e 23 do livro: testes, dublês, CI e revisão |
 | **Auditoria** | Sessão, antes de publicar | [núcleo 03](nucleo/03-skills-e-testes.md#revisão-de-segurança) | `security-audit` da Cloudflare |
 
 Cada harness segue a anatomia das personas do Addy: identidade, abordagem em passos, modelo de resposta, regras e composição. No máximo 4 sessões ao mesmo tempo. [Sessões e papéis](nucleo/02-sessoes-e-papeis.md)

@@ -276,7 +276,7 @@ const comandosLead = lead.split('\n').filter((l) => l.includes('worker-start --'
 checar('agentes/lead: abre a Builder com --name builder-<N>-<slug> e --display-name "Builder #<N> · <resumo>"', comandosLead.some((l) => l.includes('--name builder-<N>-<slug>') && l.includes('--display-name "Builder #<N> · <resumo>"') && l.includes('processo/agentes/builder.md')));
 checar('agentes/lead: usa worktree filha e nome do papel ao iniciar especialista', comandosLead.some((l) => ['--worktree new-child', '--display-name <Papel>', 'processo/agentes/<papel>.md'].every((termo) => l.includes(termo))));
 checar('agentes/lead: nenhum comando pendura sessão em outra (sem --parent)', comandosLead.length >= 2 && comandosLead.every((l) => !l.includes('--parent')));
-checar('sessões: nome da Builder (Builder #<issue> · <resumo>) e a issue como identidade única', sessoes.includes('Builder #<issue> · <resumo>`') && sessoes.includes('identidade única') && sessoes.includes('`builder-12-login`, branch `feat/12-login`'));
+checar('sessões: nome da Builder (Builder #<issue> · <resumo>) e a issue como identidade única', sessoes.includes('Builder #<issue> · <resumo>`') && sessoes.includes('identidade única') && sessoes.includes('`builder-12-login`, branch `builder/12-login`'));
 const subsecaoEsp = (sessoes.split('### Sessões e harnesses')[1] || '').split('\n## ')[0];
 for (const termo of ['processo/agentes/', 'Nested worker depth = 1', 'um nível', 'guia que a Lead aplica', 'Limite de sessões', 'filha da worktree principal'])
   checar(`sessões: com agentes especialistas (${termo})`, subsecaoEsp.includes(termo));
@@ -1037,7 +1037,7 @@ checar('030: a Builder constrói uma issue por sessão; a Lead abre a próxima',
   const emSequencia = vivos.filter(([, x]) => /segue as tarefas do plano em sequência|segue o plano em sequência|pega a próxima depois de entregar/.test(x)).map(([n]) => n);
   checar('030: nenhum arquivo diz que a mesma Builder segue o plano', emSequencia.length === 0, emSequencia.join(', '));
   // Restos de versões antigas
-  const restos = /\bos especialistas\b|\bum especialista\b|\bdos especialistas\b|agentes especialistas|especialistas do risco|e especialistas\b|Builder do tema|responsável pelo tema|modo com especialistas|Frontend transforma|builder\/12-login|\| especialista \||única fonte de regras|cópia local/;
+  const restos = /\bos especialistas\b|\bum especialista\b|\bdos especialistas\b|agentes especialistas|especialistas do risco|e especialistas\b|Builder do tema|responsável pelo tema|modo com especialistas|Frontend transforma|\| especialista \||Especialista:|única fonte de regras|cópia local/;
   const comRestos = [...vivos, ['imagens/trilhas.svg', t('imagens/trilhas.svg')]].filter(([, x]) => restos.test(x)).map(([n, x]) => `${n} (${x.match(restos)[0]})`);
   checar('030: sem restos de especialistas, cópia local, Frontend e "única fonte de regras"', comRestos.length === 0, comRestos.join(', '));
   // Política: as fontes de regra do projeto passam pela pessoa
@@ -1056,6 +1056,13 @@ checar('030: a Builder constrói uma issue por sessão; a Lead abre a próxima',
   checar('030: referência da Lead: code-simplification como o Builder faz', /code-simplification[^\n]*antes do PR/.test(t('modelos/referencias/lead.md')));
   checar('030: metodo:consultar mostra as decisões', t('skills/consultar/SKILL.md').includes('decisoes/'));
   checar('030: /metodo:atualizar-projeto atualiza a versão nos dois arquivos', t('skills/atualizar-projeto/SKILL.md').includes('processo/DESENVOLVIMENTO.md'));
+  // Segunda passada da revisão
+  checar('031: o núcleo 01 diz que a Lead abre a sessão da próxima issue', t('nucleo/01-fluxo-de-ponta-a-ponta.md').includes('abre a sessão da próxima issue') && !t('nucleo/01-fluxo-de-ponta-a-ponta.md').includes('entrega a próxima tarefa à Builder'));
+  checar('031: o README mostra uma sessão de Builder por issue e cita a decisão', /\| \*\*Builder\*\* \| Sessão, uma por issue/.test(readme) && readme.includes('decisoes/031-builder-por-issue-e-issues-como-lista.md'));
+  checar('031: a figura da equipe mostra uma sessão por issue', t('imagens/equipe.svg').includes('Uma sessão por issue') && !t('imagens/equipe.svg').includes('uma tarefa por vez'));
+  checar('031: o DESENVOLVIMENTO.md gerado fala em uma issue por sessão', t('scripts/novo-projeto.sh').includes('uma issue por sessão') && !t('scripts/novo-projeto.sh').includes('uma tarefa por vez'));
+  checar('030: referência do Designer: shipping-and-launch é do Builder e da Lead', /`shipping-and-launch` \| Builder e Lead/.test(t('modelos/referencias/designer.md')));
+  checar('031: no Orca a branch da Builder sai do --name (builder/<N>-<slug>), exceção registrada no núcleo 05', t('nucleo/05-git-github-e-ci.md').includes('builder/<N>-<slug>'));
   checar('030: decisão 029 sem a frase incompleta', !t('decisoes/029-alinhamento-dos-agentes.md').includes('e um subagente pode;'));
 }
 

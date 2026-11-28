@@ -36,6 +36,11 @@ O método é um plugin do Claude Code ([decisão 030](decisoes/030-metodo-como-p
     - os donos das skills coerentes entre as referências.
   - **Skills do plugin:** a `metodo:consultar` mostra as decisões, e a `/metodo:atualizar-projeto` atualiza a versão nos dois arquivos.
   - **Decisão 029:** a frase incompleta foi completada.
+  - **Segunda passada do revisor:**
+    - o núcleo 01, o README, a figura da equipe e o `DESENVOLVIMENTO.md` gerado passam a dizer "uma sessão de Builder por issue";
+    - a referência do Designer põe o `shipping-and-launch` com o Builder e a Lead;
+    - sai o rótulo "Especialista:" do comando de sessão da Lead;
+    - no Orca, a branch da Builder continua saindo do `--name` (`builder/<N>-<slug>`), como já tinha sido testado. A exceção fica registrada no núcleo 05.
 - **Divergências corrigidas na passagem a plugin:**
   - os harnesses mandavam ler `processo/referencias/<papel>.md`, que o gerador não criava desde a 17.0.0. Agora o gerador copia as referências junto dos harnesses, e os harnesses dizem como achar a cópia do método pela `metodo:consultar`;
   - o núcleo 02 cita `/metodo:lead`;

@@ -30,6 +30,7 @@ Requisitos, identidade e telas aprovadas orientam a construção. O desenho mora
 | `planning-and-task-breakdown`, `context-engineering`, `constraint-driven-development`, `doubt-driven-development`, `git-workflow-and-versioning`, `documentation-and-adrs`, `code-review-and-quality` | Lead |
 | `source-driven-development`, `api-and-interface-design`, `deprecation-and-migration` | Architect e Builder |
 | `security-and-hardening` | Architect e Builder |
-| `incremental-implementation`, `test-driven-development`, `debugging-and-error-recovery`, `code-simplification`, `browser-testing-with-devtools`, `performance-optimization`, `ci-cd-and-automation`, `shipping-and-launch`, `observability-and-instrumentation` | Builder |
+| `incremental-implementation`, `test-driven-development`, `debugging-and-error-recovery`, `code-simplification`, `browser-testing-with-devtools`, `performance-optimization`, `ci-cd-and-automation`, `observability-and-instrumentation` | Builder |
+| `shipping-and-launch` | Builder e Lead |
 | `security-audit` | Sessão Auditoria, que a Lead abre |
 | `using-agent-skills` | Ninguém pré-carrega |

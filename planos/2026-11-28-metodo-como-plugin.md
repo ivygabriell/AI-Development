@@ -20,6 +20,8 @@
 
 - [x] **Revisão independente**, feita por um agente sem o contexto desta sessão. Ele relatou 20 achados. A pessoa aprovou as correções e deixou a licença para depois, porque não tem impacto agora. As duas escolhas de regra (uma sessão de Builder por issue; as issues como lista de tarefas) estão na [decisão 031](../decisoes/031-builder-por-issue-e-issues-como-lista.md). Cada achado ganhou uma verificação, e foram vistas 28 falhas antes das correções.
 
+- [x] **Segunda passada do revisor:** dois achados importantes (núcleo 01; README e figura) e três menores, todos corrigidos com verificações escritas antes (8 falhas vistas). No Orca, a branch da Builder voltou a ser `builder/<N>-<slug>`, que é o comportamento testado: o `worker-start` não tem opção de branch.
+
 **Evidência:**
 - `node scripts/verificar.mjs` verde.
 - `claude plugin validate .` passou. Restam dois avisos que não bloqueiam: o `CLAUDE.md` da raiz não é carregado pelo plugin, o que é de propósito porque ele serve à sessão do método; e falta uma licença, que é decisão da pessoa.
