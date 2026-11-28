@@ -37,10 +37,8 @@ Decisões da pessoa: ...
 Pendências (em aberto):
 - ...
 
-#N · especialista · ferramenta · passagens · retrabalho · consumo (a Fase 9 compara as duas ferramentas).
-
-Tarefas (issue · especialista · retrabalho · consumo):
-- #N · back-e-dados · sem retrabalho · consumo da sessão
+Tarefas (issue · trilha · especialista · ferramenta · passagens · retrabalho · consumo; a Fase 9 compara as duas ferramentas):
+- #N · Padrão · Backend · Codex · nenhuma · sem retrabalho · consumo da sessão
 
 **Why:** por que esta memória existe.
 **How to apply:** como usar nas próximas sessões.

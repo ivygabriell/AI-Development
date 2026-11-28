@@ -1,7 +1,7 @@
 # 021 · Agent Skills como base do desenvolvimento
 
 **Data:** 2026-11-27
-**Status:** proposta
+**Status:** aceita pela pessoa (integrada na 10.0.0, PR #27)
 
 ## Contexto
 
