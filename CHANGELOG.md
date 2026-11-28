@@ -2,6 +2,23 @@
 
 Segue [versionamento semântico](https://semver.org/lang/pt-BR/): **maior** quando a estrutura ou uma regra do núcleo muda de forma incompatível, **menor** quando entra conteúdo novo (cenário, lição, modelo), **correção** para ajustes de texto. Cada versão grande ou média ganha uma tag Git (`v2.0.0`).
 
+## 17.5.0 (2026-11-28)
+
+O Builder ganha fundamentos, só com as fontes do Addy. É o último passo do [plano](planos/2026-11-28-fundamentos-do-addy.md): os cinco agentes agora citam só fontes aprovadas.
+
+- **Fontes:** os capítulos 11, 12, 13, 23 e 9 do *Software Engineering at Google* e o Small CLs do guia de práticas de engenharia do Google.
+- **No harness, um passo novo, "Escreva testes que duram":**
+  - o tamanho do teste (pequeno, médio, grande) e a mistura 80/15/5 da `test-driven-development`;
+  - a regra do Beyoncé, com a cobertura como piso;
+  - testar pela API pública e verificar o estado, não a interação;
+  - um comportamento por teste, DAMP em vez de DRY, sem lógica, falha com o esperado e o obtido;
+  - dublês na ordem real, fake e mock, sem testes detectores de mudança;
+  - testes herméticos, e teste instável se corrige na causa.
+- **No passo antes do PR:** um assunto por mudança, a descrição do PR que diz o que mudou e por quê, o CI do PR verde e a resposta a cada comentário. Quando a `main` quebra depois de uma mudança sua, o Builder avisa a Lead, que decide se reverte.
+- A tabela de desculpas comuns.
+- **Divergência evitada:** o tamanho do PR continua o do Addy, perto de 100 linhas, e não os 200 do livro.
+- O verificador barra fonte de fora também na referência do Builder.
+
 ## 17.4.0 (2026-11-28)
 
 O Designer ganha fundamentos, só com as fontes do Addy e a documentação do Penpot. É o quarto passo do [plano](planos/2026-11-28-fundamentos-do-addy.md).

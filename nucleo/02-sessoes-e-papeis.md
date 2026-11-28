@@ -89,7 +89,7 @@ Uma **worktree** é uma segunda pasta do mesmo repositório, em outra branch, se
 | Falha | Causa | Como evitar |
 |---|---|---|
 | Duas tarefas mexeram no mesmo arquivo | Listas de arquivos não conferidas | A Lead confere as listas ao abrir cada issue; tarefas que se cruzam vão em sequência |
-| Branch desatualizada gerou conflito | A Builder não trouxe a `main` | Regra do passo 4; a proteção da `main` exige a branch em dia |
+| Branch desatualizada gerou conflito | A Builder não trouxe a `main` | Regra do passo 5 do Builder; a proteção da `main` exige a branch em dia |
 | A Builder perguntou à pessoa | Prompt sem a regra | O [prompt](../modelos/prompt-builder.md) manda subir a dúvida para a Lead |
 | "CI verde" aceito como prova | Validação superficial | O checklist da Lead exige abrir o navegador e comparar com os critérios |
 | A Lead virou gargalo | Valida demais, relê tudo | Foco no que mudou; critérios de aceite objetivos desde a issue |
