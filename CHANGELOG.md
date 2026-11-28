@@ -2,6 +2,17 @@
 
 Segue [versionamento semântico](https://semver.org/lang/pt-BR/): **maior** quando a estrutura ou uma regra do núcleo muda de forma incompatível, **menor** quando entra conteúdo novo (cenário, lição, modelo), **correção** para ajustes de texto. Cada versão grande ou média ganha uma tag Git (`v2.0.0`).
 
+## 14.0.0 (2026-11-28)
+
+Uma regra só para quanto verificar, quem aprova e o que vale como aprovação. [Decisão 026](decisoes/026-matriz-de-verificacao-e-aprovacao.md)
+
+- **Áreas sensíveis:** uma lista única no núcleo 01. Tocar qualquer uma leva ao Profundo e pede autorização própria.
+- **Quanto verificar:** o mínimo de cada trilha em sessões, testes, revisão, personas, navegador, auditoria e custo. No Padrão pequeno (até 2 arquivos e menos de 50 linhas), basta o `code-reviewer`. O Profundo leva o leque completo.
+- **O que não se gasta:** sem spec, plano, Builder, personas nem auditoria no Básico; sem `security-auditor`, `doubt-driven-development` nem auditoria no Padrão.
+- **O que vale como aprovação:** a mensagem da pessoa na sessão da Lead ou o portão do Orca. O que está no GitHub não vale sozinho, porque os agentes usam a mesma conta.
+- **Rótulos:** a tabela de portões passa a usar Optional e Nit e Critical ou High de segurança.
+- O `DESENVOLVIMENTO.md` gerado traz as áreas sensíveis, a tabela resumida e a regra de aprovação.
+
 ## 13.1.0 (2026-11-28)
 
 A Lead passa a se apoiar em conceitos consagrados da engenharia, como as skills do Addy fazem. É o primeiro agente montado assim. [Plano e fontes](planos/2026-11-28-lead-fundamentado.md)

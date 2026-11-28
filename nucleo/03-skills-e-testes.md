@@ -27,11 +27,7 @@ A prática é a de `test-driven-development`: o teste falha pelo motivo certo, o
 - **Micro** verifica o menor ponto alterado. Use TDD quando mudar comportamento ou corrigir bug. Num ajuste Básico só visual, de texto ou de documentação, verifique o antes e o depois.
 - **Macro** verifica regressões pela suíte, pelo build, pela checagem de tipos e pela exploração do que o ajuste pode afetar.
 
-| Trilha | Quem executa | Lead |
-|---|---|---|
-| Básico | Verifica o aceite e os efeitos imediatos. Registra evidência e confere o CI. | Confere o diff, a evidência e os estados afetados. |
-| Padrão | TDD conforme a mudança, suíte e verificações aplicáveis do projeto. | Valida com contexto independente (`code-reviewer`, `test-engineer`), confere o teste e explora as regressões plausíveis. |
-| Profundo | Verifica caminhos normais e de falha, com cobertura dos riscos registrados. Usa `doubt-driven-development` nas decisões de risco. | Valida com revisão independente e especialistas pertinentes. Em publicação de alto impacto, confere a recuperação e o resultado após publicar. |
+Quanto testar e quantas revisões chamar em cada trilha está na tabela [Quanto verificar](01-fluxo-de-ponta-a-ponta.md#quanto-verificar) do núcleo 01, junto com o que não se gasta no Básico e no Padrão.
 
 Bug segue `debugging-and-error-recovery`: reproduzir, localizar, reduzir, corrigir e proteger com o teste que falhava antes. Código difícil de ler, mas correto, passa por `code-simplification`, sem mudar o comportamento.
 

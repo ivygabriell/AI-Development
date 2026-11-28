@@ -74,6 +74,7 @@ const OBRIGATORIOS = [
   'decisoes/006-desenvolvimento-orquestrado-com-o-orca.md',
   'decisoes/024-so-claude-code.md',
   'decisoes/025-agentes-como-personas.md',
+  'decisoes/026-matriz-de-verificacao-e-aprovacao.md',
   'decisoes/007-back-com-codex-e-front-com-claude.md',
   'decisoes/008-agentes-especialistas.md',
   'modelos/agentes/_modelo-harness.md',
@@ -495,6 +496,7 @@ checar('prompt da Lead exige o navegador', /navegador/i.test(promptInt));
     checar('novo-projeto.sh carimba a versão do método', dev.includes(`Versão do método: ${versao}`));
     checar('novo-projeto.sh ensina o fluxo por impacto no documento gerado', ['## Impacto da tarefa', 'Básico', 'Padrão', 'Profundo'].every((termo) => dev.includes(termo)) && !dev.includes('Cenários aplicados'));
     checar('novo-projeto.sh registra Agent Skills, spec e plano no projeto gerado (caminhos do Addy)', ['## Agent Skills', 'SPEC.md', 'tasks/plan.md', 'tasks/todo.md', 'CONSTRAINTS.md', '/agent-skills:build auto'].every((termo) => dev.includes(termo)));
+    checar('026: o projeto gerado traz Quanto verificar, as áreas sensíveis e o que vale como aprovação', ['## Quanto verificar', 'Áreas sensíveis', 'O que vale como aprovação'].every((t) => dev.includes(t)));
     checar('novo-projeto.sh registra integração por trilha e commit', ['## Integração direta', '--match-head-commit', 'autorização de publicação'].every((termo) => dev.includes(termo)));
     checar('novo-projeto.sh: DESENVOLVIMENTO.md explica o modo Orca', dev.includes('Orca'));
     checar('novo-projeto.sh: não cria AGENTS.md nem o cita (decisão 024)', !existsSync(join(alvo, 'AGENTS.md')) && !dev.includes('AGENTS.md'));
@@ -687,6 +689,21 @@ for (const sk of SKILLS_DA_LEAD) checar(`agentes/lead: usa a skill ${sk}`, lead.
 for (const sk of [...SKILLS_ADDY, 'using-agent-skills', 'security-audit']) checar(`referências da Lead: classifica a skill ${sk}`, refLead.includes(`\`${sk}\``));
 checar('agentes/lead: cobre o papel não ativado com o harness e as skills dele', lead.includes('Papel não ativado'));
 checar('agentes/lead: não pré-carrega using-agent-skills', lead.includes('using-agent-skills') && lead.includes('pré-carregue'));
+
+// Decisão 026: matriz única de verificação e de aprovação, e de onde vem a aprovação da pessoa
+const impacto026 = (fluxo.split('## Impacto da tarefa')[1] || '').split('\n## ')[0];
+const portoes026 = (fluxo.split('## Portões de aprovação')[1] || '');
+checar('026: lista única de áreas sensíveis no núcleo 01', impacto026.includes('### Áreas sensíveis') && ['Autenticação', 'Pagamentos', 'Dados pessoais', 'Migração', 'Segredos', 'publicação', 'Contrato da API', 'Entrada não confiável'].every((t) => impacto026.includes(t)));
+checar('026: tabela "Quanto verificar" por trilha (sessões, testes, revisão, personas, navegador, auditoria, custo)', impacto026.includes('### Quanto verificar') && ['| Sessões |', '| Testes |', '| Revisão |', '| Personas de domínio |', '| Navegador |', '| Auditoria da Cloudflare |', '| Custo esperado |'].every((t) => impacto026.includes(t)));
+checar('026: o corte do /agent-skills:ship (até 2 arquivos e menos de 50 linhas) reduz o leque no Padrão', impacto026.includes('2 arquivos') && impacto026.includes('50 linhas'));
+checar('026: lista do que não se gasta em cada trilha', impacto026.includes('### O que não se gasta'));
+checar('026: a autorização da integração direta aponta para as áreas sensíveis', ((fluxo.split('## Integração direta')[1] || '').split('## Fase 7')[0]).includes('áreas sensíveis'));
+checar('026: o que vale como aprovação da pessoa (e o que não vale)', portoes026.includes('### O que vale como aprovação') && portoes026.includes('mesma conta') && portoes026.includes('parece bom'));
+const rotuloMenor = vivos.filter(([, t]) => /achados? menores|achado crítico ou alto/i.test(t)).map(([n]) => n);
+checar('026: sem os rótulos antigos de achado (menores, crítico ou alto)', rotuloMenor.length === 0, rotuloMenor.join(', '));
+checar('026: a Lead usa a tabela Quanto verificar e as áreas sensíveis', lead.includes('Quanto verificar') && lead.includes('áreas sensíveis'));
+checar('026: o núcleo 03 dimensiona os testes pela tabela Quanto verificar', testes023.includes('Quanto verificar'));
+checar('026: VERSION é 14.0.0 ou maior', Number(versao.split('.')[0]) >= 14, versao);
 // Resultado
 if (falhas.length) {
   console.log(`✗ ${falhas.length} de ${total} verificações falharam:\n`);

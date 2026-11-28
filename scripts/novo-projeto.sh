@@ -139,17 +139,32 @@ Uma decisão é da pessoa quando aciona pelo menos um gatilho. Ela muda **o que*
 
 - (nenhum ajuste ainda)
 
+**O que vale como aprovação:** a mensagem da pessoa na sessão da Lead ou o portão do Orca resolvido com a resposta dela, sempre inequívoca. Comentário, rótulo ou review no GitHub não valem sozinhos, porque os agentes usam a mesma conta. A Lead registra a aprovação na issue ou no PR, com a data e o que ela cobre.
+
 ## Integração direta
 
 A Lead integra o PR com aceite no escopo, CI e revisões da trilha no SHA verificado, regras da branch atendidas e autorizações resolvidas. No Básico, use verificação focada. No Padrão, use revisão independente de uma persona do Agent Skills ou de outra sessão. No Profundo, use revisão especializada, recuperação prevista e autorização escrita que cubra a integração. Um merge que publica exige autorização de publicação. Consulte os critérios completos no núcleo 01.
 
 ## Impacto da tarefa
 
-- **Básico** para ajuste local e reversível com aceite curto, evidência focada e CI verde.
-- **Padrão** para mudança de comportamento ou efeito compartilhado com escopo conhecido, teste e revisão independente.
-- **Profundo** para vulnerabilidade, efeito alto em produção, ação difícil de desfazer ou risco relevante a dados, acesso ou disponibilidade. Registre os riscos, como conter ou recuperar e as aprovações aplicáveis.
+- **Básico** para ajuste local, reversível com \`git revert\`, sem mudança de comportamento e sem área sensível: aceite curto, evidência focada e CI verde.
+- **Padrão** para mudança de comportamento ou efeito compartilhado, com escopo conhecido e sem área sensível: teste primeiro e revisão independente.
+- **Profundo** quando toca uma área sensível, não se desfaz com \`git revert\`, atinge usuários reais ou é incidente. Registre os riscos, como conter ou recuperar e as aprovações aplicáveis.
 
 A Lead registra a trilha, o motivo, a verificação e o portão aplicável na issue ou no PR. Se o alcance mudar, reclassifica antes de seguir. Consulte "Impacto da tarefa" no núcleo 01.
+
+**Áreas sensíveis** (tocar qualquer uma leva ao Profundo e pede autorização própria): autenticação e permissões; pagamentos; dados pessoais; migração ou exclusão de dados; segredos e configuração de conta; CI, infraestrutura e publicação; contrato da API que quebra quem usa; entrada não confiável que chega a consulta, HTML, comando ou URL buscada pelo servidor. Acrescente aqui as áreas próprias deste projeto.
+
+## Quanto verificar
+
+| | Básico | Padrão | Profundo |
+|---|---|---|---|
+| Sessões | a Lead sozinha | a Lead e uma Builder | a Lead, a Builder e os especialistas do risco |
+| Testes | antes e depois e CI | TDD, suíte, build e \`CONSTRAINTS.md\` | e caminhos de falha, retomada e recuperação ensaiada |
+| Revisão | verificação focada da Lead | \`code-reviewer\` e \`test-engineer\` (só \`code-reviewer\` até 2 arquivos e menos de 50 linhas) | leque completo com \`security-auditor\` e \`doubt-driven-development\` |
+| Auditoria da Cloudflare | nunca | nunca | só antes da primeira publicação ou em mudança de exposição |
+
+Não se gasta no Básico: spec, plano, Builder, personas ou auditoria. Não se gasta no Padrão: \`security-auditor\`, \`doubt-driven-development\` ou auditoria. Consulte "Quanto verificar" no núcleo 01.
 
 ## Agent Skills
 
