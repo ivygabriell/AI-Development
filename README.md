@@ -122,7 +122,7 @@ Em projeto novo, feche requisitos, desenho e spec. Em projeto existente, comece 
    scripts/novo-projeto.sh /caminho/do/projeto
    ```
 
-4. Todas as sessões rodam no Claude Code, com `claude-opus-5-5` ([decisão 024](decisoes/024-so-claude-code.md)). O gerador cria só o `CLAUDE.md` do projeto.
+4. Todas as sessões rodam no Claude Code, com `claude-opus-5-5` ([decisão 024](decisoes/024-so-claude-code.md)). O gerador cria o `CLAUDE.md` do projeto e a **política de integração**: `processo/aprovacoes.json`, os hooks em `.claude/settings.json` e o check "Política de integração" no CI. Com eles, a Lead só integra o que a regra permite, e o que precisa de você só passa quando você escreve `aprovo #N` na sessão dela ([decisão 027](decisoes/027-politica-de-integracao.md)). Ajuste os caminhos das áreas sensíveis à stack no primeiro PR.
 5. Se escolher [Orca](https://github.com/stablyai/orca) com agentes especialistas, passe `--especialistas` e mantenha o padrão **Nested worker depth = 1**: a Lead abre todas as sessões. O gerador copia os harnesses para `processo/agentes/`. A Lead ativa os papéis conforme a entrega.
 6. Em projetos com interface, registre na linha `Telas:` do `processo/DESENVOLVIMENTO.md` onde o desenho fica. O método não depende de uma ferramenta de desenho: a fonte é o registro em `processo/telas/`.
 7. Faça o primeiro commit e push após autorização. Confira CI, proteção da `main` quando disponível e a [Fase 0](nucleo/01-fluxo-de-ponta-a-ponta.md#fase-0--descobrir-a-intenção). O primeiro PR da stack ajusta os comandos e o CI do projeto.
