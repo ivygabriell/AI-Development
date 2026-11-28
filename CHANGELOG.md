@@ -2,6 +2,26 @@
 
 Segue [versionamento semântico](https://semver.org/lang/pt-BR/): **maior** quando a estrutura ou uma regra do núcleo muda de forma incompatível, **menor** quando entra conteúdo novo (cenário, lição, modelo), **correção** para ajustes de texto. Cada versão grande ou média ganha uma tag Git (`v2.0.0`).
 
+## 17.4.0 (2026-11-28)
+
+O Designer ganha fundamentos, só com as fontes do Addy e a documentação do Penpot. É o quarto passo do [plano](planos/2026-11-28-fundamentos-do-addy.md).
+
+- **Fontes:**
+  - as skills `frontend-ui-engineering` e `accessibility-engineering`;
+  - a WCAG 2.2 e o guia de padrões ARIA (APG) do W3C, que as skills citam;
+  - as páginas do Penpot sobre tokens, componentes, variantes e o MCP.
+- **No harness:**
+  - referências como evidência e um contrato de desenho por tela;
+  - sem a estética genérica de IA;
+  - uma escala de espaçamento só;
+  - tokens primitivos e semânticos ligados por apelidos, com temas;
+  - componentes com variantes por estado e o padrão do APG quando houver;
+  - os critérios novos da WCAG 2.2 AA: alvo de 24 por 24 px, foco que não se esconde, alternativa a arrastar, ajuda no mesmo lugar, não pedir de novo, autenticação acessível;
+  - as larguras 320, 768, 1024 e 1440 px;
+  - a tabela de desculpas comuns.
+- **Divergência resolvida:** a meta de acessibilidade é a WCAG 2.2 AA, a mesma da `accessibility-engineering` e do `accessibility-auditor`. A `frontend-ui-engineering` ainda cita a 2.1, que a 2.2 contém.
+- O verificador barra fonte de fora também na referência do Designer.
+
 ## 17.3.0 (2026-11-28)
 
 O Architect passa a se apoiar só nas fontes do Addy. É o terceiro passo do [plano](planos/2026-11-28-fundamentos-do-addy.md).

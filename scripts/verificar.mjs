@@ -895,13 +895,26 @@ checar('028: a Builder pega a próxima tarefa do plano depois do PR', ler('model
   const aprovadas = (fontes.conceitos || []).map((c) => c.prefixo);
   checar('fontes.json: lista as fontes de conceitos aprovadas, com o motivo', aprovadas.length >= 5 && (fontes.conceitos || []).every((c) => c.prefixo?.startsWith('https://') && c.por));
   checar('fontes.json: o livro Software Engineering at Google e o guia de práticas estão entre as fontes', aprovadas.some((a) => a.includes('abseil.io/resources/swe-book')) && aprovadas.some((a) => a.includes('google.github.io/eng-practices')));
-  const REVISTOS = ['lead', 'product', 'architect'];
+  const REVISTOS = ['lead', 'product', 'architect', 'designer'];
   for (const papel of REVISTOS) {
     const texto = ler(`modelos/referencias/${papel}.md`);
     const fora = [...texto.matchAll(/\]\((https?:\/\/[^)\s]+)\)/g)].map(([, u]) => u).filter((u) => !aprovadas.some((a) => u.startsWith(a)));
     checar(`referências do ${papel}: só citam fontes aprovadas (as do Addy e as ferramentas)`, fora.length === 0, fora.join(', '));
   }
   checar('agentes/lead: sem conceitos de fora das fontes aprovadas', !/mão única|mão dupla|Larson|Fowler|tipo 1|tipo 2/.test(lead));
+}
+
+// 17.4.0: o Designer fundamentado nas fontes do Addy (as skills de interface e acessibilidade, a WCAG 2.2 e o APG do W3C) e na documentação do Penpot
+{
+  const refDes = ler('modelos/referencias/designer.md');
+  const des = ler('modelos/agentes/designer.md');
+  for (const url of ['https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/', 'https://www.w3.org/WAI/ARIA/apg/patterns/', 'https://help.penpot.app/user-guide/design-systems/design-tokens/', 'https://help.penpot.app/user-guide/design-systems/components/', 'https://help.penpot.app/user-guide/design-systems/variants/', 'https://help.penpot.app/mcp/', 'skills/frontend-ui-engineering/SKILL.md', 'skills/accessibility-engineering/SKILL.md'])
+    checar(`referências do Designer: cita ${url}`, refDes.includes(url));
+  for (const termo of ['referências como evidência', 'contrato de desenho', 'estética genérica', 'escala de espaçamento', 'hierarquia', 'tokens semânticos', '4,5:1', 'só pela cor', 'WCAG 2.2 AA', '24 por 24', 'não fica escondido', 'arrastar', 'ajuda', 'não pede de novo', 'autenticação', 'APG', 'variantes', 'apelidos', 'temas', '320', '1440'])
+    checar(`agentes/designer: aplica o conceito "${termo}"`, des.includes(termo));
+  checar('agentes/designer: tem a tabela de desculpas e respostas', des.includes('## Desculpas comuns') && /\| Desculpa \| Resposta \|/.test(des));
+  for (const sk of ['frontend-ui-engineering', 'accessibility-engineering']) checar(`agentes/designer: usa a skill ${sk}`, des.includes(`\`${sk}\``));
+  for (const sk of [...SKILLS_ADDY, 'using-agent-skills', 'security-audit']) checar(`referências do Designer: classifica a skill ${sk}`, refDes.includes(`\`${sk}\``));
 }
 // Resultado
 if (falhas.length) {
