@@ -20,9 +20,9 @@ O método usa só duas fontes de skills ([decisão 023](../decisoes/023-addy-e-c
 - **Artefatos nos caminhos do Addy.** A spec fica em `SPEC.md` na raiz. A mudança numa spec existente fica em `SPEC-<mudança>.md`. O plano fica em `tasks/plan.md` e a lista de tarefas em `tasks/todo.md`, e cada tarefa é uma issue que o plano cita. As metas de qualidade ficam em `CONSTRAINTS.md`. Assim os comandos do Addy encontram tudo sem adaptação. O resto do processo continua em `processo/`.
 - **Projeto novo:** defina os requisitos, aprove o desenho e a spec, planeje e entregue um incremento de cada vez.
 - **Projeto existente:** comece por `context-engineering` e pelos testes do trecho afetado. Se faltar rede de segurança, fixe o comportamento atual num teste de caracterização antes de refatorar. Para bug, veja o teste falhar antes da correção.
-- **Comandos.** No Claude Code, use os comandos do plugin com o prefixo: `/agent-skills:spec`, `/agent-skills:plan`, `/agent-skills:build`, `/agent-skills:review`, `/agent-skills:ship`. O prefixo evita a colisão com os comandos `review` e `ship` do próprio Claude Code. `/agent-skills:build auto` roda o plano aprovado de uma vez e para nos pontos de risco. `/agent-skills:ship` devolve um parecer de prontidão; quem autoriza a publicação é a pessoa. No Codex, chame a skill com `@` (por exemplo, `@spec-driven-development`).
-- **Personas.** No Claude Code, a Lead pede pareceres a `code-reviewer`, `test-engineer`, `security-auditor`, `accessibility-auditor` e `web-performance-auditor`. No Codex, uma sessão independente recebe o mesmo recorte e a skill correspondente.
-- **Roteamento.** As duas ferramentas escolhem as skills sozinhas pela descrição. Não pré-carregue `using-agent-skills` no `CLAUDE.md`, no `AGENTS.md` nem num prompt.
+- **Comandos.** Use os comandos do plugin com o prefixo: `/agent-skills:spec`, `/agent-skills:plan`, `/agent-skills:build`, `/agent-skills:review`, `/agent-skills:ship`. O prefixo evita a colisão com os comandos `review` e `ship` do próprio Claude Code. `/agent-skills:build auto` roda o plano aprovado de uma vez e para nos pontos de risco. `/agent-skills:ship` devolve um parecer de prontidão; quem autoriza a publicação é a pessoa.
+- **Personas.** A Lead pede pareceres a `code-reviewer`, `test-engineer`, `security-auditor`, `accessibility-auditor` e `web-performance-auditor`. Cada persona trabalha com contexto limpo, e é isso que torna a revisão independente.
+- **Roteamento.** O Claude Code escolhe as skills sozinho pela descrição. Não pré-carregue `using-agent-skills` no `CLAUDE.md` nem num prompt.
 
 ## Classificação do pedido
 
@@ -35,7 +35,7 @@ A Lead classifica antes da implementação e registra na issue ou no PR, em uma 
 | Trilha | Quando usar | Como executar | Como validar |
 |---|---|---|---|
 | **Básico** | Ajuste localizado, reversível e dentro do que já foi aprovado. Sem mudança de comportamento combinado, contrato, fronteira de segurança ou dados. | Registre o objetivo e um aceite verificável. Faça direto em uma branch, com um PR. Para ajuste puramente visual, de texto ou documentação, confira a mudança antes e depois. | Evidência no ponto alterado e nos estados afetados, revisão focada da Lead e CI verde. A própria Lead pode executar e conferir em uma passagem separada. |
-| **Padrão** | Comportamento novo ou corrigido, mudança compartilhada ou contrato aditivo com alcance conhecido e volta viável. | Issue com critérios, escopo e passos curtos. Use spec de mudança quando houver uma decisão de desenho que precise ser aprovada. Divida em tarefas quando houver entregas independentes ou dependências a coordenar. | TDD para comportamento, suíte do projeto e revisão independente do que mudou e pode regredir. A revisão cruzada segue a regra dos projetos que usam duas ferramentas. |
+| **Padrão** | Comportamento novo ou corrigido, mudança compartilhada ou contrato aditivo com alcance conhecido e volta viável. | Issue com critérios, escopo e passos curtos. Use spec de mudança quando houver uma decisão de desenho que precise ser aprovada. Divida em tarefas quando houver entregas independentes ou dependências a coordenar. | TDD para comportamento, suíte do projeto e revisão independente do que mudou e pode regredir. |
 | **Profundo** | Vulnerabilidade plausível ou confirmada, incidente, ação difícil de desfazer, quebra de contrato, exposição de dados, mudança em autenticação, permissões ou pagamentos, ou efeito significativo sobre disponibilidade ou usuários de produção. Projeto novo e mudança arquitetural relevante também seguem esta trilha. | Antes da ação de risco, registre desenho ou plano proporcional, quem pode ser afetado, o pior efeito plausível e como conter ou recuperar. Para projeto novo e mudança arquitetural, siga requisitos, spec e plano das fases abaixo. | Revisão independente e especializada nos riscos relevantes. Em produção, valide em ambiente seguro quando possível, prepare a publicação e monitore o resultado. Ensaie a reversão ou confirme a recuperação disponível. A auditoria completa segue o portão da Fase 7. |
 
 - **Spike:** registre a pergunta e como pretende respondê-la. Se a sondagem exigir uma ação externa ou risco relevante, leve essa ação ao portão correspondente. Código destinado a ficar segue a trilha de mudança.
@@ -81,7 +81,7 @@ A Lead classifica antes da implementação e registra na issue ou no PR, em uma 
 - **Entrada:** aceite confirmado e spec aprovada quando ela existir.
 - **Passos:** separe em tarefas que entregam um resultado verificável. Cada tarefa indica dependências, arquivos permitidos, aceite e verificação esperada. Quando uma entrega exigir várias camadas, prefira um recorte que funcione de ponta a ponta. Antes de trabalho paralelo de Back e Front, feche o contrato conforme a regra deste método.
 - **Resultado:** uma issue quando ela bastar. Para várias tarefas, use `planning-and-task-breakdown` (no Claude Code, `/agent-skills:plan`): o plano vai para `tasks/plan.md`, com a linha `Source spec:`, e a lista para `tasks/todo.md`. Cada tarefa vira uma issue, e o plano lista as issues em ordem. A issue registra o estado da sua tarefa.
-- **Portão:** a pessoa aprova o plano de projeto novo, mudança arquitetural ou trabalho com gatilho. A Lead decide os passos dentro do que já foi aprovado e escolhe entre execução inline, sessões divididas e Orca, com especialistas quando o projeto tiver esse modo. A Lead fica por padrão no Claude Code. A linha `Lead:` e a tabela Ferramenta por papel em `processo/DESENVOLVIMENTO.md` registram a escolha. Veja [Sessões e papéis](02-sessoes-e-papeis.md).
+- **Portão:** a pessoa aprova o plano de projeto novo, mudança arquitetural ou trabalho com gatilho. A Lead decide os passos dentro do que já foi aprovado e escolhe entre execução inline, sessões divididas e Orca, com especialistas quando o projeto tiver esse modo. Todas as sessões rodam no Claude Code ([decisão 024](../decisoes/024-so-claude-code.md)). Veja [Sessões e papéis](02-sessoes-e-papeis.md).
 
 ## Fase 4 · Construir com TDD
 
@@ -119,7 +119,7 @@ A Lead pode integrar sem pedir nova validação da pessoa quando o PR atende aos
 | Trilha | Quando integrar direto | Exemplos |
 |---|---|---|
 | **Básico** | Escopo aprovado, alteração reversível, verificação focada da Lead e todos os critérios comuns. | Correção de texto, ajuste visual local ou documentação interna. |
-| **Padrão** | Escopo aprovado e reversível, testes proporcionais e revisão independente. Em projeto com duas ferramentas, inclua a revisão cruzada. | Correção que restaura comportamento combinado, refatoração interna protegida por testes ou campo opcional compatível dentro do contrato aprovado. |
+| **Padrão** | Escopo aprovado e reversível, testes proporcionais e revisão independente de uma persona ou de outra sessão. | Correção que restaura comportamento combinado, refatoração interna protegida por testes ou campo opcional compatível dentro do contrato aprovado. |
 | **Profundo** | Verificação independente especializada, contenção ou recuperação prevista e autorização explícita para integrar a mudança com os efeitos identificados. A aprovação do plano não basta: o ponto de risco tem autorização própria. | Correção de permissão em PR cujo escopo, controles e integração a pessoa já autorizou. |
 
 ### Resultado da verificação
@@ -156,14 +156,14 @@ Ao fim de um projeto, ou de um marco grande, o método aprende com ele. É o que
 
 ## Portões de aprovação
 
-A pessoa participa só das aprovações com **impacto potencialmente grande**; as demais, a Lead aprova ([decisão 013](../decisoes/013-lead-e-builders-com-codex-e-claude.md)). Uma decisão é **da pessoa** quando aciona **pelo menos um gatilho**:
+A pessoa participa só das aprovações com **impacto potencialmente grande**; as demais, a Lead aprova ([decisão 013](../decisoes/013-lead-e-builders-com-codex-e-claude.md), que continua valendo para os gatilhos). Uma decisão é **da pessoa** quando aciona **pelo menos um gatilho**:
 
 1. Muda **o que** será construído (escopo, critérios de aceite, prioridade).
 2. É **difícil ou impossível de desfazer** (apaga dados, reescreve histórico, configuração de conta).
 3. Atinge **usuários reais** (produção, publicação, dados de quem usa).
 4. Custa **dinheiro ou muita cota** (serviço pago, nuvem, auditoria completa).
 5. **Aceita um risco** de segurança ou de dados pessoais.
-6. Muda **as regras do jogo** (harness, método, a Lead, a tabela Ferramenta por papel).
+6. Muda **as regras do jogo** (harness, método, a Lead).
 
 Sem gatilho, decide a Lead e registra na issue, no PR ou na memória do projeto. **Na dúvida, sobe para a pessoa.**
 
@@ -175,7 +175,7 @@ Sem gatilho, decide a Lead e registra na issue, no PR ou na memória do projeto.
 | Contrato da API que **quebra** quem usa; migração que apaga ou transforma dados | Mudança **aditiva** no contrato (um campo novo opcional) |
 | Serviço ou plano pago, recurso de nuvem, auditoria completa de segurança | Dependência gratuita e comum, refatoração interna, testes, documentação, correção de bug que não muda o comportamento combinado |
 | Aceitar um risco; deixar aberto um achado crítico ou alto; mudar login, permissões, pagamento ou dados pessoais; incidente | Achados menores (viram pendências) |
-| Publicar, mudar um ambiente publicado, reverter a produção | Abrir e fechar Builders, escolher a ferramenta, fazer as passagens por cota |
+| Publicar, mudar um ambiente publicado, reverter a produção | Abrir e fechar Builders e fazer as passagens por cota |
 | Apagar dados, sessões ou branches não integradas (depois de ver o que será apagado); reescrever histórico, `push --force`, proteção, segredos, configuração de conta | Spikes e as dúvidas dos especialistas |
 
 - **Resumo por marco:** a Lead lista o que aprovou sozinha, com os links para as issues e os PRs. A pessoa lê quando quiser e pode reverter qualquer item.

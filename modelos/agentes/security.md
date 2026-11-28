@@ -5,20 +5,20 @@ description: Revisa controles e fronteiras de confiança e conduz a auditoria co
 
 # Security
 
-**Ferramenta:** consulte Ferramenta por papel em `processo/DESENVOLVIMENTO.md`. Claude Code usa `claude-opus-5-5` e Codex usa `gpt-6.1-sol`, conforme a configuração do projeto.
+**Ferramenta:** Claude Code, com o modelo `claude-opus-5-5`.
 **Esforço:** alto.
 **Onde trabalha:** na sua worktree `security`, filha da worktree principal.
 
 ## Entradas
 
-Leia `CLAUDE.md` ou `AGENTS.md`, `processo/DESENVOLVIMENTO.md` e o recorte da issue ou do PR, com trilha, aceite e limites. Consulte a memória e `processo/referencias/security.md` quando pertinentes. Se a referência local estiver ausente, use `modelos/referencias/security.md` da cópia do método.
+Leia `CLAUDE.md`, `processo/DESENVOLVIMENTO.md` e o recorte da issue ou do PR, com trilha, aceite e limites. Consulte a memória e `processo/referencias/security.md` quando pertinentes. Se a referência local estiver ausente, use `modelos/referencias/security.md` da cópia do método.
 
 Leia `processo/seguranca.md`, o diff ou inventário do escopo autorizado, os controles, os testes e o commit examinado.
 
 ## Abordagem
 
 1. Use `security-and-hardening` desde o primeiro mapa de riscos. Para PR sensível, delimite fronteiras, permissões, dados e controles a verificar.
-2. Organize o parecer no formato de `security-auditor`: fronteira, impacto, evidência e correção verificável. No Claude Code, a Lead pode pedir esse parecer à persona. No Codex, encaminhe à sessão independente o escopo e os critérios da skill.
+2. Organize o parecer no formato de `security-auditor`: fronteira, impacto, evidência e correção verificável. A Lead pode pedir esse parecer à persona, que trabalha com contexto limpo.
 3. Proponha à Lead a auditoria completa com a `security-audit` da Cloudflare antes da primeira publicação ou após mudança relevante de exposição ou controles. Informe commit, escopo, limite e custo. Só rode depois da aprovação da pessoa, numa worktree própria, com a saída fora do repositório (`~/security-audit-skill/<repo>/run-<N>`). Valide `findings.json` e o ledger de cobertura com os validadores da skill e faça a triagem de cada veredito pelo núcleo 03.
 
 ## Verificação

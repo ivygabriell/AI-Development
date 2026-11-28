@@ -50,12 +50,12 @@ Um bug é um comportamento que diverge do combinado (critério de aceite, contra
 2. **Triagem pela Lead** pelo [impacto e os portões](01-fluxo-de-ponta-a-ponta.md#impacto-da-tarefa):
    - **Incidente** (produção fora do ar, dados de usuários, segurança): segue o Profundo e vai para a pessoa na hora, com o impacto e a contenção.
    - **Bug comum:** use no mínimo o Padrão para regressões de comportamento. A Lead encaixa na prioridade já aprovada e encaminha ao responsável pelo tema. Mudança da prioridade combinada vai à pessoa.
-   - **Antes de entregar**, a Lead completa a issue como numa tarefa: arquivos permitidos e proibidos, plano e passo (ou "sem plano" e o motivo) e a ferramenta. Com isso a Builder trabalha sem deduzir permissões, e uma passagem por cota encontra tudo na issue.
+   - **Antes de entregar**, a Lead completa a issue como numa tarefa: arquivos permitidos e proibidos, plano e passo (ou "sem plano" e o motivo). Com isso a Builder trabalha sem deduzir permissões, e uma passagem por cota encontra tudo na issue.
    - **Não é bug** (é pedido novo): vira tarefa, e mudar o que será construído é da pessoa.
-3. **Dono.** A Lead abre a Builder com o harness do tema, na ferramenta desse papel, com o nome de sempre (`Backend Builder #31 · login-expira · Codex`) e a branch `fix/31-login-expira`.
+3. **Dono.** A Lead abre a Builder com o harness do tema, com o nome de sempre (`Backend Builder #31 · login-expira`) e a branch `fix/31-login-expira`.
 4. **Correção**: reproduzir; achar a **causa raiz**, não o sintoma; escrever um teste que **falha por causa do bug**; a correção mínima; a suíte inteira. O teste fica para sempre, e o mesmo bug não volta.
 5. **Bug achado no meio de outra tarefa:** dentro do escopo da tarefa, a Builder corrige ali; **fora do escopo**, abre uma **issue nova** de bug e segue a tarefa dela, sem crescer.
-6. **Validação e merge:** a Lead confere o comportamento combinado e repete os passos que reproduziam o bug. A revisão cruzada segue a trilha. A Lead integra sem gatilho. A publicação segue o portão da pessoa.
+6. **Validação e merge:** a Lead confere o comportamento combinado e repete os passos que reproduziam o bug. A revisão independente segue a trilha. A Lead integra sem gatilho. A publicação segue o portão da pessoa.
 7. **Aprendizado (Fases 8 e 9):** se a causa foi o processo (uma regra que faltou, uma verificação que não existia), registre a causa na memória do projeto e proponha a verificação que previne a regressão.
 
 **Correção urgente** (incidente em produção): a pessoa decide entre **reverter** a última publicação, quase sempre o mais rápido e seguro, e corrigir à frente. A correção à frente segue o mesmo ciclo, só com prioridade: o teste que reproduz o bug continua vindo antes da correção, e a publicação continua sendo um portão da pessoa. Depois, a retrospectiva do incidente vai para a memória do projeto.
@@ -102,7 +102,7 @@ O [Orca](https://github.com/stablyai/orca) coordena vários agentes de código, 
 
 | Sessões abertas à mão | Com o Orca |
 |---|---|
-| A pessoa abre uma sessão por tarefa e cola o [prompt da Builder](../modelos/prompt-builder.md) | A Lead abre o agente na worktree com `orca orchestration worker-start --agent <agente>` (a ferramenta do papel, na tabela Ferramenta por papel), passando a especificação da tarefa |
+| A pessoa abre uma sessão por tarefa e cola o [prompt da Builder](../modelos/prompt-builder.md) | A Lead abre o agente na worktree com `orca orchestration worker-start --agent claude --model claude-opus-5-5`, passando a especificação da tarefa |
 | `nova-tarefa.sh` cria a worktree | O Orca cria a worktree (`worker-start --worktree new-child`, ou `orca worktree create`) |
 | A Builder comenta na issue e a pessoa avisa a Lead | O agente pergunta com `orca orchestration ask` e espera; a Lead responde com `orca orchestration reply` |
 | A pessoa acompanha cada terminal | A Lead espera com `orca orchestration check --wait` e o painel do Orca avisa quando um agente termina |
@@ -111,7 +111,7 @@ O [Orca](https://github.com/stablyai/orca) coordena vários agentes de código, 
 
 **Responsabilidades no Orca:** a Lead classifica o impacto, delega quando necessário, valida a entrega e integra. Builders terminam com PR e CI verde. Uma tarefa delegada tem issue e worktree próprias. Deploy, ação irreversível e merge com gatilho exigem a autorização da pessoa.
 
-**Cada agente usa a ferramenta do seu papel** (seção "Lead e ferramenta por papel", abaixo): Claude Code ou Codex. O Orca também abre outros agentes (Cursor e outros), mas eles não leem o `CLAUDE.md` nem o `AGENTS.md` do projeto.
+**Todo agente é uma sessão do Claude Code** (seção "Claude Code e passagens", abaixo). O Orca também abre outros agentes, mas eles não leem o `CLAUDE.md` do projeto e ficam fora do método.
 
 **Ciclo de uma tarefa:**
 
@@ -126,37 +126,22 @@ O [Orca](https://github.com/stablyai/orca) coordena vários agentes de código, 
 
 **O que observar no primeiro projeto:** se algum agente perguntou direto à pessoa em vez de usar `ask`; se os portões seguraram de fato o merge e o deploy; quantos agentes deu para acompanhar; se os scripts de worktree ainda fazem falta.
 
-### Lead e ferramenta por papel
+### Claude Code e passagens
 
-O projeto usa **o Claude Code e o Codex juntos**, para dividir o consumo entre as duas assinaturas ([decisão 013](../decisoes/013-lead-e-builders-com-codex-e-claude.md), aprovada pela pessoa sem caso real; substitui a regra de uma ferramenta só da [decisão 010](../decisoes/010-um-agente-principal-por-projeto.md)). A **Lead fica no Claude Code por padrão** (só `--agente codex` a leva ao Codex); cada outro papel tem uma **ferramenta padrão**, registrada no `processo/DESENVOLVIMENTO.md` na linha `Lead: Claude Code` e na tabela **Ferramenta por papel**:
+**Todas as sessões rodam no Claude Code**, com o modelo `claude-opus-5-5` ([decisão 024](../decisoes/024-so-claude-code.md)): a Lead, os especialistas, as Builders e os revisores. No Orca, toda sessão abre com `--agent claude --model claude-opus-5-5`, e cada uma lê o `CLAUDE.md` do projeto no início.
 
-| Claude Code | Codex |
-|---|---|
-| Lead, Product, Architect, Frontend, Designer | Backend, Security e Ops |
+- **Revisão independente:** no Padrão e no Profundo, o PR recebe a revisão de uma persona do Agent Skills (`code-reviewer`, `test-engineer` e as outras, conforme o risco) ou de outra sessão com contexto limpo. Nunca da sessão que construiu. No Básico, a revisão focada da Lead basta.
+- **Passagem quando a cota acaba no meio da tarefa:** a Builder faz commit, envia a branch e **comenta na issue onde parou** e qual é o próximo passo. Quando a cota volta, a Lead abre outra sessão na **mesma branch**, e ela continua a partir do comentário e do campo "Plano e passo" da issue. O estado vive no Git, na issue e no `tasks/todo.md`, nunca só na conversa.
+- **Contrato primeiro, quando back e front correm em paralelo.** Antes da primeira tarefa de construção, uma tarefa fecha o **contrato da API** num arquivo do repositório (`processo/contrato-api.md`, ou o formato que a stack pedir, como OpenAPI), e a pessoa aprova num portão. Depois, o contrato só muda por uma tarefa própria: a mudança que quebra quem usa passa por um portão da pessoa; a aditiva (um campo novo opcional), pela Lead. Cada lado tem a sua pasta (por exemplo, `back/` e `front/`, decididas na Fase 2), e os **arquivos comuns** (CI, dependências da raiz, contrato, memória do projeto) têm um dono só, nunca duas tarefas ao mesmo tempo.
+- **Medição.** A memória do projeto anota, por tarefa, as passagens, se houve retrabalho e por quê, e o consumo.
 
-| Ferramenta | No `worker-start` | Lê no início |
-|---|---|---|
-| Claude Code | `--agent claude --model claude-opus-5-5` | `CLAUDE.md` |
-| Codex | `--agent codex --model gpt-6.1-sol` | `AGENTS.md`, que manda ler o `CLAUDE.md`, o `processo/DESENVOLVIMENTO.md` e a memória |
-
-- **Uma ferramenta só continua possível:** `novo-projeto.sh --agente <claude|codex>` põe todos os papéis, inclusive a Lead, na mesma ferramenta. Mudar a tabela depois é uma decisão da pessoa, anotada na memória do projeto.
-- **Os mesmos princípios nas duas.** Use as verificações da trilha, com TDD para mudança de comportamento ou bug. Uma tarefa por branch e PR. Só a Lead integra. Dúvidas sobem com `ask`.
-- **A Builder usa a ferramenta padrão do papel da tarefa.** Se a **cota** dessa ferramenta estiver apertada, a Lead abre a Builder na outra e registra a escolha no campo "Ferramenta" da issue e no nome da Builder (`Backend Builder #12 · login · Claude`).
-- **Passagem quando a cota acaba no meio da tarefa:** a Builder faz commit, envia a branch e **comenta na issue onde parou** e qual é o próximo passo. A Lead abre outra Builder, na outra ferramenta, na **mesma branch**, e ela continua a partir do comentário e do campo "Plano e passo" da issue. O estado vive no Git e na issue, nunca só na conversa.
-- **Revisão cruzada:** no Padrão e no Profundo, quando o projeto usa as duas ferramentas, o PR recebe **ao menos uma revisão da outra ferramenta**. Com uma ferramenta só, use outra sessão para a revisão independente. No Básico, a revisão focada da Lead basta.
-- **A Lead Codex** (só com `--agente codex`) usa o mesmo [prompt da Lead](../modelos/prompt-lead-orca.md) ou o mesmo harness e valida no navegador com um navegador automatizado ([03](03-skills-e-testes.md)).
-- **Contrato primeiro, quando back e front correm em paralelo.** Antes da primeira tarefa de construção, uma tarefa fecha o **contrato da API** num arquivo do repositório (`processo/contrato-api.md`, ou o formato que a stack pedir, como OpenAPI), e a pessoa aprova num portão. Depois, o contrato só muda por uma tarefa própria: a mudança que quebra quem usa passa por um portão da pessoa; a aditiva (um campo novo opcional), pela Lead. Cada lado tem a sua pasta (por exemplo, `back/` e `front/`, decididas na Fase 2), e os **arquivos comuns** (CI, dependências da raiz, contrato, memória do projeto) têm um dono só, nunca duas tarefas ao mesmo tempo, nem de ferramentas diferentes.
-- **Medição.** A memória do projeto anota, por tarefa, a ferramenta, as passagens, se houve retrabalho e por quê, e o consumo; a Fase 9 compara as duas ferramentas.
-
-**O que observar no primeiro projeto:** quantas passagens houve e se alguma perdeu trabalho; se a revisão cruzada achou algo; se a cota deixou de parar o projeto; se os agentes Codex seguiram o TDD, a verificação e as regras do método.
+**O que observar no primeiro projeto:** quantas passagens houve e se alguma perdeu trabalho; se a revisão independente achou o que a Builder não achou; quantas sessões em paralelo a cota aguentou.
 
 ### Com agentes especialistas
 
 A Lead chama especialistas conforme a tarefa. Cada papel tem um harness que define as entradas, a abordagem, a verificação e a entrega esperada. [Decisão sobre os harnesses](../decisoes/020-harnesses-agent-skills.md)
 
 **Orquestração de um nível** ([decisão 023](../decisoes/023-addy-e-cloudflare-como-fontes.md)), como no Agent Skills: a Lead é a sessão principal. Ela abre cada sessão e junta os pareceres. Nenhuma sessão abaixo dela abre outras, e ninguém só repassa trabalho. Quem constrói uma tarefa é uma Builder com o harness do tema (Backend, Frontend ou Ops). Product, Architect, Designer e Security entregam o próprio artefato ou parecer. As personas do Addy (`code-reviewer`, `test-engineer`, `security-auditor`, `accessibility-auditor`, `web-performance-auditor`) são pareceristas que a Lead chama.
-
-Cada agente usa a **ferramenta do seu papel** (Claude Code ou Codex, seção acima).
 
 | Agente | Tema | Quem abre | Presença |
 |---|---|---|---|
@@ -171,14 +156,14 @@ Cada agente usa a **ferramenta do seu papel** (Claude Code ou Codex, seção aci
 
 - **Harnesses:** o gerador com `--especialistas` copia os modelos de [`modelos/agentes/`](../modelos/agentes/) para `processo/agentes/`. O cabeçalho descreve a missão e o gatilho. As seções definem entradas, abordagem, verificação, formato da resposta, regras e composição.
 - **Composição:** a Lead aciona as revisões especializadas e reúne os pareceres. Um parecerista recomenda outra revisão à Lead; não a chama. O escopo e os portões do projeto governam o uso de skills e personas.
-- **Modelos:** os da ferramenta de cada papel (`claude-opus-5-5` no Claude Code, `gpt-6.1-sol` no Codex). O esforço varia por papel e vai em todo `worker-start` (`--agent <agente> --model <modelo> --effort`).
+- **Modelo:** `claude-opus-5-5` em todas as sessões. O esforço varia por papel e vai em todo `worker-start` (`--agent claude --model claude-opus-5-5 --effort <esforço>`).
 - **No Orca:** mantenha o padrão **Settings → Orchestration → Nested worker depth = 1**. A Lead abre todas as sessões com `worker-start --worktree new-child`, da pasta principal. A dúvida de qualquer sessão (`ask`) chega direto à Lead, que leva à pessoa só o que é dela decidir.
-- **Worktrees e visibilidade:** a pessoa vê cada agente no Orca, na sua worktree, sempre **filha da worktree principal**. Um especialista fica na worktree do tema (`worker-start --worktree new-child --name <papel>`). Uma Builder fica numa worktree por issue (`backend-12-login`, branch `backend/12-login`). **Nome da Builder:** `<Papel> Builder #<issue> · <resumo> · <ferramenta>` no `--display-name` (por exemplo, `Backend Builder #12 · login · Codex`). O papel diz qual harness ela segue, a issue é a identidade única (leva à issue, à branch e ao PR), o resumo dá o assunto e a ferramenta diz que cota ela gasta. O mesmo nome vai no título do PR e nos comentários da issue. O especialista aparece só com o nome do papel (`--display-name Architect`). Sem o Orca, a branch segue o `nova-tarefa.sh` (`feat/12-login`) e o nome vai na issue e no PR. Quem só revisa lê a worktree do trabalho; numa worktree, só a dona da tarefa escreve. Testado no Orca 1.4.241.
+- **Worktrees e visibilidade:** a pessoa vê cada agente no Orca, na sua worktree, sempre **filha da worktree principal**. Um especialista fica na worktree do tema (`worker-start --worktree new-child --name <papel>`). Uma Builder fica numa worktree por issue (`backend-12-login`, branch `backend/12-login`). **Nome da Builder:** `<Papel> Builder #<issue> · <resumo>` no `--display-name` (por exemplo, `Backend Builder #12 · login`). O papel diz qual harness ela segue, a issue é a identidade única (leva à issue, à branch e ao PR), e o resumo dá o assunto. O mesmo nome vai no título do PR e nos comentários da issue. O especialista aparece só com o nome do papel (`--display-name Architect`). Sem o Orca, a branch segue o `nova-tarefa.sh` (`feat/12-login`) e o nome vai na issue e no PR. Quem só revisa lê a worktree do trabalho; numa worktree, só a dona da tarefa escreve. Testado no Orca 1.4.241.
 - **Limite:** no máximo 9 sessões ao mesmo tempo. A Lead, especialistas, Builders e revisores contam dentro das 9. Neste modo, isso substitui o limite de "1 Lead e até 3 agentes" do modo Orca.
 - **Arquivos comuns mudam de dono:** o contrato da API passa para o Architect, e o CI passa para a Builder do Ops enquanto houver tarefa de Ops. O Product redige o `SPEC.md` (sem ele, a Lead), e a Lead o leva à aprovação. A Lead escreve o `tasks/` e o `CONSTRAINTS.md`, que a pessoa aprova, e a Builder do Ops põe as metas no CI. A Lead fica também com as dependências da raiz, a memória do projeto e o CI quando não há Ops. As outras sessões mandam as notas da memória e das referências à Lead (`orca orchestration send --type status`), e ela grava.
 - **Integração:** só a Lead integra, fala com a pessoa e resolve portões. Padrão e Profundo têm revisão independente. O Básico tem verificação focada.
 
-**O que observar no primeiro projeto:** quantas sessões a cota aguentou; se a Lead virou gargalo sem os especialistas filtrando as dúvidas; se duas Builders cruzaram arquivos; se o Security e a Cloudflare acharam o que a Lead não acharia; se cada agente, nas duas ferramentas, leu e seguiu o harness; o consumo por tarefa e por ferramenta.
+**O que observar no primeiro projeto:** quantas sessões a cota aguentou; se a Lead virou gargalo sem os especialistas filtrando as dúvidas; se duas Builders cruzaram arquivos; se o Security e a Cloudflare acharam o que a Lead não acharia; se cada agente leu e seguiu o harness; o consumo por tarefa.
 
 ## Como iniciar
 

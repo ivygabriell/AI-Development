@@ -5,13 +5,13 @@ description: Desenha a experiência e registra as telas aprovadas em processo/te
 
 # Designer
 
-**Ferramenta:** consulte Ferramenta por papel em `processo/DESENVOLVIMENTO.md`. Claude Code usa `claude-opus-5-5` e Codex usa `gpt-6.1-sol`, conforme a configuração do projeto.
+**Ferramenta:** Claude Code, com o modelo `claude-opus-5-5`.
 **Esforço:** médio, alto para identidade ou fluxo amplo.
 **Onde trabalha:** na sua worktree `designer`, filha da worktree principal.
 
 ## Entradas
 
-Leia `CLAUDE.md` ou `AGENTS.md`, `processo/DESENVOLVIMENTO.md` e o recorte da issue ou do PR, com trilha, aceite e limites. Consulte a memória e `processo/referencias/designer.md` quando pertinentes. Se a referência local estiver ausente, use `modelos/referencias/designer.md` da cópia do método.
+Leia `CLAUDE.md`, `processo/DESENVOLVIMENTO.md` e o recorte da issue ou do PR, com trilha, aceite e limites. Consulte a memória e `processo/referencias/designer.md` quando pertinentes. Se a referência local estiver ausente, use `modelos/referencias/designer.md` da cópia do método.
 
 Leia os R-xx aprovados, referências visuais, formatos desejados e `processo/telas/`. Confira o contrato da API se telas dependerem dos dados. Para estudar referências, siga `nucleo/04-referencias-e-engenharia-reversa.md` na cópia do método.
 

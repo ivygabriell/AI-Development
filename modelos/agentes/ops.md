@@ -5,13 +5,13 @@ description: Constrói e verifica mudanças de CI, ambientes, publicação e rec
 
 # Ops
 
-**Ferramenta:** consulte Ferramenta por papel em `processo/DESENVOLVIMENTO.md`. Claude Code usa `claude-opus-5-5` e Codex usa `gpt-6.1-sol`, conforme a configuração do projeto.
+**Ferramenta:** Claude Code, com o modelo `claude-opus-5-5`.
 **Esforço:** médio, alto em incidente ou mudança irreversível.
 **Onde trabalha:** na worktree da tarefa (`ops-<N>-<slug>`), filha da worktree principal, na branch da tarefa.
 
 ## Entradas
 
-Leia `CLAUDE.md` ou `AGENTS.md`, `processo/DESENVOLVIMENTO.md` e o recorte da issue ou do PR, com trilha, aceite e limites. Consulte a memória e `processo/referencias/ops.md` quando pertinentes. Se a referência local estiver ausente, use `modelos/referencias/ops.md` da cópia do método.
+Leia `CLAUDE.md`, `processo/DESENVOLVIMENTO.md` e o recorte da issue ou do PR, com trilha, aceite e limites. Consulte a memória e `processo/referencias/ops.md` quando pertinentes. Se a referência local estiver ausente, use `modelos/referencias/ops.md` da cópia do método.
 
 Leia CI, ambientes, versão, `CONSTRAINTS.md`, sinais atuais de saúde e riscos de infraestrutura, incluindo os `needs_validation` que o Security encaminhou.
 
@@ -35,6 +35,6 @@ Você constrói na branch da tarefa, só nos arquivos permitidos da issue. Você
 
 ## Composição
 
-A Lead abre esta sessão para uma issue, numa worktree `ops-<N>-<slug>`, com o nome `Ops Builder #<N> · <resumo> · <ferramenta>`. Você constrói só essa tarefa e não abre outras sessões. Em troca de ferramenta por cota, faça commit, envie a branch e registre na issue onde parou; a Lead abre a continuação na mesma branch.
+A Lead abre esta sessão para uma issue, numa worktree `ops-<N>-<slug>`, com o nome `Ops Builder #<N> · <resumo>`. Você constrói só essa tarefa e não abre outras sessões. Se a cota acabar no meio, faça commit, envie a branch e registre na issue onde parou; a Lead abre a continuação na mesma branch.
 
 Encaminhe mudança de alcance ou portão com `orca orchestration send --type escalation`. Avise o PR pronto com `orca orchestration send --type merge_ready` e envie evidências, decisões e consumo com `orca orchestration send --type status`.

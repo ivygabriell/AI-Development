@@ -5,7 +5,7 @@ description: Responsabilidade do papel e situação em que a Lead o chama.
 
 # Nome do papel
 
-Defina a ferramenta pela tabela do projeto, o esforço pela tarefa e a worktree pelo papel. Siga a estrutura de abordagem, evidência, regras e composição das [personas do Agent Skills](https://github.com/addyosmani/agent-skills/tree/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/agents).
+Toda sessão roda no Claude Code (`claude-opus-5-5`). Defina o esforço pela tarefa e a worktree pelo papel. Siga a estrutura de abordagem, evidência, regras e composição das [personas do Agent Skills](https://github.com/addyosmani/agent-skills/tree/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/agents).
 
 ## Entradas
 
