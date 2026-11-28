@@ -4,7 +4,7 @@ Escolha a [trilha por impacto](01-fluxo-de-ponta-a-ponta.md#impacto-da-tarefa) a
 
 ## Revisão de segurança
 
-São duas fontes com papéis separados. `security-and-hardening` e a persona `security-auditor`, do Addy, cuidam do mapa de riscos e da revisão do dia a dia. A `security-audit` da Cloudflare faz a auditoria completa do repositório: reconhecimento, busca guiada por cobertura, validação adversária de cada candidato e relatório com os vereditos `confirmed`, `needs_validation` e `rejected`. O Security conduz quando o projeto usa especialistas. Nos outros modos, a Lead conduz.
+São duas fontes com papéis separados. `security-and-hardening` e a persona `security-auditor`, do Addy, cuidam do mapa de riscos e da revisão do dia a dia. A `security-audit` da Cloudflare faz a auditoria completa do repositório: reconhecimento, busca guiada por cobertura, validação adversária de cada candidato e relatório com os vereditos `confirmed`, `needs_validation` e `rejected`. O mapa de riscos sai do guia do Architect, que a Lead aplica. A revisão de cada PR é da persona `security-auditor`, chamada pela Lead. A auditoria completa roda numa sessão que a Lead abre com a skill da Cloudflare.
 
 | Momento | Fonte | Resultado |
 |---|---|---|
@@ -17,7 +17,7 @@ São duas fontes com papéis separados. `security-and-hardening` e a persona `se
 - A Lead leva motivo, escopo, commit e limite ao portão da pessoa. A skill abre muitos subagentes, então é gatilho de custo.
 - O relatório fica fora do repositório. O padrão da Cloudflare é `~/security-audit-skill/<repo>/run-<N>`, e evidência sensível só circula em canal privado.
 - A skill só executa código do projeto numa sandbox imposta pelo sistema: sem rede, com ambiente limpo e limites de recurso. Sem essa sandbox, o que depender de execução fica como `needs_validation`.
-- Cada achado `confirmed` vira uma issue de correção com teste defensivo. Um achado `confirmed` crítico ou alto bloqueia a publicação até a correção. Um `needs_validation` vira pendência com o fato que falta conferir, e o de infraestrutura vai ao Ops.
+- Cada achado `confirmed` vira uma issue de correção com teste defensivo. Um achado `confirmed` crítico ou alto bloqueia a publicação até a correção. Um `needs_validation` vira pendência com o fato que falta conferir, e o de infraestrutura vai para uma Builder de CI e publicação.
 - Rodadas novas somam cobertura. Registre no mapa de riscos o commit e o que cada rodada cobriu.
 
 ## Testes: micro e macro

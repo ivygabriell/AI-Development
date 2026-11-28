@@ -78,4 +78,4 @@ body:
     id: sessao
     attributes:
       label: Sessão e worktree
-      description: Preencha ao começar (o nome da Builder, como "Backend Builder #12 · login", e a branch, a pasta e a porta).
+      description: Preencha ao começar (o nome da Builder, como "Builder #12 · login", e a branch, a pasta e a porta).

@@ -28,8 +28,8 @@ Auditoria das 26 skills do Agent Skills e da `security-audit` da Cloudflare para
 |---|---|
 | `planning-and-task-breakdown`, `context-engineering`, `constraint-driven-development`, `doubt-driven-development`, `git-workflow-and-versioning`, `documentation-and-adrs`, `code-review-and-quality` | Lead. O Product entrega os R-xx que o plano cita e os requisitos de qualidade que viram metas no `CONSTRAINTS.md`. |
 | `source-driven-development`, `api-and-interface-design`, `deprecation-and-migration` | Architect |
-| `frontend-ui-engineering`, `accessibility-engineering` | Designer e Frontend |
+| `frontend-ui-engineering`, `accessibility-engineering` | Designer e Builder |
 | `incremental-implementation`, `test-driven-development`, `debugging-and-error-recovery`, `browser-testing-with-devtools`, `performance-optimization`, `code-simplification` | Builders. O aceite em Dado, Quando, Então vira o teste delas. |
-| `security-and-hardening`, `security-audit` | Security |
-| `ci-cd-and-automation`, `observability-and-instrumentation`, `shipping-and-launch` | Ops e a Lead no lançamento |
+| `security-and-hardening`, `security-audit` | Architect (mapa de riscos) e a Lead (auditoria completa) |
+| `ci-cd-and-automation`, `observability-and-instrumentation`, `shipping-and-launch` | Builder (CI e publicação) e a Lead no lançamento |
 | `using-agent-skills` | Ninguém pré-carrega: o Claude Code já escolhe as skills pela descrição. |

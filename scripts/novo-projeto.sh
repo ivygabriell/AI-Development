@@ -131,7 +131,7 @@ cat > "$alvo/processo/DESENVOLVIMENTO.md" <<DOC
 
 Versão do método: $versao
 Ferramenta: Claude Code (\`claude-opus-5-5\`), em todas as sessões
-Telas: (onde o desenho fica; o registro em processo/telas/ é a fonte; "sem interface" se não houver)
+Telas: (link do arquivo no Penpot; o registro em processo/telas/ é a fonte; "sem interface" se não houver)
 
 Consulte o núcleo e os modelos na cópia local do método. Este documento registra o que vale neste projeto.
 
