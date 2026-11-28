@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="450" viewBox="0 0 960 450" role="img" aria-labelledby="titulo descricao">
+<title id="titulo">Quanto cuidado cada tarefa recebe</title>
+<desc id="descricao">A Lead pergunta qual é o impacto da tarefa e escolhe uma de três trilhas. Básico: ajuste local que volta com git revert, como trocar a cor de um botão; verifica o antes e o depois com o CI verde; a Lead trabalha sozinha. Padrão: comportamento novo ou corrigido, sem área sensível, como criar um filtro de busca; teste primeiro e uma ou duas revisões; a Lead e uma Builder. Profundo: área sensível ou difícil de desfazer, como login, pagamento ou migração; revisão completa e um plano de volta; a Lead, a Builder e especialistas.</desc>
+<style>
+.bg{fill:#FFFFFF}.frame{fill:none;stroke:#D0D7DE}
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;fill:#1F2328}
+.m{fill:#59636E}.h{font-size:22px;font-weight:700}.b{font-size:16px;font-weight:650}.s{font-size:13.5px}.x{font-size:11px;font-weight:700;letter-spacing:.06em}.n{font-size:14px;font-weight:700;fill:#FFFFFF}
+.card{fill:#F6F8FA;stroke:#D0D7DE}.lead{fill:#EEF1FF;stroke:#5B6BD5}.you{fill:#FFFFFF;stroke:#1F2328}
+.basic{fill:#E8F6EE;stroke:#318458}.std{fill:#E8F1FC;stroke:#326CB0}.deep{fill:#FCECE8;stroke:#B44936}.gate{fill:#FFF4CF;stroke:#93741D}
+.dot{fill:#5B6BD5}.dbasic{fill:#318458}.dgate{fill:#93741D}
+.arrow{stroke:#8C959F;stroke-width:2;fill:none}.ah{fill:#8C959F}
+@media (prefers-color-scheme: dark){
+.bg{fill:#0D1117}.frame{stroke:#30363D}text{fill:#E6EDF3}.m{fill:#9198A1}.n{fill:#0D1117}
+.card{fill:#161B22;stroke:#30363D}.lead{fill:#1B2045;stroke:#8C9BFF}.you{fill:#0D1117;stroke:#E6EDF3}
+.basic{fill:#0F2A1C;stroke:#3FB96F}.std{fill:#0E2340;stroke:#58A6FF}.deep{fill:#3A1712;stroke:#F07B65}.gate{fill:#332A0A;stroke:#D4A72C}
+.dot{fill:#8C9BFF}.dbasic{fill:#3FB96F}.dgate{fill:#D4A72C}
+.arrow{stroke:#6E7681}.ah{fill:#6E7681}}
+</style>
+<rect class="bg" width="960" height="450" rx="14"/>
+<rect class="frame" x="0.5" y="0.5" width="959" height="449" rx="14"/>
+<text class="h" x="30" y="44">Quanto cuidado cada tarefa recebe</text>
+<text class="s m" x="30" y="70">A Lead escolhe a trilha pelo impacto. O cuidado cresce com o risco, não com o hábito.</text>
+<rect class="gate" x="380" y="92" width="200" height="42" rx="21" stroke-width="1.5"/>
+<text class="b" x="480" y="118" text-anchor="middle">Qual é o impacto?</text>
+<path class="arrow" d="M480,134 V150 H170 V176"/>
+<polygon class="ah" points="170,179 165,170 175,170"/>
+<path class="arrow" d="M480,134 V176"/>
+<polygon class="ah" points="480,179 475,170 485,170"/>
+<path class="arrow" d="M480,150 H790 V176"/>
+<polygon class="ah" points="790,179 785,170 795,170"/>
+<rect class="basic" x="30" y="182" width="280" height="238" rx="12" stroke-width="1.5"/>
+<text class="b" x="48" y="218">Básico</text>
+<text class="s m" x="48" y="244">Ajuste local que volta</text>
+<text class="s m" x="48" y="263">com git revert.</text>
+<text class="x m" x="48" y="300">EXEMPLO</text>
+<text class="s" x="48" y="318">trocar a cor de um botão</text>
+<text class="x m" x="48" y="342">VERIFICAÇÃO</text>
+<text class="s" x="48" y="360">antes e depois, CI verde</text>
+<text class="x m" x="48" y="384">QUEM TRABALHA</text>
+<text class="s" x="48" y="402">a Lead sozinha</text>
+<rect class="std" x="340" y="182" width="280" height="238" rx="12" stroke-width="1.5"/>
+<text class="b" x="358" y="218">Padrão</text>
+<text class="s m" x="358" y="244">Comportamento novo ou</text>
+<text class="s m" x="358" y="263">corrigido, sem área sensível.</text>
+<text class="x m" x="358" y="300">EXEMPLO</text>
+<text class="s" x="358" y="318">criar um filtro de busca</text>
+<text class="x m" x="358" y="342">VERIFICAÇÃO</text>
+<text class="s" x="358" y="360">teste primeiro e 1 ou 2 revisões</text>
+<text class="x m" x="358" y="384">QUEM TRABALHA</text>
+<text class="s" x="358" y="402">a Lead e uma Builder</text>
+<rect class="deep" x="650" y="182" width="280" height="238" rx="12" stroke-width="1.5"/>
+<text class="b" x="668" y="218">Profundo</text>
+<text class="s m" x="668" y="244">Toca área sensível ou</text>
+<text class="s m" x="668" y="263">é difícil de desfazer.</text>
+<text class="x m" x="668" y="300">EXEMPLO</text>
+<text class="s" x="668" y="318">login, pagamento ou migração</text>
+<text class="x m" x="668" y="342">VERIFICAÇÃO</text>
+<text class="s" x="668" y="360">revisão completa e plano de volta</text>
+<text class="x m" x="668" y="384">QUEM TRABALHA</text>
+<text class="s" x="668" y="402">a Lead, a Builder e especialistas</text>
+</svg>
