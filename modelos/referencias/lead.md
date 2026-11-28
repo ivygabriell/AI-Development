@@ -36,7 +36,7 @@ Auditoria das 26 skills do Agent Skills e da `security-audit` da Cloudflare: o q
 | [`spec-driven-development`](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/spec-driven-development/SKILL.md) | Na aprovação da spec | A Lead leva o `SPEC.md` ao portão da pessoa. Quem redige é o Product. |
 | [`incremental-implementation`](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/incremental-implementation/SKILL.md) | No Básico que ela mesma executa | Uma fatia pequena, verificada e commitada. |
 | [`browser-testing-with-devtools`](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/browser-testing-with-devtools/SKILL.md) | Na verificação focada do Básico com interface | Conferir o elemento e os estados afetados no navegador. |
-| [`security-audit`](https://github.com/cloudflare/security-audit-skill/tree/c1c8a8c) | No portão da auditoria completa | A Lead leva escopo e custo à pessoa e faz a triagem do relatório com o Security: `confirmed` crítico ou alto bloqueia. Quem roda é o Security. |
+| [`security-audit`](https://github.com/cloudflare/security-audit-skill/tree/c1c8a8c1471069fb0e188eeaff69b8e8db6564a8) | No portão da auditoria completa | A Lead leva escopo e custo à pessoa e faz a triagem do relatório com o Security: `confirmed` crítico ou alto bloqueia. Quem roda é o Security. |
 
 **Ficam com outro papel.** Quando o papel não está ativo, a Lead o cobre com o harness e as skills dele e registra isso na issue.
 

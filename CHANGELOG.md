@@ -2,6 +2,16 @@
 
 Segue [versionamento semântico](https://semver.org/lang/pt-BR/): **maior** quando a estrutura ou uma regra do núcleo muda de forma incompatível, **menor** quando entra conteúdo novo (cenário, lição, modelo), **correção** para ajustes de texto. Cada versão grande ou média ganha uma tag Git (`v2.0.0`).
 
+## 15.1.0 (2026-11-28)
+
+As duas fontes de skills passam a se atualizar por um PR automático.
+
+- `fontes.json` guarda o SHA fixado do Agent Skills e da `security-audit`. O verificador confere que todo link fixado do fluxo ativo usa esse SHA. Os links da Cloudflare passam a usar o SHA completo.
+- `scripts/atualizar-fontes.mjs`:
+  - com `--verificar`, diz se uma fonte mudou;
+  - com `--aplicar`, troca os SHAs em `fontes.json` e nos links (sem tocar em decisões, planos e CHANGELOG antigo), sobe a versão de correção, registra no CHANGELOG e escreve o corpo do PR. O corpo traz a comparação, os commits, as skills e personas que mudaram e os caminhos citados que deixaram de existir.
+- `.github/workflows/atualizar-fontes.yml` roda toda segunda-feira e sob demanda. Ele abre o PR com o rótulo `fontes` (um por vez) e dispara o "Verificar o método" na branch, porque PRs abertos pelo token do Actions não disparam o CI sozinhos. A integração continua com a pessoa.
+
 ## 15.0.0 (2026-11-28)
 
 A política de integração passa a valer sempre, sem depender da disciplina das sessões. [Decisão 027](decisoes/027-politica-de-integracao.md)

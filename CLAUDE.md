@@ -26,7 +26,8 @@ nucleo/      o método base (fluxo, sessões, testes, referências, Git e CI); m
 decisoes/    por que uma regra do método mudou (NNN-slug.md)
 modelos/     o que se copia para um projeto: issue, PR, CI, CLAUDE.md do projeto, scripts de worktree, prompts, gabaritos
 planos/      os planos de implementação das mudanças do método (AAAA-MM-DD-slug.md)
-scripts/     verificar.mjs, novo-projeto.sh
+scripts/     verificar.mjs, novo-projeto.sh, atualizar-fontes.mjs
+fontes.json  o SHA fixado das duas fontes de skills (Agent Skills e security-audit)
 CHANGELOG.md e VERSION   versão do método (semver)
 ```
 
@@ -34,6 +35,7 @@ CHANGELOG.md e VERSION   versão do método (semver)
 
 - **Retrospectiva (Fase 9):** se a pessoa passar o caminho de um projeto, consulte-o em modo leitura. Quando houver aprendizado reutilizável, proponha um ajuste verificável no núcleo, em um PR.
 - **Decisão (uma regra mudou):** crie `decisoes/NNN-slug.md` a partir do modelo, atualize os arquivos afetados e o `CHANGELOG.md`; mexeu na estrutura ou numa regra do núcleo: suba a versão maior; conteúdo novo: versão menor.
+- **Fontes de skills:** o SHA fica em `fontes.json`, e todo link fixado usa o mesmo SHA (o verificador confere). A rotina `.github/workflows/atualizar-fontes.yml` abre um PR toda segunda-feira quando uma fonte muda; ele passa pela aprovação da pessoa como qualquer PR. Antes de aprovar, leia a comparação: uma skill que mudou pode pedir ajuste nos harnesses.
 - **Modelo ou script novo:** cubra com uma verificação em `scripts/verificar.mjs` (veja a existente para os scripts de worktree) antes de escrever o script.
 - Antes de abrir o PR: `node scripts/verificar.mjs` verde e o modelo de PR (`.github/pull_request_template.md`) preenchido.
 
@@ -42,4 +44,5 @@ CHANGELOG.md e VERSION   versão do método (semver)
 ```bash
 node scripts/verificar.mjs                  # confere estrutura, links, modelos e scripts
 scripts/novo-projeto.sh <pasta>             # prepara um projeto novo com os modelos
+node scripts/atualizar-fontes.mjs --verificar   # diz se o Addy ou a Cloudflare mudaram (a rotina semanal abre o PR)
 ```
