@@ -44,6 +44,7 @@ function arquivosAtivos(pasta = RAIZ) {
 const fontes = JSON.parse(readFileSync(join(RAIZ, 'fontes.json'), 'utf8'));
 const mudancas = [];
 for (const [nome, f] of Object.entries(fontes)) {
+  if (!f || !f.repo) continue; // a lista de conceitos não é um repositório
   const atual = gh(`repos/${f.repo}/commits/${f.ramo}`);
   if (!atual?.sha) falhar(`Não consegui ler o último commit de ${f.repo}.`);
   if (atual.sha === f.sha) continue;
