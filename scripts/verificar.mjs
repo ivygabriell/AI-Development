@@ -1063,6 +1063,11 @@ checar('030: a Builder constrói uma issue por sessão; a Lead abre a próxima',
   checar('031: o DESENVOLVIMENTO.md gerado fala em uma issue por sessão', t('scripts/novo-projeto.sh').includes('uma issue por sessão') && !t('scripts/novo-projeto.sh').includes('uma tarefa por vez'));
   checar('030: referência do Designer: shipping-and-launch é do Builder e da Lead', /`shipping-and-launch` \| Builder e Lead/.test(t('modelos/referencias/designer.md')));
   checar('031: no Orca a branch da Builder sai do --name (builder/<N>-<slug>), exceção registrada no núcleo 05', t('nucleo/05-git-github-e-ci.md').includes('builder/<N>-<slug>'));
+  // 18.0.1: o /plugin update não instala as dependências novas (testado no Claude Code 2.1.332)
+  const atualizarReadme = (readme.split('### Atualizar um projeto que já usa o método')[1] || '').split('\n## ')[0];
+  for (const c of ['/plugin marketplace update metodo-de-desenvolvimento', '/plugin update metodo@metodo-de-desenvolvimento', '/plugin install agent-skills@metodo-de-desenvolvimento', '/plugin install security-audit@metodo-de-desenvolvimento', '/reload-plugins'])
+    checar(`18.0.1: o README ensina a atualizar com ${c}`, atualizarReadme.includes(c));
+  checar('18.0.1: a decisão 030 diz que o update não instala as dependências', t('decisoes/030-metodo-como-plugin.md').includes('não instala as dependências'));
   checar('030: decisão 029 sem a frase incompleta', !t('decisoes/029-alinhamento-dos-agentes.md').includes('e um subagente pode;'));
 }
 

@@ -23,7 +23,7 @@ O `metodo` declara os outros dois como dependências, então `/plugin install me
 ## Consequências
 
 - **Fica mais simples:** uma instalação traz o método e as duas fontes nas versões que ele fixa. A rotina `atualizar-fontes` agora troca o SHA também no marketplace e sobe a versão do plugin junto com o `VERSION`.
-- **Atualizar fica explícito:** o plugin fixa `version` igual ao `VERSION`, então cada versão nova do método chega com `/plugin marketplace update metodo-de-desenvolvimento`. Marketplaces de terceiros não se atualizam sozinhos no Claude Code.
+- **Atualizar fica explícito:** o plugin fixa `version` igual ao `VERSION`, então cada versão nova do método chega com `/plugin marketplace update metodo-de-desenvolvimento`. Marketplaces de terceiros não se atualizam sozinhos no Claude Code. O `/plugin update` não instala as dependências novas, e reinstalar o `metodo` também não as resolve (testado no Claude Code 2.1.332): quem atualiza instala o `agent-skills` e a `security-audit` com `/plugin install`, como o README ensina.
 - **Uma fonte de cada:** quem já tinha o Agent Skills instalado pelo marketplace do Addy precisa desinstalá-lo, para não ter dois plugins `agent-skills`.
 - **Sem o plugin** o caminho manual continua: clonar e rodar `scripts/novo-projeto.sh`.
 - **Testado** num diretório de configuração isolado: o `claude plugin validate .` passou, e a instalação trouxe os três plugins (`metodo` 18.0.0, `agent-skills` 0.6.18 com 26 skills, `security-audit` no SHA `c1c8a8c`). O gerador rodou a partir da cópia instalada.

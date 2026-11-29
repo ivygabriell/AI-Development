@@ -76,9 +76,13 @@ claude --plugin-dir ./AI-Development   # testa o plugin local, sem instalar
 ```text
 /plugin marketplace update metodo-de-desenvolvimento
 /plugin update metodo@metodo-de-desenvolvimento
+/plugin install agent-skills@metodo-de-desenvolvimento
+/plugin install security-audit@metodo-de-desenvolvimento
 /reload-plugins
 /metodo:atualizar-projeto
 ```
+
+O `update` traz a versão nova do `metodo`, mas não instala as dependências que ela pede. Os dois `install` cobrem isso: se a fonte já está instalada, o comando só avisa. Sem eles, quem vem do plugin antigo fica com o `metodo` sem carregar.
 
 A skill lê o [CHANGELOG](CHANGELOG.md) entre as duas versões, gera os modelos numa pasta temporária, mostra o diff preparado e aplica numa branch só o que você aprovar, preservando os ajustes locais.
 
