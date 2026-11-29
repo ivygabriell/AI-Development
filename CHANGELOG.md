@@ -2,6 +2,31 @@
 
 Segue [versionamento semântico](https://semver.org/lang/pt-BR/): **maior** quando a estrutura ou uma regra do núcleo muda de forma incompatível, **menor** quando entra conteúdo novo (cenário, lição, modelo), **correção** para ajustes de texto. Cada versão grande ou média ganha uma tag Git (`v2.0.0`).
 
+## 20.0.0 (2026-11-29)
+
+As skills são carregadas de fato, e um registro do Claude Code prova cada carga ([decisão 033](decisoes/033-skills-carregadas-de-fato.md)). [Plano](planos/2026-11-29-skills-de-fato-usadas.md)
+
+- **O problema medido:** nenhuma das 165 transcrições do computador da pessoa carregou uma skill `agent-skills:*`. Os harnesses citavam as skills pelo nome e não mandavam carregá-las, e o relatório "Skills usadas" era escrito de memória.
+- **Carregar, não lembrar:**
+  - cada harness ganha a linha **Carregue sempre:**, com as skills fixas do papel;
+  - toda sessão carrega cada skill citada pela ferramenta Skill, com o nome completo, antes do passo que a usa;
+  - o núcleo 03 ganha "Como carregar uma skill".
+- **Registro:** o hook novo `processo/hooks/registrar-skill.mjs` (`PostToolUse` e `UserPromptSubmit`) anota cada skill carregada e cada persona chamada, com a branch e a sessão. O guarda impede que uma sessão escreva nesse registro.
+- **Exigência no merge:** a política lê o `Papel:` e os `Cenários:` do PR. O `guardar-integracao.mjs` bloqueia o merge quando o registro não mostra:
+  - as skills do papel;
+  - as dos cenários, pelo mapa da Builder;
+  - as personas da trilha, citadas com `#N`;
+  - as skills da Lead, na sessão dela.
+- **No CI,** o check "Política de integração" recusa o PR sem papel ou com um cenário fora do mapa.
+- **Relatório gerado:** `processo/scripts/skills-carregadas.mjs --pr N` produz a seção "Skills usadas" do PR.
+- **Outras mudanças:**
+  - o modelo de PR ganha os campos `Papel:`, `Cenários:` e "Skills usadas";
+  - o mapa da Builder ganha o cenário "Documentação";
+  - a Lead cita `#N` no pedido de cada persona;
+  - o `CLAUDE.md` e o `DESENVOLVIMENTO.md` gerados explicam o registro;
+  - o README ganha "Como saber que as skills foram usadas".
+- **Versão maior:** muda uma regra do núcleo e acrescenta um portão ao merge. Os projetos que já existem a recebem com `/metodo:atualizar-projeto`.
+
 ## 19.0.0 (2026-11-28)
 
 A Lead ganha autonomia para integrar sozinha o que não tem impacto ([decisão 032](decisoes/032-lead-integra-sem-impacto.md)), e o README passa a explicar o uso passo a passo. [Plano](planos/2026-11-28-lead-integra-sem-impacto.md)

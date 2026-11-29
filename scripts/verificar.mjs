@@ -744,9 +744,16 @@ checar('026: VERSION é 14.0.0 ou maior', Number(versao.split('.')[0]) >= 14, ve
     const fakeGh = join(base, 'gh-falso.mjs');
     writeFileSync(fakeGh, "#!/usr/bin/env node\nprocess.stdout.write(process.env.FAKE_PR || '{}');\n");
     chmodSync(fakeGh, 0o755);
-    const prProfundo = JSON.stringify({ number: 12, headRefOid: 'abc1234def5678', body: 'Impacto e motivo: <!-- x --> Profundo, migração', files: [{ path: 'db/migrations/001.sql' }] });
-    const prBasico = JSON.stringify({ number: 13, headRefOid: 'fff0000aaa1111', body: 'Impacto e motivo: Básico', files: [{ path: 'docs/guia.md' }] });
-    const hook = (nome, entrada, fake) => spawnSync(process.execPath, [join(proj, 'processo/hooks', nome)], { input: JSON.stringify({ cwd: proj, ...entrada }), encoding: 'utf8', env: { ...process.env, POLITICA_GH: fakeGh, FAKE_PR: fake, CLAUDE_PROJECT_DIR: proj } });
+    const prProfundo = JSON.stringify({ number: 12, headRefOid: 'abc1234def5678', headRefName: 'builder/12-migracao', body: 'Impacto e motivo: <!-- x --> Profundo, migração\n\n**Papel:** builder\n\n**Cenários:** Migração de dados', files: [{ path: 'db/migrations/001.sql' }] });
+    const prBasico = JSON.stringify({ number: 13, headRefOid: 'fff0000aaa1111', headRefName: 'docs/guia', body: 'Impacto e motivo: Básico\n\n**Papel:** lead\n\n**Cenários:** Documentação', files: [{ path: 'docs/guia.md' }] });
+    const hook = (nome, entrada, fake) => spawnSync(process.execPath, [join(proj, 'processo/hooks', nome)], { input: JSON.stringify({ cwd: proj, session_id: 's027', ...entrada }), encoding: 'utf8', env: { ...process.env, POLITICA_GH: fakeGh, FAKE_PR: fake, CLAUDE_PROJECT_DIR: proj } });
+    // Decisão 033: as skills e as personas que esses PRs exigem, já registradas, para o teste tratar só da aprovação
+    const carregar027 = (skill, sessao) => hook('registrar-skill.mjs', { hook_event_name: 'PostToolUse', session_id: sessao, tool_name: 'Skill', tool_input: { skill: `agent-skills:${skill}` } });
+    execFileSync('git', ['-C', proj, 'symbolic-ref', 'HEAD', 'refs/heads/builder/12-migracao']);
+    for (const sk of ['context-engineering', 'incremental-implementation', 'test-driven-development', 'code-review-and-quality', 'deprecation-and-migration', 'doubt-driven-development']) carregar027(sk, 's-builder');
+    execFileSync('git', ['-C', proj, 'symbolic-ref', 'HEAD', 'refs/heads/main']);
+    for (const sk of ['code-review-and-quality', 'git-workflow-and-versioning', 'documentation-and-adrs']) carregar027(sk, 's027');
+    for (const p of ['code-reviewer', 'test-engineer', 'security-auditor']) hook('registrar-skill.mjs', { hook_event_name: 'PostToolUse', tool_name: 'Agent', tool_input: { subagent_type: `agent-skills:${p}`, prompt: 'Revise o PR #12.' } });
     const bash = (command, fake = prProfundo) => hook('guardar-integracao.mjs', { tool_name: 'Bash', tool_input: { command } }, fake);
     r = bash('gh pr merge 12 --merge --match-head-commit abc1234def5678');
     checar('027: merge de PR Profundo sem aprovação é bloqueado e diz a frase', r.status === 2 && r.stderr.includes('aprovo #12'), r.stderr);
@@ -1096,6 +1103,166 @@ checar('030: a Builder constrói uma issue por sessão; a Lead abre a próxima',
   checar('README: seção "Como usar" antes da instalação detalhada', uso.length > 0 && readme.indexOf('## Como usar') < readme.indexOf('## Adotar em um projeto novo'));
   for (const termo of ['/metodo:novo-projeto', '/metodo:lead', 'aprovo o plano', 'aprovo #N', 'resumo por marco', 'O que você faz', 'O que a Lead faz'])
     checar(`README: "Como usar" mostra ${termo}`, uso.includes(termo));
+}
+
+// 20.0.0 (decisão 033): as skills são carregadas de fato; um hook registra e o merge exige o registro
+{
+  const t = (a) => (existsSync(join(RAIZ, a)) ? ler(a) : '');
+  const SEMPRE = {
+    lead: ['code-review-and-quality', 'git-workflow-and-versioning'],
+    product: ['spec-driven-development', 'planning-and-task-breakdown'],
+    architect: ['api-and-interface-design', 'documentation-and-adrs'],
+    designer: ['frontend-ui-engineering', 'accessibility-engineering'],
+    builder: ['context-engineering', 'incremental-implementation', 'test-driven-development', 'code-review-and-quality'],
+  };
+  for (const [p, esperadas] of Object.entries(SEMPRE)) {
+    const h = t(`modelos/agentes/${p}.md`);
+    const linha = h.split('\n').find((l) => l.includes('**Carregue sempre:**')) || '';
+    const lidas = [...linha.matchAll(/`agent-skills:([a-z0-9-]+)`/g)].map((m) => m[1]);
+    checar(`033: ${p} tem a linha "Carregue sempre:" só com skills do Addy`, lidas.length > 0 && lidas.every((s) => SKILLS_ADDY.includes(s)), linha);
+    for (const s of esperadas) checar(`033: ${p} carrega sempre ${s}`, lidas.includes(s), linha);
+    checar(`033: ${p} manda carregar pela ferramenta Skill, com o nome completo, nunca de memória`, h.includes('ferramenta Skill') && h.includes('`agent-skills:<nome>`') && h.includes('nunca de memória'));
+    checar(`033: ${p} responde à desculpa "Já conheço essa skill"`, /\| "Já conheço essa skill[^"]*" \|[^\n]*registr/.test(h));
+  }
+  const bld = t('modelos/agentes/builder.md');
+  const mapa = (bld.split('## Mapa de cenários')[1] || '').split('\n## ')[0];
+  const linhasMapa = mapa.split('\n').filter((l) => /^\| \*\*/.test(l));
+  const foraDoAddy = linhasMapa.flatMap((l) => [...(l.split('|')[2] || '').matchAll(/`([^`]+)`/g)].map((m) => m[1]).filter((x) => /^[a-z0-9-]+$/.test(x) && !SKILLS_ADDY.includes(x)));
+  checar('033: a coluna de skills do mapa só cita skills do Addy (o guarda exige cada uma)', linhasMapa.length >= 13 && foraDoAddy.length === 0, foraDoAddy.join(', '));
+  checar('033: o mapa tem o cenário Documentação', linhasMapa.some((l) => l.startsWith('| **Documentação**') && l.split('|')[2].includes('`documentation-and-adrs`')));
+  checar('033: o relatório da Builder traz as skills do registro, não da memória', /### Skills usadas\n[^\n]*skills-carregadas\.mjs --pr/.test(bld));
+  const lead = t('modelos/agentes/lead.md');
+  checar('033: a Lead cita o PR (#N) no pedido de cada persona', lead.includes('no pedido de cada persona') && lead.includes('`#N`'));
+  checar('033: a regra 6 da Lead manda carregar pela ferramenta Skill o que um passo cita', /^6\. [^\n]*using-agent-skills[^\n]*ferramenta Skill/m.test(lead));
+  const tpl = t('modelos/pull_request_template.md');
+  for (const termo of ['Papel:', 'Cenários:', '## Skills usadas', 'skills-carregadas.mjs --pr'])
+    checar(`033: o modelo de PR traz ${termo}`, tpl.includes(termo));
+  const tst = t('nucleo/03-skills-e-testes.md');
+  const secao = (tst.split('## Como carregar uma skill')[1] || '').split('\n## ')[0];
+  checar('033: o núcleo 03 tem "Como carregar uma skill"', secao.length > 0);
+  for (const termo of ['ferramenta Skill', '`agent-skills:<nome>`', 'nunca de memória', 'registrar-skill.mjs', 'registro-de-skills.jsonl', '**Carregue sempre:**', 'Cenários:', '`#N`', 'skills-carregadas.mjs', 'decisão 033'])
+    checar(`033: "Como carregar uma skill" cobre ${termo}`, secao.includes(termo));
+  checar('033: o núcleo 01 lista o registro de skills entre as garantias', (fluxo.split('### Como a regra é garantida')[1] || '').split('\n### ')[0].includes('registrar-skill.mjs'));
+  checar('033: o CLAUDE.md do projeto manda carregar pela ferramenta Skill', t('modelos/CLAUDE-projeto.md').includes('ferramenta Skill') && t('modelos/CLAUDE-projeto.md').includes('`agent-skills:<nome>`'));
+  const gen = t('scripts/novo-projeto.sh');
+  checar('033: o gerador copia o hook e o script do registro', gen.includes('modelos/hooks/registrar-skill.mjs|processo/hooks/registrar-skill.mjs') && gen.includes('modelos/skills-carregadas.mjs|processo/scripts/skills-carregadas.mjs'));
+  checar('033: o DESENVOLVIMENTO.md gerado explica o registro das skills', gen.includes('skills-carregadas.mjs --pr'));
+  const usadas = (readme.split('### Como saber que as skills foram usadas')[1] || '').split('\n## ')[0];
+  checar('033: o README explica como saber que as skills foram usadas', usadas.includes('skills-carregadas.mjs --pr') && usadas.includes('ferramenta Skill'));
+  checar('033: decisão registrada', existsSync(join(RAIZ, 'decisoes/033-skills-carregadas-de-fato.md')));
+  checar('033: VERSION é 20.0.0 ou maior', Number(versao.split('.')[0]) >= 20, versao);
+
+  // Comportamento: projeto gerado, gh falso e entradas simuladas dos hooks
+  const base = mkdtempSync(join(tmpdir(), 'metodo-skills-'));
+  try {
+    const proj = join(base, 'projeto');
+    mkdirSync(proj);
+    execFileSync('git', ['init', '-q', proj]);
+    const ramo = (b) => execFileSync('git', ['-C', proj, 'symbolic-ref', 'HEAD', `refs/heads/${b}`]);
+    ramo('main');
+    const gerado = spawnSync('bash', [join(RAIZ, 'scripts/novo-projeto.sh'), proj], { encoding: 'utf8' });
+    checar('033: o gerador conclui', gerado.status === 0, gerado.stderr);
+    for (const arq of ['processo/hooks/registrar-skill.mjs', 'processo/scripts/skills-carregadas.mjs'])
+      checar(`033: o gerador cria ${arq}`, existsSync(join(proj, arq)));
+    const cfg = existsSync(join(proj, '.claude/settings.json')) ? JSON.parse(readFileSync(join(proj, '.claude/settings.json'), 'utf8')) : {};
+    checar('033: o settings liga o registro no PostToolUse (Skill e Agent) e no UserPromptSubmit', (cfg.hooks?.PostToolUse || []).some((h) => /Skill/.test(h.matcher) && /Agent/.test(h.matcher) && JSON.stringify(h).includes('registrar-skill.mjs')) && JSON.stringify(cfg.hooks?.UserPromptSubmit || '').includes('registrar-skill.mjs'));
+    if (existsSync(join(proj, 'processo/hooks/registrar-skill.mjs'))) {
+      const fakeGh = join(base, 'gh-falso.mjs');
+      writeFileSync(fakeGh, "#!/usr/bin/env node\nprocess.stdout.write(process.env.FAKE_PR || '{}');\n");
+      chmodSync(fakeGh, 0o755);
+      const env = (fake) => ({ ...process.env, POLITICA_GH: fakeGh, FAKE_PR: fake, CLAUDE_PROJECT_DIR: proj });
+      const pr = (n, o = {}) => {
+        const { papel = 'builder', cenarios = 'Tela ou componente', trilha = 'Padrão', branch = 'builder/20-login', arquivos = ['src/login.js'], linhas = 20 } = o;
+        const corpo = `Impacto e motivo: ${trilha}\n\n${papel === null ? '' : `**Papel:** ${papel}\n\n`}${cenarios === null ? '' : `**Cenários:** ${cenarios}\n`}`;
+        return JSON.stringify({ number: n, headRefOid: 'abc1234def5678', headRefName: branch, body: corpo, files: arquivos.map((path) => ({ path })), additions: linhas, deletions: 0 });
+      };
+      const pol = (fake, ...a) => spawnSync(process.execPath, [join(proj, 'processo/scripts/politica-de-integracao.mjs'), '--pr', '20', ...a], { encoding: 'utf8', env: env(fake) });
+      const json = (r) => { try { return JSON.parse(r.stdout); } catch { return {}; } };
+      const nomes = (lista) => (lista || []).map((x) => x.skill);
+      let r = pol(pr(20, { papel: null }));
+      checar('033: a política recusa PR sem papel', r.status === 1 && /papel/i.test(r.stdout), r.stdout);
+      r = pol(pr(20, { papel: 'gerente' }));
+      checar('033: a política recusa papel que não tem harness', r.status === 1 && /papel/i.test(r.stdout), r.stdout);
+      r = pol(pr(20, { cenarios: null }));
+      checar('033: a política recusa PR da Builder sem cenário', r.status === 1 && /cen[áa]rio/i.test(r.stdout), r.stdout);
+      r = pol(pr(20, { cenarios: 'Tela bonita' }));
+      checar('033: a política recusa cenário fora do mapa', r.status === 1 && r.stdout.includes('Tela bonita'), r.stdout);
+      r = pol(pr(20));
+      const ex = nomes(json(r).skills_exigidas);
+      checar('033: a política exige as skills do papel e as do cenário', r.status === 0 && ['agent-skills:context-engineering', 'agent-skills:test-driven-development', 'agent-skills:frontend-ui-engineering', 'agent-skills:browser-testing-with-devtools', 'agent-skills:accessibility-engineering'].every((s) => ex.includes(s)) && !ex.some((s) => /tokens/.test(s)), r.stdout);
+      checar('033: Padrão pequeno exige só code-reviewer', JSON.stringify(nomes(json(r).personas_exigidas)) === '["agent-skills:code-reviewer"]', r.stdout);
+      r = pol(pr(20, { arquivos: ['a.js', 'b.js', 'c.js'] }));
+      checar('033: Padrão acima do corte exige code-reviewer e test-engineer', JSON.stringify(nomes(json(r).personas_exigidas)) === '["agent-skills:code-reviewer","agent-skills:test-engineer"]', r.stdout);
+      r = pol(pr(20, { trilha: 'Profundo', cenarios: 'Migração de dados' }));
+      checar('033: Profundo exige o leque completo', ['code-reviewer', 'test-engineer', 'security-auditor'].every((p) => nomes(json(r).personas_exigidas).includes(`agent-skills:${p}`)), r.stdout);
+      r = pol(pr(20, { trilha: 'Básico', papel: 'lead', cenarios: 'Documentação' }));
+      checar('033: Básico não exige persona', r.status === 0 && nomes(json(r).personas_exigidas).length === 0, r.stdout);
+      r = pol(pr(20, { papel: 'designer', cenarios: null, arquivos: ['processo/telas/login.md'] }));
+      checar('033: o Designer não precisa declarar cenário', r.status === 0 && nomes(json(r).skills_exigidas).includes('agent-skills:frontend-ui-engineering'), r.stdout);
+      r = pol(pr(20), '--resumo');
+      checar('033: o resumo do CI mostra papel, cenários e skills exigidas', ['Papel: builder', 'Cenários: Tela ou componente', 'Skills exigidas', 'Personas exigidas'].every((x) => r.stdout.includes(x)), r.stdout);
+
+      const hook = (nome, entrada, fake = pr(20)) => spawnSync(process.execPath, [join(proj, 'processo/hooks', nome)], { input: JSON.stringify({ cwd: proj, ...entrada }), encoding: 'utf8', env: env(fake) });
+      const carregar = (skill, sessao) => hook('registrar-skill.mjs', { hook_event_name: 'PostToolUse', session_id: sessao, tool_name: 'Skill', tool_input: { skill } });
+      const persona = (tipo, prompt) => hook('registrar-skill.mjs', { hook_event_name: 'PostToolUse', session_id: 's-lead', tool_name: 'Agent', tool_input: { subagent_type: `agent-skills:${tipo}`, description: 'Revisão', prompt } });
+      const merge = (n, sessao, fake) => hook('guardar-integracao.mjs', { hook_event_name: 'PreToolUse', session_id: sessao, tool_name: 'Bash', tool_input: { command: `gh pr merge ${n} --merge --match-head-commit abc1234def5678` } }, fake);
+      const registro = join(proj, '.git/registro-de-skills.jsonl');
+      const lerReg = () => (existsSync(registro) ? readFileSync(registro, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l)) : []);
+
+      ramo('builder/20-login');
+      r = carregar('agent-skills:test-driven-development', 's-builder');
+      checar('033: o hook de registro nunca bloqueia', r.status === 0, r.stderr);
+      checar('033: a carga fica registrada com a branch e a sessão', lerReg().some((e) => e.skill === 'agent-skills:test-driven-development' && e.branch === 'builder/20-login' && e.sessao === 's-builder' && e.tipo === 'skill'), JSON.stringify(lerReg()));
+      r = hook('registrar-skill.mjs', { hook_event_name: 'UserPromptSubmit', session_id: 's-builder', prompt: '/agent-skills:frontend-ui-engineering a tela de login' });
+      checar('033: o comando digitado pela pessoa conta como carga', lerReg().some((e) => e.skill === 'agent-skills:frontend-ui-engineering' && e.via === 'comando'), JSON.stringify(lerReg()));
+      hook('registrar-skill.mjs', { hook_event_name: 'UserPromptSubmit', session_id: 's-builder', prompt: 'leia /agent-skills:shipping-and-launch depois' });
+      checar('033: só conta o comando no começo da mensagem', !lerReg().some((e) => e.skill === 'agent-skills:shipping-and-launch'));
+
+      ramo('main');
+      r = merge(20, 's-lead');
+      checar('033: o merge sem as skills exigidas é bloqueado e lista o que falta', r.status === 2 && r.stderr.includes('agent-skills:browser-testing-with-devtools') && r.stderr.includes('agent-skills:code-reviewer') && !r.stderr.includes('- agent-skills:test-driven-development ') && r.stderr.includes('skills-carregadas.mjs --pr 20'), r.stderr);
+      ramo('builder/20-login');
+      for (const s of ['context-engineering', 'incremental-implementation', 'code-review-and-quality', 'browser-testing-with-devtools']) carregar(`agent-skills:${s}`, 's-builder');
+      carregar('accessibility-engineering', 's-builder');
+      ramo('main');
+      persona('code-reviewer', 'Revise o PR #21 no commit abc1234.');
+      r = merge(20, 's-lead');
+      checar('033: a persona chamada para outro PR não conta', r.status === 2 && r.stderr.includes('agent-skills:code-reviewer'), r.stderr);
+      persona('code-reviewer', 'Revise o PR #20 no commit abc1234.');
+      r = merge(20, 's-lead');
+      checar('033: sem as skills da Lead na sessão dela, o merge é bloqueado', r.status === 2 && r.stderr.includes('agent-skills:git-workflow-and-versioning'), r.stderr);
+      carregar('agent-skills:code-review-and-quality', 's-lead');
+      carregar('agent-skills:git-workflow-and-versioning', 's-lead');
+      r = merge(20, 's-lead');
+      checar('033: com tudo registrado, o merge passa', r.status === 0, r.stderr);
+      r = merge(20, 's-outra');
+      checar('033: as skills da Lead contam só na sessão que integra', r.status === 2 && r.stderr.includes('agent-skills:git-workflow-and-versioning'), r.stderr);
+      const builderOutra = pr(20, { branch: 'builder/30-outra' });
+      r = merge(20, 's-lead', builderOutra);
+      checar('033: skill carregada em outra branch não conta para a Builder', r.status === 2 && r.stderr.includes('agent-skills:frontend-ui-engineering'), r.stderr);
+      const docLead = pr(22, { papel: 'lead', cenarios: 'Documentação', trilha: 'Básico', branch: 'docs/guia', arquivos: ['docs/guia.md'] });
+      r = merge(22, 's-lead', docLead);
+      checar('033: no PR da Lead, a skill carregada na sessão dela conta', r.status === 2 && r.stderr.includes('agent-skills:documentation-and-adrs') && !r.stderr.includes('agent-skills:code-review-and-quality'), r.stderr);
+      carregar('documentation-and-adrs', 's-lead');
+      r = merge(22, 's-lead', docLead);
+      checar('033: o Básico da Lead com as skills carregadas passa sem persona', r.status === 0, r.stderr);
+
+      const rel = (n, fake) => spawnSync(process.execPath, [join(proj, 'processo/scripts/skills-carregadas.mjs'), '--pr', String(n)], { encoding: 'utf8', env: env(fake), cwd: proj });
+      r = rel(20, pr(20));
+      checar('033: skills-carregadas.mjs --pr mostra cada exigida como carregada', r.status === 0 && r.stdout.includes('## Skills usadas') && r.stdout.includes('agent-skills:frontend-ui-engineering') && r.stdout.includes('agent-skills:code-reviewer') && !r.stdout.includes('| não |'), r.stdout + r.stderr);
+      r = rel(20, builderOutra);
+      checar('033: skills-carregadas.mjs --pr aponta o que falta e sai com erro', r.status === 1 && r.stdout.includes('| não |'), r.stdout + r.stderr);
+
+      r = hook('guardar-integracao.mjs', { tool_name: 'Write', tool_input: { file_path: registro, content: '' } });
+      checar('033: o guarda bloqueia o Write no registro de skills', r.status === 2, r.stderr);
+      r = hook('guardar-integracao.mjs', { tool_name: 'Bash', tool_input: { command: `echo '{}' >> ${registro}` } });
+      checar('033: o guarda bloqueia a escrita no registro de skills pelo shell', r.status === 2, r.stderr);
+      r = hook('guardar-integracao.mjs', { tool_name: 'Bash', tool_input: { command: 'node processo/scripts/skills-carregadas.mjs --pr 20' } });
+      checar('033: o guarda deixa rodar o relatório', r.status === 0, r.stderr);
+    }
+  } finally {
+    rmSync(base, { recursive: true, force: true });
+  }
 }
 
 // Resultado

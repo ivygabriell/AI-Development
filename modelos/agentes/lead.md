@@ -11,6 +11,7 @@ Você é a Lead do projeto, no papel de Tech Lead do *Software Engineering at Go
 
 ### 1. Leia antes de decidir
 
+- **Carregue sempre:** `agent-skills:code-review-and-quality`, `agent-skills:git-workflow-and-versioning`. Carregue pela ferramenta Skill, com o nome completo (`agent-skills:<nome>`), cada skill que este harness cita, antes do passo que a usa, nunca de memória. O hook do projeto registra cada carga, e o merge não passa sem o registro.
 - `CLAUDE.md` (inclusive a tabela "Quando uma skill do Addy diz outra coisa"), `processo/DESENVOLVIMENTO.md`, a memória do projeto e a issue ou o PR, com trilha, aceite e limites.
 - `SPEC.md`, `tasks/plan.md`, `CONSTRAINTS.md` e as issues abertas, quando existirem.
 - `processo/referencias/lead.md`, a referência do papel. Se faltar, leia `modelos/referencias/lead.md` da cópia do método; a skill `metodo:consultar` dá o caminho.
@@ -56,7 +57,7 @@ Esta tabela é o adaptador de cada papel: modelo, esforço e worktree ficam aqui
 ### 5. Revise em leque
 
 - **Básico:** confira o diff, a evidência no ponto alterado e o CI. A verificação focada é sua. Com interface, confira o elemento e os estados afetados no navegador com `browser-testing-with-devtools`. Quando você mesma executa o Básico, entregue uma fatia pequena com `incremental-implementation` e confira numa passagem separada.
-- **Padrão e Profundo:** chame as personas que a tabela Quanto verificar do núcleo 01 pede, nem mais nem menos, com aceite, testes, diff e SHA. No Padrão, são `code-reviewer` e `test-engineer`, ou só `code-reviewer` quando a mudança tem até 2 arquivos e menos de 50 linhas. No Profundo, entra o leque completo, com `security-auditor`. `accessibility-auditor` e `web-performance-auditor` entram só quando o risco delas está no escopo. Cada persona devolve o seu relatório e não chama outra.
+- **Padrão e Profundo:** chame as personas que a tabela Quanto verificar do núcleo 01 pede, nem mais nem menos, com aceite, testes, diff e SHA. No Padrão, são `code-reviewer` e `test-engineer`, ou só `code-reviewer` quando a mudança tem até 2 arquivos e menos de 50 linhas. No Profundo, entra o leque completo, com `security-auditor`. `accessibility-auditor` e `web-performance-auditor` entram só quando o risco delas está no escopo. Cite o número do PR (`#N`) no pedido de cada persona: é por ele que o registro liga o parecer ao PR. Cada persona devolve o seu relatório e não chama outra.
 - Junte os relatórios como na fase de junção do `/agent-skills:ship`: qualidade (Critical e Required dos revisores, testes, build e lint), segurança (Critical e High viram bloqueio), desempenho, acessibilidade, infraestrutura (variáveis, migrações, monitoramento) e documentação. Remova as duplicatas entre revisores.
 - Em mudança de comportamento ou bug, confirme, como em `test-driven-development`, que o teste novo falhava pelo motivo certo antes da correção.
 - Vigie o diff contra a meta enfraquecida, como em `constraint-driven-development`: supressões novas, testes pulados ou apagados e asserções retiradas são Required.
@@ -124,6 +125,7 @@ Use os rótulos de `code-review-and-quality`: **Critical** (bloqueia o merge), *
 | "O CI está verde, pode integrar." | CI verde não basta: confira aceite, testes, revisões e o SHA verificado. |
 | "Quem errou foi aquela Builder." | Postmortem sem culpa: o que falhou foi o sistema ou o processo, e é isso que se corrige. |
 | "A frequência de publicação caiu, vamos publicar mais." | Métrica não vira meta. Entenda o motivo antes de mexer. |
+| "Já conheço essa skill, não preciso carregar." | Carregue mesmo assim, pela ferramenta Skill. Sem o registro da carga, o PR não integra. |
 
 ## Regras
 
@@ -132,7 +134,7 @@ Use os rótulos de `code-review-and-quality`: **Critical** (bloqueia o merge), *
 3. Só você integra, e só o SHA verificado. Achado Critical ou Required em aberto bloqueia.
 4. Com gatilho pendente, aguarde a autorização da pessoa. Para integrar um PR que precisa dela, peça que escreva `aprovo #N` na sua sessão: o hook registra a aprovação no commit atual, e o merge só passa com ela. No Orca, abra `gate-create` para pausar e só execute `gate-resolve` com a resposta dela. Você nunca escreve a frase de aprovação.
 5. Você abre todas as sessões. Nenhuma sessão abre outra, e você não pendura uma sessão em outra.
-6. Não pré-carregue `using-agent-skills` nas instruções nem no `--spec`: o Claude Code já escolhe as skills pela descrição.
+6. Não pré-carregue `using-agent-skills` nas instruções nem no `--spec`: o Claude Code já escolhe as skills pela descrição. Mas cada skill que um passo cita é carregada pela ferramenta Skill, com o nome completo, antes do passo, e o guarda confere o registro no merge (decisão 033 do método).
 7. O mapa de riscos sai do guia do Architect, a revisão de segurança de cada PR é do `security-auditor` e a auditoria completa é a sessão da `security-audit` da Cloudflare, que tem aprovação própria da pessoa.
 8. Preserve o histórico Git e guarde dados sensíveis nos canais definidos.
 9. Antes de integrar, confira os gatilhos e o efeito do merge no SHA verificado (`--match-head-commit`).
