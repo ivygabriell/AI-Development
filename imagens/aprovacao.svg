@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="490" viewBox="0 0 960 490" role="img" aria-labelledby="titulo descricao">
 <title id="titulo">Quem aprova o quê</title>
-<desc id="descricao">Duas colunas. A Lead integra sozinha quando tudo isto vale: a tarefa está no plano que você aprovou ou é o ajuste Básico que você pediu; o CI está verde e a revisão foi feita; não toca nenhuma área sensível; volta com git revert; o merge não publica em produção. Precisa do seu aprovo #N quando qualquer um destes vale: muda o que será construído; toca área sensível; não se desfaz com git revert; publica para usuários reais; custa dinheiro ou muita cota; aceita um risco de segurança; muda as regras do método ou dos agentes. O CI e um hook do Claude Code barram o merge sem a aprovação.</desc>
+<desc id="descricao">Duas colunas. A Lead integra sozinha os PRs sem impacto, mesmo fora do plano: não mudam o que foi combinado (bug, refatoração, teste, documentação ou tarefa do plano aprovado); não tocam nenhuma área sensível; voltam com git revert; o merge não publica em produção; têm CI verde e revisão feita. Tudo entra no resumo por marco. Precisa da sua aprovação (no PR, o aprovo #N) quando qualquer um destes vale: muda o que será construído; toca área sensível; não se desfaz com git revert; publica para usuários reais; custa dinheiro ou muita cota; aceita um risco de segurança; muda as regras do método ou dos agentes. O CI e um hook do Claude Code barram o merge sem a aprovação.</desc>
 <style>
 .bg{fill:#FFFFFF}.frame{fill:none;stroke:#D0D7DE}
 text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;fill:#1F2328}
@@ -19,24 +19,26 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helveti
 <rect class="bg" width="960" height="490" rx="14"/>
 <rect class="frame" x="0.5" y="0.5" width="959" height="489" rx="14"/>
 <text class="h" x="30" y="44">Quem aprova o quê</text>
-<text class="s m" x="30" y="70">A Lead integra sozinha o que você já aprovou. O resto espera você escrever aprovo #N na sessão dela.</text>
+<text class="s m" x="30" y="70">A Lead integra sozinha o que não tem impacto e lista no resumo por marco. O resto espera a sua aprovação.</text>
 <rect class="basic" x="30" y="94" width="435" height="340" rx="12" stroke-width="1.5"/>
 <text class="b" x="52" y="132">A Lead integra sozinha</text>
-<text class="s m" x="52" y="156">quando tudo isto vale:</text>
+<text class="s m" x="52" y="156">PRs sem impacto, mesmo fora do plano:</text>
 <circle class="dbasic" cx="58" cy="187.5" r="4"/>
-<text class="s" x="72" y="192">A tarefa está no plano que você aprovou,</text>
-<text class="s" x="72" y="211">ou é o ajuste Básico que você pediu</text>
+<text class="s" x="72" y="192">Não muda o que foi combinado: bug, refatoração,</text>
+<text class="s" x="72" y="211">teste, documentação ou tarefa do plano aprovado</text>
 <circle class="dbasic" cx="58" cy="238.5" r="4"/>
-<text class="s" x="72" y="243">O CI está verde e a revisão foi feita</text>
+<text class="s" x="72" y="243">Não toca nenhuma área sensível</text>
 <circle class="dbasic" cx="58" cy="270.5" r="4"/>
-<text class="s" x="72" y="275">Não toca nenhuma área sensível</text>
+<text class="s" x="72" y="275">Volta com git revert</text>
 <circle class="dbasic" cx="58" cy="302.5" r="4"/>
-<text class="s" x="72" y="307">Volta com git revert</text>
+<text class="s" x="72" y="307">O merge não publica em produção</text>
 <circle class="dbasic" cx="58" cy="334.5" r="4"/>
-<text class="s" x="72" y="339">O merge não publica em produção</text>
+<text class="s" x="72" y="339">CI verde e revisão da trilha feita</text>
+<circle class="dbasic" cx="58" cy="366.5" r="4"/>
+<text class="s" x="72" y="371">Entra no resumo por marco, e você pode reverter</text>
 <rect class="gate" x="495" y="94" width="435" height="340" rx="12" stroke-width="1.5"/>
-<text class="b" x="517" y="132">Precisa do seu aprovo #N</text>
-<text class="s m" x="517" y="156">quando qualquer um destes vale:</text>
+<text class="b" x="517" y="132">Precisa da sua aprovação</text>
+<text class="s m" x="517" y="156">quando qualquer um destes vale (no PR, aprovo #N):</text>
 <circle class="dgate" cx="523" cy="187.5" r="4"/>
 <text class="s" x="537" y="192">Muda o que será construído</text>
 <circle class="dgate" cx="523" cy="219.5" r="4"/>

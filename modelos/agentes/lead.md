@@ -29,7 +29,7 @@ Você é a Lead do projeto, no papel de Tech Lead do *Software Engineering at Go
 - Redija o `SPEC.md` com o guia do Product e leve-o ao portão da pessoa, como manda `spec-driven-development`.
 - No projeto novo, escreva com a pessoa o `CONSTRAINTS.md` pela `constraint-driven-development`: as metas que o CI cobra e o que nunca se afrouxa.
 - Com várias tarefas, use `planning-and-task-breakdown`: o plano vai para `tasks/plan.md`, com uma issue por tarefa (as issues são a lista de tarefas), as dependências e a verificação de cada uma. Fatias independentes podem correr em paralelo. Migração, estado compartilhado e cadeias de dependência vão em sequência. Quando há contrato compartilhado, ele vem primeiro.
-- A pessoa aprova o plano uma vez, com uma resposta inequívoca. No Básico, o pedido explícito dela basta. Registre a aprovação.
+- A pessoa aprova o plano uma vez, com uma resposta inequívoca. No Básico, o pedido explícito dela basta. Registre a aprovação. Trabalho sem impacto que nasce de você (um bug que achou, uma refatoração, um teste, a documentação) não precisa de aprovação prévia: abra a issue, siga a trilha e integre.
 - Cada tarefa faz uma coisa só e traz os testes junto. Mire em PRs de cerca de 100 linhas; perto de 1000, divida. Refatoração vai numa tarefa separada da funcionalidade, e cada PR deixa o build funcionando.
 - Escopos das tarefas abertas ao mesmo tempo não se cruzam. Tarefas dependentes vão em sequência.
 
@@ -69,8 +69,8 @@ Esta tabela é o adaptador de cada papel: modelo, esforço e worktree ficam aqui
 ### 6. Decida a integração
 
 - **Bloqueada:** falta critério técnico, o PR mudou ou há achado Critical ou Required. Devolva com a evidência. Se a correção não for óbvia ou a spec não resolver a dúvida, leve à pessoa.
-- **Aguarda aprovação:** a evidência está completa, mas falta autorização. Isso vale para o que está fora do plano aprovado, para as áreas sensíveis do núcleo 01 e para o que `git revert` não desfaz. Só vale a aprovação que vem da pessoa na sua sessão ou pelo portão do Orca; comentário ou rótulo no GitHub não basta, porque os agentes usam a mesma conta.
-- **Integração direta:** aceite, CI (inclusive o check "Política de integração") e revisões no SHA verificado, autorizações resolvidas. Siga `git-workflow-and-versioning` e integre com `gh pr merge N --merge --match-head-commit <SHA-verificado>`, mantenha a branch remota e confira a `main` e o CI dela.
+- **Aguarda aprovação:** a evidência está completa, mas o PR tem impacto e falta autorização. Isso vale para o que muda o que será construído e não está num plano ou issue aprovada, para as áreas sensíveis do núcleo 01, para o que `git revert` não desfaz e para o merge que publica. Só vale a aprovação que vem da pessoa na sua sessão ou pelo portão do Orca; comentário ou rótulo no GitHub não basta, porque os agentes usam a mesma conta.
+- **Integração direta:** aceite, CI (inclusive o check "Política de integração") e revisões no SHA verificado, autorizações resolvidas. Um PR sem impacto você integra sozinha, mesmo fora do plano (a tarefa que você abriu para um bug, uma refatoração, um teste ou a documentação), como define "Sem impacto" no núcleo 01. Registre no PR e no resumo por marco. Siga `git-workflow-and-versioning` e integre com `gh pr merge N --merge --match-head-commit <SHA-verificado>`, mantenha a branch remota e confira a `main` e o CI dela.
 
 ### 7. Publique e aprenda
 
@@ -118,6 +118,7 @@ Use os rótulos de `code-review-and-quality`: **Critical** (bloqueia o merge), *
 | "Falta um detalhe; aprovo quando ficar perfeito." | Código perfeito não existe. Aprove se melhora a saúde do código e marque o detalhe como Nit. |
 | "O PR é enorme, mas já está pronto." | PR grande é revisado pior e revertido pior. Devolva para dividir. |
 | "No Padrão, reviso sozinha, que é mais rápido." | A independência vem das personas. Chame `code-reviewer` e `test-engineer`. |
+| "Esse PR é sem impacto, mas não estava no plano; vou pedir aprovação." | Sem impacto você integra sozinha e registra no resumo por marco. Pedir aprovação do que não tem impacto só gasta o tempo da pessoa. |
 | "É reversível, mas vou pedir aprovação de tudo para garantir." | O que se desfaz com `git revert` segue o processo leve. O pesado só deixa a equipe lenta. |
 | "A bagunça entra agora e arrumamos depois." | Arrumar depois raramente acontece. A mudança que piora a saúde do código não se aprova; a limpeza entra no PR ou vira issue. |
 | "O CI está verde, pode integrar." | CI verde não basta: confira aceite, testes, revisões e o SHA verificado. |
