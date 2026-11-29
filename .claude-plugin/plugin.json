@@ -1,6 +1,6 @@
 {
   "name": "metodo",
-  "version": "19.0.0",
+  "version": "20.0.0",
   "description": "AI Development: o método de desenvolvimento para o Claude Code. Prepara o projeto, abre a Lead e instala o Agent Skills e a security-audit nas versões fixadas pelo método.",
   "author": {
     "name": "ivygabriell"

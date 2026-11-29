@@ -240,11 +240,12 @@ Sem gatilho, decide a Lead e registra na issue, no PR ou na memória do projeto.
 A regra não depende só da disciplina das sessões. Três camadas a fazem valer em todo projeto ([decisão 027](../decisoes/027-politica-de-integracao.md)):
 
 1. **A política escrita.** `processo/aprovacoes.json` traduz as [áreas sensíveis](#áreas-sensíveis) em caminhos do projeto (migrações, autenticação, workflows, segredos, a própria política) e diz se o merge publica (`merge_publica`). O script `processo/scripts/politica-de-integracao.mjs` lê o PR e decide: a trilha declarada em "Impacto e motivo:" é coerente com os arquivos tocados? O PR precisa da aprovação da pessoa?
-2. **O CI.** O workflow "Política de integração" roda esse script em todo PR, a partir da base do PR, para que um PR não afrouxe a própria checagem. PR sem trilha, ou que toca área sensível sem declarar Profundo, fica vermelho.
-3. **Os hooks do Claude Code.** O `.claude/settings.json` do projeto liga dois hooks, que valem em toda sessão, porque quem os executa é o Claude Code, não o agente.
+2. **O CI.** O workflow "Política de integração" roda esse script em todo PR, a partir da base do PR, para que um PR não afrouxe a própria checagem. PR sem trilha, ou que toca área sensível sem declarar Profundo, fica vermelho. O mesmo vale para o PR sem `Papel:` ou com um cenário fora do mapa ([núcleo 03](03-skills-e-testes.md#como-carregar-uma-skill)).
+3. **Os hooks do Claude Code.** O `.claude/settings.json` do projeto liga três hooks, que valem em toda sessão, porque quem os executa é o Claude Code, não o agente.
    - `registrar-aprovacao.mjs` registra a frase `aprovo #N` quando é a pessoa que escreve.
-   - `guardar-integracao.mjs` só deixa passar `gh pr merge N --merge --match-head-commit <SHA>` quando a política aceita o PR, o SHA é o atual e, se a aprovação for necessária, ela existe para aquele commit.
-   - O mesmo hook bloqueia o merge pela API, o `--delete-branch`, o push direto na `main`, o `push --force`, a escrita no registro de aprovações e qualquer sessão que tente escrever a frase de aprovação.
+   - `registrar-skill.mjs` registra cada skill carregada pela ferramenta Skill e cada persona chamada ([decisão 033](../decisoes/033-skills-carregadas-de-fato.md)).
+   - `guardar-integracao.mjs` só deixa passar `gh pr merge N --merge --match-head-commit <SHA>` quando a política aceita o PR, o SHA é o atual, o registro mostra as skills e as personas que o PR exige e, se a aprovação for necessária, ela existe para aquele commit.
+   - O mesmo hook bloqueia o merge pela API, o `--delete-branch`, o push direto na `main`, o `push --force`, a escrita nos registros de aprovações e de skills e qualquer sessão que tente escrever a frase de aprovação.
 
 Com a proteção da `main` disponível, torne obrigatórios os checks do CI e da "Política de integração" ([núcleo 05](05-git-github-e-ci.md#proteção-da-main)).
 

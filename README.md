@@ -160,6 +160,14 @@ Todas as skills vêm das duas fontes. Cada papel carrega só as suas, e a refer�
 
 **Comandos do Addy** (com o prefixo `/agent-skills:`): `spec`, `plan`, `build` (uma tarefa por vez, nunca `build auto`), `test`, `review`, `constraints`, `code-simplify`, `ship`, `a11y` e `webperf`. A `security-audit` não tem comando: a Lead a pede em linguagem natural, com o escopo que você aprovou.
 
+### Como saber que as skills foram usadas
+
+Cada sessão carrega a skill pela ferramenta Skill, com o nome completo (`agent-skills:<nome>`), antes de usá-la. O hook `registrar-skill.mjs` (`PostToolUse`) anota cada carga e cada persona chamada, com a branch e a sessão ([decisão 033](decisoes/033-skills-carregadas-de-fato.md)).
+
+- **No PR:** a seção "Skills usadas" mostra cada skill e persona exigida, o motivo e quando ela foi carregada. É a saída de `node processo/scripts/skills-carregadas.mjs --pr N`, não uma lista escrita de memória.
+- **O que o PR exige:** as skills fixas do papel (a linha "Carregue sempre:" do harness), as dos cenários que o PR declara e as personas da trilha.
+- **Sem o registro, o merge não passa:** o `guardar-integracao.mjs` bloqueia e lista o que falta.
+
 ## Quem aprova o quê
 
 ![A Lead integra sozinha todo PR sem impacto, mesmo fora do plano: não muda o combinado, não toca área sensível, volta com git revert, não publica, com CI verde e revisão feita. Precisa da sua aprovação o que muda o escopo, toca área sensível, não se desfaz, publica, custa dinheiro, aceita risco ou muda as regras.](imagens/aprovacao.svg)
@@ -170,7 +178,7 @@ A regra vale sempre, em três camadas ([decisão 027](decisoes/027-politica-de-i
 
 1. **`processo/aprovacoes.json`** traduz as áreas sensíveis em caminhos do projeto.
 2. **O check "Política de integração"** roda no CI de todo PR, a partir da base do PR.
-3. **Os hooks do Claude Code:** `registrar-aprovacao.mjs` (`UserPromptSubmit`) registra o `aprovo #N` que você escreve, e `guardar-integracao.mjs` (`PreToolUse`) só deixa passar `gh pr merge N --merge --match-head-commit <SHA>` quando a política aceita o PR.
+3. **Os hooks do Claude Code:** `registrar-aprovacao.mjs` (`UserPromptSubmit`) registra o `aprovo #N` que você escreve, `registrar-skill.mjs` (`PostToolUse`) registra as skills carregadas, e `guardar-integracao.mjs` (`PreToolUse`) só deixa passar `gh pr merge N --merge --match-head-commit <SHA>` quando a política aceita o PR e o registro mostra as skills exigidas.
 
 [Portões de aprovação](nucleo/01-fluxo-de-ponta-a-ponta.md#portões-de-aprovação)
 

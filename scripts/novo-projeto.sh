@@ -50,6 +50,8 @@ copias=(
   "modelos/hooks/registro.mjs|processo/hooks/registro.mjs"
   "modelos/hooks/registrar-aprovacao.mjs|processo/hooks/registrar-aprovacao.mjs"
   "modelos/hooks/guardar-integracao.mjs|processo/hooks/guardar-integracao.mjs"
+  "modelos/hooks/registrar-skill.mjs|processo/hooks/registrar-skill.mjs"
+  "modelos/skills-carregadas.mjs|processo/scripts/skills-carregadas.mjs"
   "modelos/ci-politica.yml|.github/workflows/politica.yml"
 )
 gerados=("processo/DESENVOLVIMENTO.md" "processo/telas")
@@ -147,6 +149,10 @@ Uma decisão é da pessoa quando aciona pelo menos um gatilho. Ela muda **o que*
 **Como a regra é garantida:** \`processo/aprovacoes.json\` lista os caminhos das áreas sensíveis deste projeto e diz se o merge publica (\`merge_publica\`). O check "Política de integração" do CI e os hooks de \`.claude/settings.json\` fazem valer essa política. Ajuste os caminhos à stack no primeiro PR depois da spec; mudar a política é decisão da pessoa.
 
 **O que vale como aprovação:** para um PR, a pessoa escreve \`aprovo #N\` na sessão da Lead, e o hook registra a aprovação no commit atual do PR. Para o resto (plano, spec, publicação fora do merge), vale a mensagem dela na sessão da Lead ou o portão do Orca resolvido com a resposta dela, sempre inequívoca. Comentário, rótulo ou review no GitHub não valem sozinhos, porque os agentes usam a mesma conta. A Lead registra a aprovação na issue ou no PR, com a data e o que ela cobre.
+
+## Skills
+
+Cada sessão carrega pela ferramenta Skill, com o nome completo (\`agent-skills:<nome>\`), cada skill que o seu harness cita, antes do passo que a usa, nunca de memória (decisão 033 do método). O hook \`processo/hooks/registrar-skill.mjs\` registra cada carga e cada persona chamada. O PR declara \`Papel:\` e \`Cenários:\`, e a seção "Skills usadas" dele é a saída de \`node processo/scripts/skills-carregadas.mjs --pr N\`. Sem as skills e as personas que a política exige, o merge não passa.
 
 ## Integração direta
 

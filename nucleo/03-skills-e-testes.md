@@ -2,6 +2,29 @@
 
 Escolha a [trilha por impacto](01-fluxo-de-ponta-a-ponta.md#impacto-da-tarefa) antes de escolher as skills e o alcance da verificação. As práticas vêm do [Agent Skills](https://github.com/addyosmani/agent-skills/tree/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74) e, na auditoria completa, da [`security-audit` da Cloudflare](https://github.com/cloudflare/security-audit-skill/tree/c1c8a8c1471069fb0e188eeaff69b8e8db6564a8) ([decisão 023](../decisoes/023-addy-e-cloudflare-como-fontes.md)). Este arquivo diz quando cada uma entra, quem decide e que evidência fica. O passo a passo está nas skills.
 
+## Como carregar uma skill
+
+Uma skill só vale quando é carregada. Citar o nome no harness não basta: o agente pode aplicar de memória o que lembra dela, e ninguém confere. Por isso, toda sessão carrega cada skill que o seu harness cita pela ferramenta Skill, com o nome completo (`agent-skills:<nome>`), antes do passo que a usa, nunca de memória ([decisão 033](../decisoes/033-skills-carregadas-de-fato.md)). Os comandos do Addy fazem o mesmo: `/agent-skills:build` manda carregar `agent-skills:incremental-implementation` e `agent-skills:test-driven-development`.
+
+**O que cada PR exige:**
+
+- **As skills fixas do papel.** Cada harness tem uma linha **Carregue sempre:**.
+- **As skills dos cenários.** O PR declara `Papel:` e, no trabalho da Builder e da Lead, `Cenários:`, com os nomes do mapa de cenários do harness da Builder. Cada cenário exige as skills da sua linha.
+- **As personas da trilha.** São as da tabela [Quanto verificar](01-fluxo-de-ponta-a-ponta.md#quanto-verificar):
+  - no Básico, nenhuma;
+  - no Padrão, `code-reviewer`, e também `test-engineer` acima do corte de 2 arquivos e 50 linhas;
+  - no Profundo, as duas e `security-auditor`.
+  A Lead cita o PR (`#N`) no pedido de cada persona.
+- **As skills da Lead,** que ela carrega na sessão que integra.
+
+**Como o registro é feito e conferido:**
+
+- **Registro.** O hook `processo/hooks/registrar-skill.mjs` anota cada carga da ferramenta Skill, cada persona chamada e cada comando `/agent-skills:<nome>` que a pessoa digita. Cada anotação leva a branch e a sessão e vai para `registro-de-skills.jsonl`, no diretório comum do Git. Quem escreve é o Claude Code, não o agente, e o guarda impede que uma sessão escreva nesse arquivo.
+- **Relatório.** A seção "Skills usadas" do PR é a saída de `node processo/scripts/skills-carregadas.mjs --pr N`, não a lista de memória da sessão.
+- **Bloqueio.** No `gh pr merge`, o `guardar-integracao.mjs` compara o que o PR exige com o registro e bloqueia o merge, com a lista do que falta.
+
+**O limite:** o registro prova que a skill foi carregada, não que foi seguida. Quem julga se ela foi seguida são as personas e os testes.
+
 ## Revisão de segurança
 
 São duas fontes com papéis separados. `security-and-hardening` e a persona `security-auditor`, do Addy, cuidam do mapa de riscos e da revisão do dia a dia. A `security-audit` da Cloudflare faz a auditoria completa do repositório: reconhecimento, busca guiada por cobertura, validação adversária de cada candidato e relatório com os vereditos `confirmed`, `needs_validation` e `rejected`. O mapa de riscos sai do guia do Architect, que a Lead aplica. A revisão de cada PR é da persona `security-auditor`, chamada pela Lead. A auditoria completa roda numa sessão que a Lead abre com a skill da Cloudflare.
