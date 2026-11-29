@@ -2,6 +2,13 @@
 
 Segue [versionamento semântico](https://semver.org/lang/pt-BR/): **maior** quando a estrutura ou uma regra do núcleo muda de forma incompatível, **menor** quando entra conteúdo novo (cenário, lição, modelo), **correção** para ajustes de texto. Cada versão grande ou média ganha uma tag Git (`v2.0.0`).
 
+## 18.0.1 (2026-11-28)
+
+Correção na atualização do plugin.
+
+- **O problema:** o `/plugin update metodo@metodo-de-desenvolvimento` traz a versão nova, mas não instala as dependências. Reinstalar o `metodo` também não resolve. Isso foi testado no Claude Code 2.1.332, ao atualizar do plugin antigo para a 18.0.0: o `metodo` ficou sem carregar até o `agent-skills` e a `security-audit` serem instalados à mão.
+- **A correção:** o README passa a ensinar os dois `/plugin install` na atualização, e a [decisão 030](decisoes/030-metodo-como-plugin.md) registra esse comportamento.
+
 ## 18.0.0 (2026-11-28)
 
 O método é um plugin do Claude Code ([decisão 030](decisoes/030-metodo-como-plugin.md), [plano](planos/2026-11-28-metodo-como-plugin.md)). A versão maior sobe porque muda a forma de instalar e de consultar o método.
