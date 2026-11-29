@@ -150,18 +150,30 @@ A Lead pode integrar sem pedir nova validação da pessoa quando o PR atende aos
 2. **Evidência.** As verificações esperadas da trilha passaram. O PR aponta o commit, o resultado e as evidências. Revisões exigidas pelo projeto ou pela trilha cobrem o mesmo estado da mudança.
 3. **Estado do PR.** O PR está aberto, fora de rascunho, sem conflito e com as regras da branch atendidas. O CI esperado está presente e verde para o commit atual. Check ausente, pendente ou falho precisa ser resolvido.
 4. **Achados.** Os Critical e Required estão resolvidos. Evidência indispensável em falta bloqueia o merge. Optional e Nit podem virar pendências registradas.
-5. **Autorização.** A pessoa aprova o que vai ser integrado, como na Definição de Pronto do Addy. Como no `/agent-skills:build auto`, a **aprovação do plano** (uma resposta inequívoca, não "parece bom") cobre a integração das tarefas dele quando a evidência está completa. Sem plano, a issue de um passo que a pessoa aprovou faz esse papel, e no Básico basta o pedido explícito dela. Registre a resposta na issue ou no PR. A Lead confere os [gatilhos](#portões-de-aprovação). Ela para e leva à pessoa uma falha sem correção óbvia ou uma ambiguidade que a spec não resolve, e pede autorização própria quando a tarefa toca uma das [áreas sensíveis](#áreas-sensíveis) ou faz algo que `git revert` não desfaz. Só vale a aprovação que chega pelo canal descrito em [O que vale como aprovação](#o-que-vale-como-aprovação).
+5. **Autorização.** Sem impacto, a Lead autoriza sozinha ([Sem impacto](#sem-impacto-a-lead-integra-sozinha), [decisão 032](../decisoes/032-lead-integra-sem-impacto.md)). Com gatilho, vale a aprovação da pessoa: a do plano (uma resposta inequívoca, não "parece bom") cobre a integração das tarefas dele quando a evidência está completa, como no `/agent-skills:build auto`; sem plano, a issue que ela aprovou ou, no Básico, o pedido explícito dela. A Lead pede autorização própria, o `aprovo #N`, quando a tarefa toca uma das [áreas sensíveis](#áreas-sensíveis), faz algo que `git revert` não desfaz ou o merge publica. Ela para e leva à pessoa uma falha sem correção óbvia ou uma ambiguidade que a spec não resolve. Registre a autorização na issue ou no PR. Só vale a aprovação que chega pelo canal descrito em [O que vale como aprovação](#o-que-vale-como-aprovação).
 
 | Trilha | Quando integrar direto | Exemplos |
 |---|---|---|
-| **Básico** | Escopo aprovado, alteração reversível, verificação focada da Lead e todos os critérios comuns. | Correção de texto, ajuste visual local ou documentação interna. |
-| **Padrão** | Escopo aprovado e reversível, testes proporcionais e revisão independente de uma persona ou de outra sessão. | Correção que restaura comportamento combinado, refatoração interna protegida por testes ou campo opcional compatível dentro do contrato aprovado. |
+| **Básico** | Escopo aprovado ou sem impacto, alteração reversível, verificação focada da Lead e todos os critérios comuns. | Correção de texto, ajuste visual local ou documentação interna. |
+| **Padrão** | Escopo aprovado ou sem impacto, reversível, testes proporcionais e revisão independente de uma persona ou de outra sessão. | Correção que restaura comportamento combinado, refatoração interna protegida por testes ou campo opcional compatível dentro do contrato aprovado. |
 | **Profundo** | Verificação independente especializada, contenção ou recuperação prevista e autorização explícita para integrar a mudança com os efeitos identificados. A aprovação do plano não basta: o ponto de risco tem autorização própria. | Correção de permissão em PR cujo escopo, controles e integração a pessoa já autorizou. |
+
+### Sem impacto: a Lead integra sozinha
+
+A Lead integra sem pedir aprovação todo PR sem impacto, mesmo quando a tarefa nasceu dela: um bug que ela achou, uma refatoração que o `code-reviewer` pediu, um teste que faltava. Um PR não tem impacto quando tudo isto vale:
+
+1. **Não aciona nenhum dos gatilhos** dos [portões](#portões-de-aprovação). Em especial, não muda o que será construído: corrige um bug para o comportamento combinado, refatora, testa, documenta, troca uma dependência gratuita e comum, faz um ajuste pequeno numa tela aprovada, acrescenta ao contrato sem quebrar, ou constrói uma tarefa do plano aprovado.
+2. **Não toca nenhuma área sensível**, então a trilha é Básico ou Padrão, e o check "Política de integração" confirma.
+3. **Volta com `git revert`.**
+4. **O merge não publica** em produção.
+5. **Cumpre os critérios comuns acima:** aceite, CI verde e a revisão da trilha no SHA verificado.
+
+A Lead registra cada integração no PR e no resumo por marco, e a pessoa pode reverter qualquer uma. O que muda o que será construído (funcionalidade nova, critério de aceite novo, mudança de prioridade) continua pedindo a aprovação da pessoa antes, no plano ou na issue. Na dúvida, a Lead sobe para a pessoa.
 
 ### Resultado da verificação
 
 - **Bloqueada:** falta critério técnico, o PR mudou ou há achado bloqueante. Corrija e reavalie.
-- **Aguarda aprovação:** os critérios técnicos foram atendidos e falta autorização para a ação ou confirmação de que uma autorização se aplica. A Lead apresenta impacto e evidência à pessoa.
+- **Aguarda aprovação:** os critérios técnicos foram atendidos, o PR tem impacto e falta autorização para a ação ou confirmação de que uma autorização se aplica. A Lead apresenta impacto e evidência à pessoa.
 - **Integração direta:** critérios cumpridos e autorizações resolvidas. A Lead integra o commit verificado, confere a `main` e registra no PR e no resumo por marco.
 
 Ao mudar o commit ou a base, confirme de novo as verificações e revisões afetadas. Se mudar escopo, risco ou efeito da ação, reclassifique e confira a autorização. Deploy automático exige autorização de publicação antes do merge, inclusive no Básico. Para o repositório do próprio método, a aprovação da pessoa por PR segue a regra do `CLAUDE.md`.

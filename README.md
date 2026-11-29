@@ -1,10 +1,26 @@
 # AI Development
 
-**Um método de desenvolvimento para o Claude Code, distribuído como plugin.** Você diz o que quer. A Lead organiza o trabalho, os agentes constroem em tarefas pequenas, com teste primeiro e um PR por tarefa, e você aprova só o que tem impacto grande.
+**Um método de desenvolvimento para o Claude Code, distribuído como plugin.** Você diz o que quer. A Lead organiza o trabalho, os agentes constroem em tarefas pequenas, com teste primeiro e um PR por tarefa, e você aprova só o que tem impacto.
 
 O plugin `metodo` prepara o projeto, abre a Lead e instala as duas únicas fontes de skills do método, nas versões que ele fixa: o [Agent Skills](https://github.com/addyosmani/agent-skills), do Addy Osmani, e a [`security-audit`](https://github.com/cloudflare/security-audit-skill), da Cloudflare ([decisão 023](decisoes/023-addy-e-cloudflare-como-fontes.md)). Tudo roda no Claude Code ([decisão 024](decisoes/024-so-claude-code.md)).
 
-[Instalar](#adotar-em-um-projeto-novo) · [Como funciona](#como-funciona) · [Quem faz o quê](#quem-faz-o-quê) · [Skills usadas](#skills-usadas) · [Quem aprova o quê](#quem-aprova-o-quê)
+[Como usar](#como-usar) · [Instalar](#adotar-em-um-projeto-novo) · [Como funciona](#como-funciona) · [Quem faz o quê](#quem-faz-o-quê) · [Skills usadas](#skills-usadas) · [Quem aprova o quê](#quem-aprova-o-quê)
+
+## Como usar
+
+Você conversa só com a **Lead**, na sessão principal do Claude Code. Ela abre e fecha as outras sessões (Designer e Builders) e chama as revisões. Com o [Orca](https://github.com/stablyai/orca), faz isso sozinha; sem ele, pede que você abra a sessão e cole o [prompt da Builder](modelos/prompt-builder.md).
+
+| Passo | O que você faz | O que a Lead faz |
+|---|---|---|
+| 1. Preparar | Instala o plugin ([abaixo](#1-instale-o-plugin)) e, no repositório Git do produto, roda `/metodo:novo-projeto .` uma vez | — |
+| 2. Pedir | Roda `/metodo:lead` e conta o que quer, para quem e por quê | Faz uma pergunta por vez até fechar os requisitos e os critérios de aceite, que você aprova |
+| 3. Desenhar | Manda referências (sites, apps, marcas) e aprova a identidade e as telas | Abre o Designer, que desenha no Penpot e registra o aprovado em `processo/telas/` |
+| 4. Planejar | Responde "aprovo o plano" | Divide em tarefas pequenas, uma issue cada, em `tasks/plan.md` |
+| 5. Construir | Nada: acompanha pelo resumo por marco e pode pedir para reverter qualquer item | Abre uma Builder por issue, revisa com as personas e integra sozinha cada PR sem impacto |
+| 6. Liberar | Escreve `aprovo #N` quando a Lead pedir | Para e pede quando o PR toca área sensível, não se desfaz ou publica |
+| 7. Publicar | Autoriza a publicação | Na primeira vez, propõe a auditoria de segurança; depois de publicar, confere o resultado |
+
+Exemplo de pedido: `/metodo:lead quero um site de agendamento para a minha barbearia, com login dos clientes`. Um ajuste pequeno segue o mesmo caminho, mais curto: a Lead faz sozinha, mostra o antes e o depois e integra.
 
 ## Adotar em um projeto novo
 
@@ -32,14 +48,7 @@ O `metodo` declara as duas fontes como dependências, então a instalação traz
 
 Os SHAs ficam em [`fontes.json`](fontes.json) e no [marketplace](.claude-plugin/marketplace.json). Toda segunda-feira, a rotina `atualizar-fontes` abre um PR quando o Addy ou a Cloudflare mudam. Se você já tinha o Agent Skills pelo marketplace do Addy, desinstale-o (`/plugin uninstall agent-skills@addy-agent-skills`) para não ter dois plugins `agent-skills`.
 
-### 2. Prepare o projeto e abra a Lead
-
-Numa sessão do Claude Code dentro do repositório Git do produto:
-
-```text
-/metodo:novo-projeto .
-/metodo:lead quero construir ...
-```
+### 2. As skills do plugin e o que o gerador cria
 
 | Skill do plugin | Quem chama | O que faz |
 |---|---|---|
@@ -153,7 +162,9 @@ Todas as skills vêm das duas fontes. Cada papel carrega só as suas, e a refer�
 
 ## Quem aprova o quê
 
-![A Lead integra sozinha a tarefa do plano aprovado, com CI verde, revisão feita, nada sensível e reversível. Precisa do seu aprovo #N o que muda o escopo, toca área sensível, não se desfaz, publica, custa dinheiro, aceita risco ou muda as regras.](imagens/aprovacao.svg)
+![A Lead integra sozinha todo PR sem impacto, mesmo fora do plano: não muda o combinado, não toca área sensível, volta com git revert, não publica, com CI verde e revisão feita. Precisa da sua aprovação o que muda o escopo, toca área sensível, não se desfaz, publica, custa dinheiro, aceita risco ou muda as regras.](imagens/aprovacao.svg)
+
+**A Lead integra sozinha todo PR sem impacto**, mesmo quando a tarefa nasceu dela e não está no plano: uma correção de bug, uma refatoração, um teste, a documentação ou uma tarefa do plano aprovado. Ela lista essas integrações no resumo por marco, e você pode reverter qualquer uma. Funcionalidade nova ou critério novo pede a sua aprovação no plano ou na issue. Área sensível, o que não se desfaz e o merge que publica pedem o `aprovo #N` ([decisão 032](decisoes/032-lead-integra-sem-impacto.md)).
 
 A regra vale sempre, em três camadas ([decisão 027](decisoes/027-politica-de-integracao.md)):
 

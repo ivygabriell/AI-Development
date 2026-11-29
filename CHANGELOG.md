@@ -2,6 +2,27 @@
 
 Segue [versionamento semântico](https://semver.org/lang/pt-BR/): **maior** quando a estrutura ou uma regra do núcleo muda de forma incompatível, **menor** quando entra conteúdo novo (cenário, lição, modelo), **correção** para ajustes de texto. Cada versão grande ou média ganha uma tag Git (`v2.0.0`).
 
+## 19.0.0 (2026-11-28)
+
+A Lead ganha autonomia para integrar sozinha o que não tem impacto ([decisão 032](decisoes/032-lead-integra-sem-impacto.md)), e o README passa a explicar o uso passo a passo. [Plano](planos/2026-11-28-lead-integra-sem-impacto.md)
+
+- **Sem impacto, a Lead integra sozinha.** O núcleo 01 ganha a seção "Sem impacto: a Lead integra sozinha". Um PR sem impacto pode entrar mesmo fora do plano, quando a tarefa nasceu da Lead. Sem impacto quer dizer:
+  - nenhum gatilho, e em especial não muda o que será construído;
+  - nenhuma área sensível;
+  - volta com `git revert`;
+  - o merge não publica;
+  - os critérios comuns atendidos.
+- **A Lead registra tudo no resumo por marco.** Funcionalidade ou critério novo continua pedindo a aprovação do plano ou da issue. Área sensível, o que não se desfaz e o merge que publica continuam pedindo o `aprovo #N`.
+- **Arquivos alinhados à regra:**
+  - o critério de autorização da integração direta;
+  - o harness da Lead, que ganha uma desculpa nova na tabela;
+  - o `DESENVOLVIMENTO.md` gerado;
+  - a Definição de Pronto no núcleo 03;
+  - a tabela "Quando uma skill do Addy diz outra coisa", que registra a divergência com a aprovação humana da `definition-of-done`;
+  - a figura de aprovação.
+- **README:** a seção "Como usar" mostra, em sete passos, o que você faz e o que a Lead faz, do pedido à publicação, com um exemplo.
+- **Versão maior:** muda uma regra do núcleo (quem autoriza a integração). O check "Política de integração" e os hooks não mudam, porque já deixavam passar Básico e Padrão sem área sensível.
+
 ## 18.0.1 (2026-11-28)
 
 Correção na atualização do plugin.

@@ -135,7 +135,7 @@ const readme = ler('README.md');
     for (const termo of termos) checar(`${cam}: mostra "${termo}"`, t.includes(termo));
   }
   const linhasReadme = readme.split('\n').length;
-  checar('README: enxuto, com até 200 linhas', linhasReadme <= 200, `${linhasReadme} linhas`);
+  checar('README: enxuto, com até 230 linhas', linhasReadme <= 230, `${linhasReadme} linhas`);
   for (const sec of ['## Como funciona', '## Quanto cuidado cada tarefa recebe', '## Quem faz o quê', '## Quem aprova o quê'])
     checar(`README: seção "${sec.slice(3)}"`, readme.includes(sec));
   checar('README: sem diagramas Mermaid (as imagens os substituem)', !readme.includes('```mermaid'));
@@ -1069,6 +1069,33 @@ checar('030: a Builder constrói uma issue por sessão; a Lead abre a próxima',
     checar(`18.0.1: o README ensina a atualizar com ${c}`, atualizarReadme.includes(c));
   checar('18.0.1: a decisão 030 diz que o update não instala as dependências', t('decisoes/030-metodo-como-plugin.md').includes('não instala as dependências'));
   checar('030: decisão 029 sem a frase incompleta', !t('decisoes/029-alinhamento-dos-agentes.md').includes('e um subagente pode;'));
+}
+
+// 19.0.0 (decisão 032): a Lead integra sozinha o que não tem impacto; o README explica o uso passo a passo
+{
+  const t = (c) => (existsSync(join(RAIZ, c)) ? ler(c) : '');
+  const fl = t('nucleo/01-fluxo-de-ponta-a-ponta.md');
+  const semImpacto = (fl.split('### Sem impacto: a Lead integra sozinha')[1] || '').split('\n### ')[0];
+  checar('032: o núcleo 01 define "sem impacto"', semImpacto.length > 0);
+  for (const termo of ['nenhum dos gatilhos', 'área sensível', '`git revert`', 'não publica', 'nasceu dela', 'resumo por marco', 'muda o que será construído'])
+    checar(`032: "sem impacto" cobre ${termo}`, semImpacto.includes(termo));
+  const crit5 = (fl.split('5. **Autorização.**')[1] || '').split('\n')[0];
+  checar('032: o critério de autorização manda a Lead autorizar sozinha o que não tem impacto', crit5.includes('Sem impacto') && crit5.includes('#sem-impacto-a-lead-integra-sozinha'));
+  const lead = t('modelos/agentes/lead.md');
+  checar('032: a Lead integra sozinha o que não tem impacto, mesmo fora do plano', lead.includes('sem impacto') && lead.includes('mesmo fora do plano') && !lead.includes('Isso vale para o que está fora do plano aprovado'));
+  checar('032: a tabela de desculpas da Lead cobre pedir aprovação do que não tem impacto', /\| "[^"]*sem impacto[^"]*" \|/.test(lead));
+  checar('032: o DESENVOLVIMENTO.md gerado diz que a Lead integra sozinha o que não tem impacto', t('scripts/novo-projeto.sh').includes('sem impacto') && t('scripts/novo-projeto.sh').includes('integra sozinha'));
+  const prec = (t('modelos/CLAUDE-projeto.md').split('## Quando uma skill do Addy diz outra coisa')[1] || '').split('\n## ')[0];
+  checar('032: a tabela do CLAUDE.md do projeto resolve a aprovação humana da Definição de Pronto', /definition-of-done[^\n]*\|[^\n]*sem impacto/.test(prec));
+  checar('032: a Definição de Pronto do núcleo 03 delega à Lead o que não tem impacto', /Definição de Pronto pede[^\n]*sem impacto/.test(t('nucleo/03-skills-e-testes.md')));
+  const ap = t('imagens/aprovacao.svg').replace(/<[^>]+>/g, ' ');
+  checar('032: a figura de aprovação mostra que a Lead integra o que não tem impacto, mesmo fora do plano', ap.includes('sem impacto') && ap.includes('mesmo fora do plano') && !ap.includes('plano que você aprovou,'));
+  checar('032: decisão registrada', existsSync(join(RAIZ, 'decisoes/032-lead-integra-sem-impacto.md')));
+  // README: como usar, passo a passo
+  const uso = (readme.split('## Como usar')[1] || '').split('\n## ')[0];
+  checar('README: seção "Como usar" antes da instalação detalhada', uso.length > 0 && readme.indexOf('## Como usar') < readme.indexOf('## Adotar em um projeto novo'));
+  for (const termo of ['/metodo:novo-projeto', '/metodo:lead', 'aprovo o plano', 'aprovo #N', 'resumo por marco', 'O que você faz', 'O que a Lead faz'])
+    checar(`README: "Como usar" mostra ${termo}`, uso.includes(termo));
 }
 
 // Resultado
