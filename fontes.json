@@ -2,8 +2,8 @@
   "agent-skills": {
     "repo": "addyosmani/agent-skills",
     "ramo": "main",
-    "sha": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
-    "versao": "0.6.18"
+    "sha": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+    "versao": "0.6.19"
   },
   "security-audit": {
     "repo": "cloudflare/security-audit-skill",

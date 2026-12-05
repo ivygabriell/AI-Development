@@ -78,6 +78,8 @@ for (const rel of arquivosAtivos()) {
       }
       return `${inicio}${m.para}${resto}`;
     });
+    // O SHA curto e a versão entre parênteses (a tabela de plugins do README); sem versão nova, a antiga sai
+    texto = texto.replace(new RegExp(`\`${m.de.slice(0, 7)}\`( \\([^)\\n]*\\))?`, 'g'), () => `\`${m.para.slice(0, 7)}\`${m.versao ? ` (${m.versao})` : ''}`);
   }
   if (texto !== antes) writeFileSync(caminho, texto);
 }

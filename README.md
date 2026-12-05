@@ -43,7 +43,7 @@ O `metodo` declara as duas fontes como dependências, então a instalação traz
 | Plugin | Repositório | Versão fixada | O que traz |
 |---|---|---|---|
 | `metodo` | [ivygabriell/AI-Development](https://github.com/ivygabriell/AI-Development) | a do [VERSION](VERSION) | As skills do método e a cópia do núcleo, dos modelos e do gerador |
-| `agent-skills` | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | `e997ac5` (0.6.18) | 26 skills, 5 personas e os comandos `/agent-skills:*` |
+| `agent-skills` | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | `57d90c8` (0.6.19) | 26 skills, 5 personas e os comandos `/agent-skills:*` |
 | `security-audit` | [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | `c1c8a8c` | A skill `security-audit`, da auditoria completa de segurança |
 
 Os SHAs ficam em [`fontes.json`](fontes.json) e no [marketplace](.claude-plugin/marketplace.json). Toda segunda-feira, a rotina `atualizar-fontes` abre um PR quando o Addy ou a Cloudflare mudam. Se você já tinha o Agent Skills pelo marketplace do Addy, desinstale-o (`/plugin uninstall agent-skills@addy-agent-skills`) para não ter dois plugins `agent-skills`.
@@ -148,7 +148,7 @@ Todas as skills vêm das duas fontes. Cada papel carrega só as suas, e a refer�
 | Entregar | `documentation-and-adrs` | Lead, Architect e Builder |
 | Auditar | `security-audit` (Cloudflare) | Sessão Auditoria, na Fase 7 |
 
-**Personas de revisão**, que a Lead chama com contexto limpo ([detalhes](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/docs/agents.md)):
+**Personas de revisão**, que a Lead chama com contexto limpo ([detalhes](https://github.com/addyosmani/agent-skills/blob/57d90c8b288b6d87787e6451f24af6e095ef4488/docs/agents.md)):
 
 | Persona | Quando |
 |---|---|
