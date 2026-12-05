@@ -1,12 +1,23 @@
 {
   "name": "metodo",
-  "version": "20.0.0",
+  "version": "20.0.1",
   "description": "AI Development: o método de desenvolvimento para o Claude Code. Prepara o projeto, abre a Lead e instala o Agent Skills e a security-audit nas versões fixadas pelo método.",
   "author": {
     "name": "ivygabriell"
   },
   "homepage": "https://github.com/ivygabriell/AI-Development",
   "repository": "https://github.com/ivygabriell/AI-Development",
-  "keywords": ["metodo", "lead", "builder", "agent-skills", "security-audit", "tdd", "spec"],
-  "dependencies": ["agent-skills", "security-audit"]
+  "keywords": [
+    "metodo",
+    "lead",
+    "builder",
+    "agent-skills",
+    "security-audit",
+    "tdd",
+    "spec"
+  ],
+  "dependencies": [
+    "agent-skills",
+    "security-audit"
+  ]
 }

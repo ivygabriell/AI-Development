@@ -801,6 +801,11 @@ checar('fontes.json: fixa o Agent Skills e a security-audit por SHA completo', [
 const PADRAO_FIXADO = /github\.com\/(addyosmani\/agent-skills|cloudflare\/security-audit-skill)\/(?:blob|tree)\/([0-9a-f]+)/g;
 const fixadosErrados = vivos.flatMap(([n, t]) => [...t.matchAll(PADRAO_FIXADO)].filter(([, repo, sha]) => sha !== Object.values(fontes).find((f) => f.repo === repo)?.sha).map(([m]) => `${n}: ${m}`));
 checar('fontes.json: todo link fixado usa o SHA de fontes.json', fixadosErrados.length === 0, fixadosErrados.slice(0, 4).join('; '));
+// 20.0.1: a tabela de plugins do README mostra o SHA curto e a versão de fontes.json
+for (const [nome, f] of Object.entries(fontes).filter(([, x]) => x?.sha)) {
+  const linha = readme.split('\n').find((l) => l.startsWith(`| \`${nome}\` |`)) || '';
+  checar(`README: a tabela de plugins mostra ${nome} no SHA de fontes.json`, linha.includes(`\`${(f.sha || '').slice(0, 7)}\``) && (!f.versao || linha.includes(`(${f.versao})`) || nome !== 'agent-skills'), linha);
+}
 const wfFontes = existsSync(join(RAIZ, '.github/workflows/atualizar-fontes.yml')) ? ler('.github/workflows/atualizar-fontes.yml') : '';
 checar('atualizar-fontes: roda toda semana e sob demanda, e dispara o verificador no PR', wfFontes.includes('schedule:') && wfFontes.includes('workflow_dispatch:') && wfFontes.includes('scripts/atualizar-fontes.mjs') && wfFontes.includes('gh workflow run') && wfFontes.includes('gh pr create'));
 checar('atualizar-fontes: o verificador aceita workflow_dispatch', ler('.github/workflows/verificar.yml').includes('workflow_dispatch:'));
@@ -839,6 +844,8 @@ checar('atualizar-fontes: o verificador aceita workflow_dispatch', ler('.github/
     checar('atualizar-fontes --aplicar não reescreve o histórico (decisões, planos, CHANGELOG antigo)', decisaoCopia === ler('decisoes/023-addy-e-cloudflare-como-fontes.md'));
     const v = readFileSync(join(copia, 'VERSION'), 'utf8').trim();
     const mktCopia = existsSync(join(copia, '.claude-plugin/marketplace.json')) ? JSON.parse(readFileSync(join(copia, '.claude-plugin/marketplace.json'), 'utf8')) : {};
+    const readmeCopia = readFileSync(join(copia, 'README.md'), 'utf8').split('\n').find((l) => l.startsWith('| `agent-skills` |')) || '';
+    checar('atualizar-fontes --aplicar troca o SHA curto e a versão na tabela do README', readmeCopia.includes('`aaaaaaa` (0.7.0)') && !readmeCopia.includes(velho.slice(0, 7)), readmeCopia);
     checar('atualizar-fontes --aplicar fixa o novo SHA também no marketplace do plugin', (mktCopia.plugins || []).find((p) => p.name === 'agent-skills')?.source?.sha === NOVO_ADDY);
     const plugCopia = existsSync(join(copia, '.claude-plugin/plugin.json')) ? JSON.parse(readFileSync(join(copia, '.claude-plugin/plugin.json'), 'utf8')) : {};
     checar('atualizar-fontes --aplicar sobe a versão do plugin junto com o VERSION', plugCopia.version === readFileSync(join(copia, 'VERSION'), 'utf8').trim(), plugCopia.version);

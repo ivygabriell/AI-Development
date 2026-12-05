@@ -2,6 +2,20 @@
 
 Segue [versionamento semântico](https://semver.org/lang/pt-BR/): **maior** quando a estrutura ou uma regra do núcleo muda de forma incompatível, **menor** quando entra conteúdo novo (cenário, lição, modelo), **correção** para ajustes de texto. Cada versão grande ou média ganha uma tag Git (`v2.0.0`).
 
+## 20.0.1 (2026-12-05)
+
+Fontes de skills atualizadas pela rotina semanal.
+
+- addyosmani/agent-skills: e997ac5 → 57d90c8 (0.6.19).
+- **O que mudou no Addy:** só ajustes de texto e de exemplo, sem skill nova, removida ou renomeada. Por isso os harnesses não mudam. Os principais:
+  - a referência compartilhada `agent-first-clis.md`, citada em cinco skills;
+  - o exemplo de `git worktree add -b` em `git-workflow-and-versioning`;
+  - o tratamento dos erros 4xx em `shipping-and-launch`;
+  - o caso de clone raso na checagem de documentação desatualizada de `documentation-and-adrs`;
+  - o `navigate_page` antes do Lighthouse.
+- **Os 29 links fixados existem no SHA novo.**
+- **Correção na rotina:** `atualizar-fontes.mjs` não trocava o SHA curto e a versão da tabela de plugins do README. Agora troca, e o verificador confere a tabela contra `fontes.json`.
+
 ## 20.0.0 (2026-11-29)
 
 As skills são carregadas de fato, e um registro do Claude Code prova cada carga ([decisão 033](decisoes/033-skills-carregadas-de-fato.md)). [Plano](planos/2026-11-29-skills-de-fato-usadas.md)
