@@ -1,58 +1,60 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="490" viewBox="0 0 960 490" role="img" aria-labelledby="titulo descricao">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="titulo descricao">
 <title id="titulo">Quem aprova o quê</title>
-<desc id="descricao">Duas colunas. A Lead integra sozinha os PRs sem impacto, mesmo fora do plano: não mudam o que foi combinado (bug, refatoração, teste, documentação ou tarefa do plano aprovado); não tocam nenhuma área sensível; voltam com git revert; o merge não publica em produção; têm CI verde e revisão feita. Tudo entra no resumo por marco. Precisa da sua aprovação (no PR, o aprovo #N) quando qualquer um destes vale: muda o que será construído; toca área sensível; não se desfaz com git revert; publica para usuários reais; custa dinheiro ou muita cota; aceita um risco de segurança; muda as regras do método ou dos agentes. O CI e um hook do Claude Code barram o merge sem a aprovação.</desc>
+<desc id="descricao">Duas colunas. Precisa da sua aprovação, com a etiqueta precisa-da-sua-aprovacao e o aprovo #N: segurança (login, permissões, segredos, vulnerabilidade); pagamentos; dados (pessoais, migração, exclusão); contrato da API; publicação em produção; o que não se desfaz com git revert; as regras do método e dos agentes. A Lead integra sozinha, com a etiqueta lead-integra, todo o resto, mesmo fora do plano: bug, refatoração, teste e documentação; CI e infraestrutura; o resto do Profundo, depois do leque completo de personas; sempre com CI verde e a revisão da trilha, e tudo entra no resumo por marco. Todo PR começa com a linha Sua aprovação: precisa ou não precisa. O CI e um hook do Claude Code barram o merge sem a aprovação; comentário ou review no GitHub não vale sozinho.</desc>
 <style>
 .bg{fill:#FFFFFF}.frame{fill:none;stroke:#D0D7DE}
 text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;fill:#1F2328}
-.m{fill:#59636E}.h{font-size:22px;font-weight:700}.b{font-size:16px;font-weight:650}.s{font-size:13.5px}.x{font-size:11px;font-weight:700;letter-spacing:.06em}.n{font-size:14px;font-weight:700;fill:#FFFFFF}
-.card{fill:#F6F8FA;stroke:#D0D7DE}.lead{fill:#EEF1FF;stroke:#5B6BD5}.you{fill:#FFFFFF;stroke:#1F2328}
-.basic{fill:#E8F6EE;stroke:#318458}.std{fill:#E8F1FC;stroke:#326CB0}.deep{fill:#FCECE8;stroke:#B44936}.gate{fill:#FFF4CF;stroke:#93741D}
-.dot{fill:#5B6BD5}.dbasic{fill:#318458}.dgate{fill:#93741D}
-.arrow{stroke:#8C959F;stroke-width:2;fill:none}.ah{fill:#8C959F}
+.m{fill:#59636E}.h{font-size:22px;font-weight:700}.b{font-size:16px;font-weight:650}.s{font-size:13.5px}
+.code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;font-weight:600}
+.basic{fill:#E8F6EE;stroke:#318458}.gate{fill:#FFF4CF;stroke:#93741D}
+.pgate{fill:#B60205}.pbasic{fill:#0E8A16}.ptext{fill:#FFFFFF}
+.dbasic{fill:#318458}.dgate{fill:#93741D}
 @media (prefers-color-scheme: dark){
-.bg{fill:#0D1117}.frame{stroke:#30363D}text{fill:#E6EDF3}.m{fill:#9198A1}.n{fill:#0D1117}
-.card{fill:#161B22;stroke:#30363D}.lead{fill:#1B2045;stroke:#8C9BFF}.you{fill:#0D1117;stroke:#E6EDF3}
-.basic{fill:#0F2A1C;stroke:#3FB96F}.std{fill:#0E2340;stroke:#58A6FF}.deep{fill:#3A1712;stroke:#F07B65}.gate{fill:#332A0A;stroke:#D4A72C}
-.dot{fill:#8C9BFF}.dbasic{fill:#3FB96F}.dgate{fill:#D4A72C}
-.arrow{stroke:#6E7681}.ah{fill:#6E7681}}
+.bg{fill:#0D1117}.frame{stroke:#30363D}text{fill:#E6EDF3}.m{fill:#9198A1}
+.basic{fill:#0F2A1C;stroke:#3FB96F}.gate{fill:#332A0A;stroke:#D4A72C}
+.pgate{fill:#DA3633}.pbasic{fill:#238636}.ptext{fill:#FFFFFF}
+.dbasic{fill:#3FB96F}.dgate{fill:#D4A72C}}
 </style>
-<rect class="bg" width="960" height="490" rx="14"/>
-<rect class="frame" x="0.5" y="0.5" width="959" height="489" rx="14"/>
+<rect class="bg" width="960" height="540" rx="14"/>
+<rect class="frame" x="0.5" y="0.5" width="959" height="539" rx="14"/>
 <text class="h" x="30" y="44">Quem aprova o quê</text>
-<text class="s m" x="30" y="70">A Lead integra sozinha o que não tem impacto e lista no resumo por marco. O resto espera a sua aprovação.</text>
-<rect class="basic" x="30" y="94" width="435" height="340" rx="12" stroke-width="1.5"/>
-<text class="b" x="52" y="132">A Lead integra sozinha</text>
-<text class="s m" x="52" y="156">PRs sem impacto, mesmo fora do plano:</text>
-<circle class="dbasic" cx="58" cy="187.5" r="4"/>
-<text class="s" x="72" y="192">Não muda o que foi combinado: bug, refatoração,</text>
-<text class="s" x="72" y="211">teste, documentação ou tarefa do plano aprovado</text>
-<circle class="dbasic" cx="58" cy="238.5" r="4"/>
-<text class="s" x="72" y="243">Não toca nenhuma área sensível</text>
-<circle class="dbasic" cx="58" cy="270.5" r="4"/>
-<text class="s" x="72" y="275">Volta com git revert</text>
-<circle class="dbasic" cx="58" cy="302.5" r="4"/>
-<text class="s" x="72" y="307">O merge não publica em produção</text>
-<circle class="dbasic" cx="58" cy="334.5" r="4"/>
-<text class="s" x="72" y="339">CI verde e revisão da trilha feita</text>
-<circle class="dbasic" cx="58" cy="366.5" r="4"/>
-<text class="s" x="72" y="371">Entra no resumo por marco, e você pode reverter</text>
-<rect class="gate" x="495" y="94" width="435" height="340" rx="12" stroke-width="1.5"/>
-<text class="b" x="517" y="132">Precisa da sua aprovação</text>
-<text class="s m" x="517" y="156">quando qualquer um destes vale (no PR, aprovo #N):</text>
-<circle class="dgate" cx="523" cy="187.5" r="4"/>
-<text class="s" x="537" y="192">Muda o que será construído</text>
-<circle class="dgate" cx="523" cy="219.5" r="4"/>
-<text class="s" x="537" y="224">Toca área sensível: login, pagamento, dados</text>
-<text class="s" x="537" y="243">pessoais, migração, segredos, CI ou publicação</text>
-<circle class="dgate" cx="523" cy="270.5" r="4"/>
-<text class="s" x="537" y="275">Não se desfaz com git revert</text>
-<circle class="dgate" cx="523" cy="302.5" r="4"/>
-<text class="s" x="537" y="307">Publica para usuários reais</text>
-<circle class="dgate" cx="523" cy="334.5" r="4"/>
-<text class="s" x="537" y="339">Custa dinheiro ou muita cota</text>
-<circle class="dgate" cx="523" cy="366.5" r="4"/>
-<text class="s" x="537" y="371">Aceita um risco de segurança</text>
-<circle class="dgate" cx="523" cy="398.5" r="4"/>
-<text class="s" x="537" y="403">Muda as regras do método ou dos agentes</text>
-<text class="s m" x="30" y="468">O CI e um hook do Claude Code barram o merge sem a sua aprovação. Comentário ou review no GitHub não vale sozinho.</text>
+<text class="s m" x="30" y="70">Você aprova só o que é maior. A Lead integra o resto e lista tudo no resumo por marco.</text>
+<rect class="gate" x="30" y="94" width="435" height="380" rx="12" stroke-width="1.5"/>
+<text class="b" x="52" y="132">Precisa da sua aprovação</text>
+<rect class="pgate" x="52" y="146" width="200" height="24" rx="12"/>
+<text class="code ptext" x="66" y="162">precisa-da-sua-aprovacao</text>
+<text class="s m" x="262" y="163">e você escreve aprovo #N</text>
+<circle class="dgate" cx="58" cy="203.5" r="4"/>
+<text class="s" x="72" y="208">Segurança: login, permissões, segredos, vulnerabilidade</text>
+<circle class="dgate" cx="58" cy="235.5" r="4"/>
+<text class="s" x="72" y="240">Pagamentos e cobrança</text>
+<circle class="dgate" cx="58" cy="267.5" r="4"/>
+<text class="s" x="72" y="272">Dados: pessoais, migração, exclusão</text>
+<circle class="dgate" cx="58" cy="299.5" r="4"/>
+<text class="s" x="72" y="304">Contrato da API</text>
+<circle class="dgate" cx="58" cy="331.5" r="4"/>
+<text class="s" x="72" y="336">Publicação em produção</text>
+<circle class="dgate" cx="58" cy="363.5" r="4"/>
+<text class="s" x="72" y="368">O que não se desfaz com git revert</text>
+<circle class="dgate" cx="58" cy="395.5" r="4"/>
+<text class="s" x="72" y="400">As regras do método e dos agentes</text>
+<text class="s m" x="52" y="446">Funcionalidade nova continua na aprovação do plano.</text>
+<rect class="basic" x="495" y="94" width="435" height="380" rx="12" stroke-width="1.5"/>
+<text class="b" x="517" y="132">A Lead integra sozinha</text>
+<rect class="pbasic" x="517" y="146" width="106" height="24" rx="12"/>
+<text class="code ptext" x="531" y="162">lead-integra</text>
+<text class="s m" x="633" y="163">todo o resto, mesmo fora do plano</text>
+<circle class="dbasic" cx="523" cy="203.5" r="4"/>
+<text class="s" x="537" y="208">Bug, refatoração, teste e documentação</text>
+<circle class="dbasic" cx="523" cy="235.5" r="4"/>
+<text class="s" x="537" y="240">CI e infraestrutura</text>
+<circle class="dbasic" cx="523" cy="267.5" r="4"/>
+<text class="s" x="537" y="272">O resto do Profundo, depois do leque</text>
+<text class="s" x="537" y="291">completo de personas</text>
+<circle class="dbasic" cx="523" cy="318.5" r="4"/>
+<text class="s" x="537" y="323">Sempre com CI verde e a revisão da trilha</text>
+<circle class="dbasic" cx="523" cy="350.5" r="4"/>
+<text class="s" x="537" y="355">Entra no resumo por marco, e você pode reverter</text>
+<text class="s m" x="30" y="504">Todo PR começa com "Sua aprovação: precisa | não precisa". O CI e um hook do Claude Code barram o merge</text>
+<text class="s m" x="30" y="524">sem o aprovo #N. Comentário ou review no GitHub não vale sozinho.</text>
 </svg>

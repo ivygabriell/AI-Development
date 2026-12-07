@@ -1,7 +1,7 @@
 # 032 · A Lead integra sozinha o que não tem impacto
 
 **Data:** 2026-11-28
-**Status:** aceita por pedido explícito da pessoa, sem caso real.
+**Status:** aceita por pedido explícito da pessoa, sem caso real. Ampliada pela [decisão 034](034-aprovacao-so-no-que-e-maior.md): a Lead passa a integrar também o Profundo fora da lista do aprovo, inclusive CI e infraestrutura.
 
 ## Contexto
 

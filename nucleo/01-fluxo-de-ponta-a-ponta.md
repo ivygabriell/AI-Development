@@ -40,7 +40,7 @@ A Lead classifica antes da implementação e registra na issue ou no PR, em uma 
 
 ### Áreas sensíveis
 
-Uma lista só, usada para classificar, para dimensionar a verificação e para saber quando a Lead para e pede autorização. Tocar qualquer uma leva a tarefa ao Profundo.
+Uma lista só, usada para classificar e para dimensionar a verificação. Tocar qualquer uma leva a tarefa ao Profundo. Quem aprova é outra decisão: só [o que pede o aprovo da pessoa](#o-que-pede-o-aprovo-da-pessoa) espera por ela.
 
 1. **Autenticação**, sessão e permissões.
 2. **Pagamentos** e cobrança.
@@ -150,30 +150,43 @@ A Lead pode integrar sem pedir nova validação da pessoa quando o PR atende aos
 2. **Evidência.** As verificações esperadas da trilha passaram. O PR aponta o commit, o resultado e as evidências. Revisões exigidas pelo projeto ou pela trilha cobrem o mesmo estado da mudança.
 3. **Estado do PR.** O PR está aberto, fora de rascunho, sem conflito e com as regras da branch atendidas. O CI esperado está presente e verde para o commit atual. Check ausente, pendente ou falho precisa ser resolvido.
 4. **Achados.** Os Critical e Required estão resolvidos. Evidência indispensável em falta bloqueia o merge. Optional e Nit podem virar pendências registradas.
-5. **Autorização.** Sem impacto, a Lead autoriza sozinha ([Sem impacto](#sem-impacto-a-lead-integra-sozinha), [decisão 032](../decisoes/032-lead-integra-sem-impacto.md)). Com gatilho, vale a aprovação da pessoa: a do plano (uma resposta inequívoca, não "parece bom") cobre a integração das tarefas dele quando a evidência está completa, como no `/agent-skills:build auto`; sem plano, a issue que ela aprovou ou, no Básico, o pedido explícito dela. A Lead pede autorização própria, o `aprovo #N`, quando a tarefa toca uma das [áreas sensíveis](#áreas-sensíveis), faz algo que `git revert` não desfaz ou o merge publica. Ela para e leva à pessoa uma falha sem correção óbvia ou uma ambiguidade que a spec não resolve. Registre a autorização na issue ou no PR. Só vale a aprovação que chega pelo canal descrito em [O que vale como aprovação](#o-que-vale-como-aprovação).
+5. **Autorização.** Só [o que pede o aprovo da pessoa](#o-que-pede-o-aprovo-da-pessoa) espera o `aprovo #N` dela; [o resto a Lead integra sozinha](#o-resto-a-lead-integra-sozinha) ([decisão 034](../decisoes/034-aprovacao-so-no-que-e-maior.md), que restringe a [032](../decisoes/032-lead-integra-sem-impacto.md)). O que muda o que será construído continua pedindo a aprovação do plano ou da issue antes, e ela cobre a integração das tarefas dele quando a evidência está completa, como no `/agent-skills:build auto`. A Lead para e leva à pessoa uma falha sem correção óbvia ou uma ambiguidade que a spec não resolve. Registre a autorização na issue ou no PR. Só vale a aprovação que chega pelo canal descrito em [O que vale como aprovação](#o-que-vale-como-aprovação).
 
 | Trilha | Quando integrar direto | Exemplos |
 |---|---|---|
-| **Básico** | Escopo aprovado ou sem impacto, alteração reversível, verificação focada da Lead e todos os critérios comuns. | Correção de texto, ajuste visual local ou documentação interna. |
-| **Padrão** | Escopo aprovado ou sem impacto, reversível, testes proporcionais e revisão independente de uma persona ou de outra sessão. | Correção que restaura comportamento combinado, refatoração interna protegida por testes ou campo opcional compatível dentro do contrato aprovado. |
-| **Profundo** | Verificação independente especializada, contenção ou recuperação prevista e autorização explícita para integrar a mudança com os efeitos identificados. A aprovação do plano não basta: o ponto de risco tem autorização própria. | Correção de permissão em PR cujo escopo, controles e integração a pessoa já autorizou. |
+| **Básico** | Escopo aprovado ou fora da lista do aprovo, alteração reversível, verificação focada da Lead e todos os critérios comuns. | Correção de texto, ajuste visual local ou documentação interna. |
+| **Padrão** | Escopo aprovado ou fora da lista do aprovo, reversível, testes proporcionais e revisão independente de uma persona ou de outra sessão. | Correção que restaura comportamento combinado, refatoração interna protegida por testes ou campo opcional compatível dentro do contrato aprovado. |
+| **Profundo** | O leque completo de personas, com o `security-auditor`, e contenção ou recuperação prevista. Na [lista do aprovo](#o-que-pede-o-aprovo-da-pessoa), o `aprovo #N` da pessoa para aquele PR, porque a aprovação do plano não basta. Fora dela, a Lead integra. | Mudança no workflow do CI, revisada pelo `security-auditor`, a Lead integra; correção de permissão espera o `aprovo #N`. |
 
-### Sem impacto: a Lead integra sozinha
+### O que pede o aprovo da pessoa
 
-A Lead integra sem pedir aprovação todo PR sem impacto, mesmo quando a tarefa nasceu dela: um bug que ela achou, uma refatoração que o `code-reviewer` pediu, um teste que faltava. Um PR não tem impacto quando tudo isto vale:
+A trilha diz quanto verificar; esta lista diz o que espera a pessoa ([decisão 034](../decisoes/034-aprovacao-so-no-que-e-maior.md)). Só estes PRs esperam o `aprovo #N` dela, em qualquer trilha:
 
-1. **Não aciona nenhum dos gatilhos** dos [portões](#portões-de-aprovação). Em especial, não muda o que será construído: corrige um bug para o comportamento combinado, refatora, testa, documenta, troca uma dependência gratuita e comum, faz um ajuste pequeno numa tela aprovada, acrescenta ao contrato sem quebrar, ou constrói uma tarefa do plano aprovado.
-2. **Não toca nenhuma área sensível**, então a trilha é Básico ou Padrão, e o check "Política de integração" confirma.
-3. **Volta com `git revert`.**
-4. **O merge não publica** em produção.
-5. **Cumpre os critérios comuns acima:** aceite, CI verde e a revisão da trilha no SHA verificado.
+1. **Segurança:** autenticação, sessão e permissões; segredos e configuração de conta; a correção de uma vulnerabilidade ou de um incidente de segurança.
+2. **Pagamentos** e cobrança.
+3. **Dados:** dados pessoais e dados de quem usa; migração, transformação ou exclusão de dados.
+4. **Contrato da API.**
+5. **Publicação em produção:** o merge que publica, o deploy e a mudança num ambiente publicado.
+6. **O que não se desfaz** com `git revert`: apagar dados, reescrever histórico, mudar uma conta.
+7. **As regras do método e dos agentes:** a política, os hooks, o `CLAUDE.md`, os harnesses, o `CONSTRAINTS.md` e o workflow da política. Esta fica sempre, para que um agente não afrouxe o guarda que o vigia.
 
-A Lead registra cada integração no PR e no resumo por marco, e a pessoa pode reverter qualquer uma. O que muda o que será construído (funcionalidade nova, critério de aceite novo, mudança de prioridade) continua pedindo a aprovação da pessoa antes, no plano ou na issue. Na dúvida, a Lead sobe para a pessoa.
+Os itens 1 a 4 e 7 saem do caminho dos arquivos: as áreas de `pedem_aprovacao`, em `processo/aprovacoes.json`. O item 5 sai de `merge_publica`. O que o caminho não mostra a Lead declara: uma vulnerabilidade, dados pessoais num arquivo comum, uma ação que não se desfaz.
+
+**O PR diz se espera a pessoa.** Ele começa com a linha `**Sua aprovação:** precisa` ou `**Sua aprovação:** não precisa`, sempre com o motivo, e leva a etiqueta correspondente: `precisa-da-sua-aprovacao` ou `lead-integra`. O check "Política de integração" fica vermelho quando:
+- falta a linha;
+- a linha diz "não precisa" num PR que toca a lista;
+- a etiqueta não confere com a linha.
+
+### O resto a Lead integra sozinha
+
+Todo PR fora da lista a Lead integra sem pedir aprovação, em qualquer trilha, mesmo fora do plano e mesmo quando a tarefa nasceu dela. Isso vale para um bug que ela achou, uma refatoração que o `code-reviewer` pediu ou um teste que faltava. Vale também para CI e infraestrutura (workflows, Docker, configuração de ambiente) e para o resto do Profundo. Em todos os casos, depois da verificação da trilha: no Profundo, o leque completo de personas, com o `security-auditor`, e a recuperação prevista. A condição é que o PR cumpra os critérios comuns acima (aceite, CI verde e a revisão da trilha no SHA verificado) e volte com `git revert`.
+
+A Lead registra cada integração no PR e no resumo por marco, e a pessoa pode reverter qualquer uma. O que muda o que será construído (funcionalidade nova, critério de aceite novo, mudança de prioridade) continua pedindo a aprovação da pessoa antes, no plano ou na issue. Custo, risco aceito e as outras decisões dos [portões](#portões-de-aprovação) também continuam com ela. Na dúvida, a Lead sobe para a pessoa.
 
 ### Resultado da verificação
 
 - **Bloqueada:** falta critério técnico, o PR mudou ou há achado bloqueante. Corrija e reavalie.
-- **Aguarda aprovação:** os critérios técnicos foram atendidos, o PR tem impacto e falta autorização para a ação ou confirmação de que uma autorização se aplica. A Lead apresenta impacto e evidência à pessoa.
+- **Aguarda aprovação:** os critérios técnicos foram atendidos, o PR está na [lista do aprovo](#o-que-pede-o-aprovo-da-pessoa) e falta autorização para a ação ou confirmação de que uma autorização se aplica. A Lead apresenta impacto e evidência à pessoa.
 - **Integração direta:** critérios cumpridos e autorizações resolvidas. A Lead integra o commit verificado, confere a `main` e registra no PR e no resumo por marco.
 
 Ao mudar o commit ou a base, confirme de novo as verificações e revisões afetadas. Se mudar escopo, risco ou efeito da ação, reclassifique e confira a autorização. Deploy automático exige autorização de publicação antes do merge, inclusive no Básico. Para o repositório do próprio método, a aprovação da pessoa por PR segue a regra do `CLAUDE.md`.
@@ -222,7 +235,7 @@ Sem gatilho, decide a Lead e registra na issue, no PR ou na memória do projeto.
 | Mudança de escopo ou de critério de aceite já aprovado | Aceite curto e passos da tarefa dentro do escopo |
 | Contrato da API que **quebra** quem usa; migração que apaga ou transforma dados | Mudança **aditiva** no contrato (um campo novo opcional) |
 | Serviço ou plano pago, recurso de nuvem, auditoria completa de segurança | Dependência gratuita e comum, refatoração interna, testes, documentação, correção de bug que não muda o comportamento combinado |
-| Aceitar um risco; deixar aberto um achado de segurança Critical ou High; mexer numa área sensível; incidente | Achados Optional e Nit (viram pendências ou ficam a critério de quem construiu) |
+| Aceitar um risco; deixar aberto um achado de segurança Critical ou High; o PR da [lista do aprovo](#o-que-pede-o-aprovo-da-pessoa); incidente | Achados Optional e Nit (viram pendências ou ficam a critério de quem construiu) |
 | Publicar, mudar um ambiente publicado, reverter a produção | Abrir e fechar Builders e fazer as passagens por cota |
 | Apagar dados, sessões ou branches não integradas (depois de ver o que será apagado); reescrever histórico, `push --force`, proteção, segredos, configuração de conta | Spikes e as dúvidas das sessões |
 
@@ -239,7 +252,7 @@ Sem gatilho, decide a Lead e registra na issue, no PR ou na memória do projeto.
 
 A regra não depende só da disciplina das sessões. Três camadas a fazem valer em todo projeto ([decisão 027](../decisoes/027-politica-de-integracao.md)):
 
-1. **A política escrita.** `processo/aprovacoes.json` traduz as [áreas sensíveis](#áreas-sensíveis) em caminhos do projeto (migrações, autenticação, workflows, segredos, a própria política) e diz se o merge publica (`merge_publica`). O script `processo/scripts/politica-de-integracao.mjs` lê o PR e decide: a trilha declarada em "Impacto e motivo:" é coerente com os arquivos tocados? O PR precisa da aprovação da pessoa?
+1. **A política escrita.** `processo/aprovacoes.json` traduz as [áreas sensíveis](#áreas-sensíveis) em caminhos do projeto (migrações, autenticação, workflows, segredos, a própria política) e diz se o merge publica (`merge_publica`). O script `processo/scripts/politica-de-integracao.mjs` lê o PR e decide: a trilha declarada em "Impacto e motivo:" é coerente com os arquivos tocados? O PR precisa da aprovação da pessoa, pela lista `pedem_aprovacao`, pelo `merge_publica` ou pela linha "Sua aprovação:"? A etiqueta confere?
 2. **O CI.** O workflow "Política de integração" roda esse script em todo PR, a partir da base do PR, para que um PR não afrouxe a própria checagem. PR sem trilha, ou que toca área sensível sem declarar Profundo, fica vermelho. O mesmo vale para o PR sem `Papel:` ou com um cenário fora do mapa ([núcleo 03](03-skills-e-testes.md#como-carregar-uma-skill)).
 3. **Os hooks do Claude Code.** O `.claude/settings.json` do projeto liga três hooks, que valem em toda sessão, porque quem os executa é o Claude Code, não o agente.
    - `registrar-aprovacao.mjs` registra a frase `aprovo #N` quando é a pessoa que escreve.
