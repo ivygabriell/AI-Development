@@ -16,8 +16,8 @@ Você conversa só com a **Lead**, na sessão principal do Claude Code. Ela abre
 | 2. Pedir | Roda `/metodo:lead` e conta o que quer, para quem e por quê | Faz uma pergunta por vez até fechar os requisitos e os critérios de aceite, que você aprova |
 | 3. Desenhar | Manda referências (sites, apps, marcas) e aprova a identidade e as telas | Abre o Designer, que desenha no Penpot e registra o aprovado em `processo/telas/` |
 | 4. Planejar | Responde "aprovo o plano" | Divide em tarefas pequenas, uma issue cada, em `tasks/plan.md` |
-| 5. Construir | Nada: acompanha pelo resumo por marco e pode pedir para reverter qualquer item | Abre uma Builder por issue, revisa com as personas e integra sozinha cada PR sem impacto |
-| 6. Liberar | Escreve `aprovo #N` quando a Lead pedir | Para e pede quando o PR toca área sensível, não se desfaz ou publica |
+| 5. Construir | Nada: acompanha pelo resumo por marco e pode pedir para reverter qualquer item | Abre uma Builder por issue, revisa com as personas e integra sozinha cada PR fora da lista do aprovo (etiqueta `lead-integra`) |
+| 6. Liberar | Escreve `aprovo #N` nos PRs com a etiqueta `precisa-da-sua-aprovacao` | Para e pede quando o PR toca segurança, pagamentos, dados, o contrato da API ou as regras, não se desfaz ou publica em produção |
 | 7. Publicar | Autoriza a publicação | Na primeira vez, propõe a auditoria de segurança; depois de publicar, confere o resultado |
 
 Exemplo de pedido: `/metodo:lead quero um site de agendamento para a minha barbearia, com login dos clientes`. Um ajuste pequeno segue o mesmo caminho, mais curto: a Lead faz sozinha, mostra o antes e o depois e integra.
@@ -170,9 +170,13 @@ Cada sessão carrega a skill pela ferramenta Skill, com o nome completo (`agent-
 
 ## Quem aprova o quê
 
-![A Lead integra sozinha todo PR sem impacto, mesmo fora do plano: não muda o combinado, não toca área sensível, volta com git revert, não publica, com CI verde e revisão feita. Precisa da sua aprovação o que muda o escopo, toca área sensível, não se desfaz, publica, custa dinheiro, aceita risco ou muda as regras.](imagens/aprovacao.svg)
+![Quem aprova o quê. Precisa da sua aprovação, com a etiqueta precisa-da-sua-aprovacao: segurança (login, permissões, segredos, vulnerabilidade), pagamentos, dados (pessoais, migração, exclusão), contrato da API, publicação em produção, o que não se desfaz com git revert e as regras do método. A Lead integra sozinha todo o resto, com a etiqueta lead-integra, mesmo fora do plano: bug, refatoração, teste, documentação, CI e infraestrutura e o resto do Profundo, depois da revisão da trilha.](imagens/aprovacao.svg)
 
-**A Lead integra sozinha todo PR sem impacto**, mesmo quando a tarefa nasceu dela e não está no plano: uma correção de bug, uma refatoração, um teste, a documentação ou uma tarefa do plano aprovado. Ela lista essas integrações no resumo por marco, e você pode reverter qualquer uma. Funcionalidade nova ou critério novo pede a sua aprovação no plano ou na issue. Área sensível, o que não se desfaz e o merge que publica pedem o `aprovo #N` ([decisão 032](decisoes/032-lead-integra-sem-impacto.md)).
+**Você aprova só o que é maior** ([decisão 034](decisoes/034-aprovacao-so-no-que-e-maior.md)): segurança (login, permissões, segredos, correção de vulnerabilidade), pagamentos, dados (pessoais, migração, exclusão), contrato da API, publicação em produção, o que não se desfaz com `git revert` e as regras do método. Para esses PRs a Lead pede o `aprovo #N`.
+
+**Todo o resto a Lead integra sozinha,** mesmo quando a tarefa nasceu dela e não está no plano: correção de bug, refatoração, teste, documentação, CI e infraestrutura e o resto da trilha Profundo. Ela integra depois da revisão da trilha, que no Profundo é o leque completo de personas, e lista essas integrações no resumo por marco. Você pode reverter qualquer uma. Funcionalidade nova ou critério novo continua pedindo a sua aprovação no plano ou na issue.
+
+**Como você vê, no GitHub:** todo PR começa com a linha **Sua aprovação: precisa** ou **não precisa**, com o motivo, e leva uma etiqueta. Com `precisa-da-sua-aprovacao`, ele espera por você; com `lead-integra`, a Lead integra. O CI fica vermelho se a linha ou a etiqueta não conferem com a política.
 
 A regra vale sempre, em três camadas ([decisão 027](decisoes/027-politica-de-integracao.md)):
 

@@ -2,6 +2,29 @@
 
 Segue [versionamento semântico](https://semver.org/lang/pt-BR/): **maior** quando a estrutura ou uma regra do núcleo muda de forma incompatível, **menor** quando entra conteúdo novo (cenário, lição, modelo), **correção** para ajustes de texto. Cada versão grande ou média ganha uma tag Git (`v2.0.0`).
 
+## 21.0.0 (2026-12-07)
+
+O `aprovo #N` vale só no que é maior, e cada PR diz no topo e numa etiqueta se espera por você ([decisão 034](decisoes/034-aprovacao-so-no-que-e-maior.md)). [Plano](planos/2026-12-07-aprovacao-so-no-que-e-maior.md)
+
+- **A lista do aprovo:**
+  - segurança (login, permissões, segredos, vulnerabilidade);
+  - pagamentos;
+  - dados (pessoais, migração, exclusão);
+  - contrato da API;
+  - publicação em produção;
+  - o que não se desfaz com `git revert`;
+  - as regras do método.
+- **A Lead integra sozinha o resto,** em qualquer trilha e mesmo fora do plano: CI e infraestrutura e o resto do Profundo, depois do leque completo de personas.
+- **A trilha e a aprovação se separam:** as áreas sensíveis continuam levando ao Profundo, e `processo/aprovacoes.json` ganha `pedem_aprovacao`. A área `publicacao` vira `infraestrutura`, e o workflow da política passa a fazer parte das regras.
+- **No PR:**
+  - a primeira linha é "Sua aprovação: precisa | não precisa", com o motivo;
+  - a etiqueta é `precisa-da-sua-aprovacao` ou `lead-integra`;
+  - o check "Política de integração" recusa a linha que falta e a linha ou a etiqueta que não conferem, e roda também quando a etiqueta muda.
+- **Textos alinhados:**
+  - o núcleo 01 ganha "O que pede o aprovo da pessoa" e "O resto a Lead integra sozinha";
+  - mudam também os núcleos 02 (o ciclo de um bug) e 03 (a Definição de Pronto), o harness da Lead (etiquetas, `gh label create` e uma desculpa nova), o `CLAUDE.md` e o `DESENVOLVIMENTO.md` gerados, o modelo de PR, o README e a figura de aprovação.
+- **Versão maior:** muda quem autoriza a integração.
+
 ## 20.0.1 (2026-12-05)
 
 Fontes de skills atualizadas pela rotina semanal.

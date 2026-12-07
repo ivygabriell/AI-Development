@@ -128,7 +128,7 @@ const readme = ler('README.md');
     'imagens/fluxo.svg': ['Você pede', 'Lead', 'Penpot', 'Plano', 'Builder', 'Revisão', 'Integra', 'Publica', 'Você aprova', 'aprovo #N'],
     'imagens/trilhas.svg': ['Básico', 'Padrão', 'Profundo', 'git revert', 'área sensível'],
     'imagens/equipe.svg': ['Você', 'Lead', 'Designer', 'Builder', 'Auditoria', 'Product', 'Architect', 'Nenhuma sessão abre outra', 'no máximo 4'],
-    'imagens/aprovacao.svg': ['A Lead integra sozinha', 'aprovo #N', 'área sensível', 'git revert', 'GitHub'],
+    'imagens/aprovacao.svg': ['A Lead integra sozinha', 'aprovo #N', 'Segurança', 'Pagamentos', 'Dados', 'Contrato da API', 'Publicação em produção', 'git revert', 'regras', 'CI e infraestrutura', 'precisa-da-sua-aprovacao', 'lead-integra', 'GitHub'],
   };
   for (const [cam, termos] of Object.entries(conteudo)) {
     const t = textoSvg(cam);
@@ -704,7 +704,7 @@ checar('026: lista única de áreas sensíveis no núcleo 01', impacto026.includ
 checar('026: tabela "Quanto verificar" por trilha (sessões, testes, revisão, personas, navegador, auditoria, custo)', impacto026.includes('### Quanto verificar') && ['| Sessões |', '| Testes |', '| Revisão |', '| Personas de domínio |', '| Navegador |', '| Auditoria da Cloudflare |', '| Custo esperado |'].every((t) => impacto026.includes(t)));
 checar('026: o corte do /agent-skills:ship (até 2 arquivos e menos de 50 linhas) reduz o leque no Padrão', impacto026.includes('2 arquivos') && impacto026.includes('50 linhas'));
 checar('026: lista do que não se gasta em cada trilha', impacto026.includes('### O que não se gasta'));
-checar('026: a autorização da integração direta aponta para as áreas sensíveis', ((fluxo.split('## Integração direta')[1] || '').split('## Fase 7')[0]).includes('áreas sensíveis'));
+checar('026/034: a autorização da integração direta aponta para a lista do aprovo', ((fluxo.split('## Integração direta')[1] || '').split('## Fase 7')[0]).includes('#o-que-pede-o-aprovo-da-pessoa'));
 checar('026: o que vale como aprovação da pessoa (e o que não vale)', portoes026.includes('### O que vale como aprovação') && portoes026.includes('mesma conta') && portoes026.includes('parece bom'));
 const rotuloMenor = vivos.filter(([, t]) => /achados? menores|achado crítico ou alto/i.test(t)).map(([n]) => n);
 checar('026: sem os rótulos antigos de achado (menores, crítico ou alto)', rotuloMenor.length === 0, rotuloMenor.join(', '));
@@ -744,8 +744,8 @@ checar('026: VERSION é 14.0.0 ou maior', Number(versao.split('.')[0]) >= 14, ve
     const fakeGh = join(base, 'gh-falso.mjs');
     writeFileSync(fakeGh, "#!/usr/bin/env node\nprocess.stdout.write(process.env.FAKE_PR || '{}');\n");
     chmodSync(fakeGh, 0o755);
-    const prProfundo = JSON.stringify({ number: 12, headRefOid: 'abc1234def5678', headRefName: 'builder/12-migracao', body: 'Impacto e motivo: <!-- x --> Profundo, migração\n\n**Papel:** builder\n\n**Cenários:** Migração de dados', files: [{ path: 'db/migrations/001.sql' }] });
-    const prBasico = JSON.stringify({ number: 13, headRefOid: 'fff0000aaa1111', headRefName: 'docs/guia', body: 'Impacto e motivo: Básico\n\n**Papel:** lead\n\n**Cenários:** Documentação', files: [{ path: 'docs/guia.md' }] });
+    const prProfundo = JSON.stringify({ number: 12, headRefOid: 'abc1234def5678', headRefName: 'builder/12-migracao', body: '**Sua aprovação:** precisa (migração)\n\nImpacto e motivo: <!-- x --> Profundo, migração\n\n**Papel:** builder\n\n**Cenários:** Migração de dados', files: [{ path: 'db/migrations/001.sql' }], labels: [{ name: 'precisa-da-sua-aprovacao' }] });
+    const prBasico = JSON.stringify({ number: 13, headRefOid: 'fff0000aaa1111', headRefName: 'docs/guia', body: '**Sua aprovação:** não precisa (documentação)\n\nImpacto e motivo: Básico\n\n**Papel:** lead\n\n**Cenários:** Documentação', files: [{ path: 'docs/guia.md' }], labels: [{ name: 'lead-integra' }] });
     const hook = (nome, entrada, fake) => spawnSync(process.execPath, [join(proj, 'processo/hooks', nome)], { input: JSON.stringify({ cwd: proj, session_id: 's027', ...entrada }), encoding: 'utf8', env: { ...process.env, POLITICA_GH: fakeGh, FAKE_PR: fake, CLAUDE_PROJECT_DIR: proj } });
     // Decisão 033: as skills e as personas que esses PRs exigem, já registradas, para o teste tratar só da aprovação
     const carregar027 = (skill, sessao) => hook('registrar-skill.mjs', { hook_event_name: 'PostToolUse', session_id: sessao, tool_name: 'Skill', tool_input: { skill: `agent-skills:${skill}` } });
@@ -1089,21 +1089,21 @@ checar('030: a Builder constrói uma issue por sessão; a Lead abre a próxima',
 {
   const t = (c) => (existsSync(join(RAIZ, c)) ? ler(c) : '');
   const fl = t('nucleo/01-fluxo-de-ponta-a-ponta.md');
-  const semImpacto = (fl.split('### Sem impacto: a Lead integra sozinha')[1] || '').split('\n### ')[0];
-  checar('032: o núcleo 01 define "sem impacto"', semImpacto.length > 0);
-  for (const termo of ['nenhum dos gatilhos', 'área sensível', '`git revert`', 'não publica', 'nasceu dela', 'resumo por marco', 'muda o que será construído'])
-    checar(`032: "sem impacto" cobre ${termo}`, semImpacto.includes(termo));
+  const semImpacto = (fl.split('### O resto a Lead integra sozinha')[1] || '').split('\n### ')[0];
+  checar('032/034: o núcleo 01 diz o que a Lead integra sozinha', semImpacto.length > 0);
+  for (const termo of ['mesmo fora do plano', 'nasceu dela', 'resumo por marco', 'muda o que será construído', '`git revert`'])
+    checar(`032/034: "O resto a Lead integra sozinha" cobre ${termo}`, semImpacto.includes(termo));
   const crit5 = (fl.split('5. **Autorização.**')[1] || '').split('\n')[0];
-  checar('032: o critério de autorização manda a Lead autorizar sozinha o que não tem impacto', crit5.includes('Sem impacto') && crit5.includes('#sem-impacto-a-lead-integra-sozinha'));
+  checar('032/034: o critério de autorização aponta a lista do aprovo e o que a Lead integra sozinha', crit5.includes('#o-que-pede-o-aprovo-da-pessoa') && crit5.includes('#o-resto-a-lead-integra-sozinha'));
   const lead = t('modelos/agentes/lead.md');
-  checar('032: a Lead integra sozinha o que não tem impacto, mesmo fora do plano', lead.includes('sem impacto') && lead.includes('mesmo fora do plano') && !lead.includes('Isso vale para o que está fora do plano aprovado'));
-  checar('032: a tabela de desculpas da Lead cobre pedir aprovação do que não tem impacto', /\| "[^"]*sem impacto[^"]*" \|/.test(lead));
-  checar('032: o DESENVOLVIMENTO.md gerado diz que a Lead integra sozinha o que não tem impacto', t('scripts/novo-projeto.sh').includes('sem impacto') && t('scripts/novo-projeto.sh').includes('integra sozinha'));
+  checar('032: a Lead integra sozinha o que não tem impacto, mesmo fora do plano', lead.includes('fora da lista do aprovo') && lead.includes('mesmo fora do plano') && !lead.includes('Isso vale para o que está fora do plano aprovado'));
+  checar('032/034: a tabela de desculpas da Lead cobre pedir aprovação do que está fora da lista', /\| "[^"]*fora da lista[^"]*" \|/.test(lead));
+  checar('032/034: o DESENVOLVIMENTO.md gerado diz o que a Lead integra sozinha', t('scripts/novo-projeto.sh').includes('fora dessa lista') && t('scripts/novo-projeto.sh').includes('integra sozinha'));
   const prec = (t('modelos/CLAUDE-projeto.md').split('## Quando uma skill do Addy diz outra coisa')[1] || '').split('\n## ')[0];
-  checar('032: a tabela do CLAUDE.md do projeto resolve a aprovação humana da Definição de Pronto', /definition-of-done[^\n]*\|[^\n]*sem impacto/.test(prec));
-  checar('032: a Definição de Pronto do núcleo 03 delega à Lead o que não tem impacto', /Definição de Pronto pede[^\n]*sem impacto/.test(t('nucleo/03-skills-e-testes.md')));
+  checar('032/034: a tabela do CLAUDE.md do projeto resolve a aprovação humana da Definição de Pronto', /definition-of-done[^\n]*\|[^\n]*fora da lista/.test(prec));
+  checar('032/034: a Definição de Pronto do núcleo 03 delega à Lead o que está fora da lista', /Definição de Pronto pede[^\n]*fora da lista/.test(t('nucleo/03-skills-e-testes.md')));
   const ap = t('imagens/aprovacao.svg').replace(/<[^>]+>/g, ' ');
-  checar('032: a figura de aprovação mostra que a Lead integra o que não tem impacto, mesmo fora do plano', ap.includes('sem impacto') && ap.includes('mesmo fora do plano') && !ap.includes('plano que você aprovou,'));
+  checar('032/034: a figura de aprovação mostra que a Lead integra o resto, mesmo fora do plano', ap.includes('mesmo fora do plano') && !ap.includes('Toca área sensível'));
   checar('032: decisão registrada', existsSync(join(RAIZ, 'decisoes/032-lead-integra-sem-impacto.md')));
   // README: como usar, passo a passo
   const uso = (readme.split('## Como usar')[1] || '').split('\n## ')[0];
@@ -1179,9 +1179,9 @@ checar('030: a Builder constrói uma issue por sessão; a Lead abre a próxima',
       chmodSync(fakeGh, 0o755);
       const env = (fake) => ({ ...process.env, POLITICA_GH: fakeGh, FAKE_PR: fake, CLAUDE_PROJECT_DIR: proj });
       const pr = (n, o = {}) => {
-        const { papel = 'builder', cenarios = 'Tela ou componente', trilha = 'Padrão', branch = 'builder/20-login', arquivos = ['src/login.js'], linhas = 20 } = o;
-        const corpo = `Impacto e motivo: ${trilha}\n\n${papel === null ? '' : `**Papel:** ${papel}\n\n`}${cenarios === null ? '' : `**Cenários:** ${cenarios}\n`}`;
-        return JSON.stringify({ number: n, headRefOid: 'abc1234def5678', headRefName: branch, body: corpo, files: arquivos.map((path) => ({ path })), additions: linhas, deletions: 0 });
+        const { papel = 'builder', cenarios = 'Tela ou componente', trilha = 'Padrão', branch = 'builder/20-login', arquivos = ['src/login.js'], linhas = 20, aprovacao = 'não precisa', etiqueta = 'lead-integra' } = o;
+        const corpo = `${aprovacao === null ? '' : `**Sua aprovação:** ${aprovacao}\n\n`}Impacto e motivo: ${trilha}\n\n${papel === null ? '' : `**Papel:** ${papel}\n\n`}${cenarios === null ? '' : `**Cenários:** ${cenarios}\n`}`;
+        return JSON.stringify({ number: n, headRefOid: 'abc1234def5678', headRefName: branch, body: corpo, files: arquivos.map((path) => ({ path })), additions: linhas, deletions: 0, labels: etiqueta ? [{ name: etiqueta }] : [] });
       };
       const pol = (fake, ...a) => spawnSync(process.execPath, [join(proj, 'processo/scripts/politica-de-integracao.mjs'), '--pr', '20', ...a], { encoding: 'utf8', env: env(fake) });
       const json = (r) => { try { return JSON.parse(r.stdout); } catch { return {}; } };
@@ -1267,6 +1267,98 @@ checar('030: a Builder constrói uma issue por sessão; a Lead abre a próxima',
       r = hook('guardar-integracao.mjs', { tool_name: 'Bash', tool_input: { command: 'node processo/scripts/skills-carregadas.mjs --pr 20' } });
       checar('033: o guarda deixa rodar o relatório', r.status === 0, r.stderr);
     }
+  } finally {
+    rmSync(base, { recursive: true, force: true });
+  }
+}
+
+// 21.0.0 (decisão 034): só uma lista curta pede o aprovo #N, e o PR diz no topo e na etiqueta se espera a pessoa
+{
+  const t = (a) => (existsSync(join(RAIZ, a)) ? ler(a) : '');
+  const ap = existsSync(join(RAIZ, 'modelos/aprovacoes.json')) ? JSON.parse(ler('modelos/aprovacoes.json')) : {};
+  checar('034: aprovacoes.json lista as áreas que pedem a pessoa', JSON.stringify(ap.pedem_aprovacao) === JSON.stringify(['autenticacao', 'pagamentos', 'dados', 'segredos', 'contrato', 'regras']), JSON.stringify(ap.pedem_aprovacao));
+  checar('034: CI e infraestrutura são área sensível que não pede a pessoa', Array.isArray(ap.areas_sensiveis?.infraestrutura) && !('publicacao' in (ap.areas_sensiveis || {})) && !(ap.pedem_aprovacao || []).includes('infraestrutura'));
+  checar('034: o workflow da política é regra (um agente não afrouxa o próprio check)', (ap.areas_sensiveis?.regras || []).includes('.github/workflows/politica.yml'));
+  checar('034: o CI da política reage à etiqueta', /types: \[[^\]]*labeled[^\]]*unlabeled/.test(t('modelos/ci-politica.yml')));
+  const tpl = t('modelos/pull_request_template.md');
+  checar('034: o modelo de PR abre com "Sua aprovação:"', /^\*\*Sua aprovação:\*\*/.test(tpl) && tpl.includes('precisa-da-sua-aprovacao') && tpl.includes('lead-integra'));
+  const fl = t('nucleo/01-fluxo-de-ponta-a-ponta.md');
+  const lista = (fl.split('### O que pede o aprovo da pessoa')[1] || '').split('\n### ')[0];
+  checar('034: o núcleo 01 tem a lista do aprovo', lista.length > 0);
+  for (const termo of ['**Segurança:**', '**Pagamentos**', '**Dados:**', '**Contrato da API', '**Publicação em produção', '`git revert`', '**As regras', 'pedem_aprovacao', '`merge_publica`', 'Sua aprovação:', 'precisa-da-sua-aprovacao', 'lead-integra', 'decisão 034'])
+    checar(`034: a lista do aprovo cobre ${termo}`, lista.includes(termo));
+  const resto = (fl.split('### O resto a Lead integra sozinha')[1] || '').split('\n### ')[0];
+  checar('034: o resto inclui CI, infraestrutura e o Profundo fora da lista, com o leque completo', resto.includes('CI e infraestrutura') && resto.includes('Profundo') && resto.includes('`security-auditor`'));
+  const lead = t('modelos/agentes/lead.md');
+  checar('034: a Lead marca a etiqueta e cria as etiquetas que faltam', lead.includes('precisa-da-sua-aprovacao') && lead.includes('lead-integra') && lead.includes('gh label create'));
+  checar('034: o DESENVOLVIMENTO.md gerado mostra a lista e a etiqueta', t('scripts/novo-projeto.sh').includes('precisa-da-sua-aprovacao') && t('scripts/novo-projeto.sh').includes('Publicação em produção'));
+  const quem = (readme.split('## Quem aprova o quê')[1] || '').split('\n## ')[0];
+  checar('034: o README mostra a lista curta e a etiqueta', ['segurança', 'pagamentos', 'dados', 'contrato da API', 'publicação em produção', '`git revert`', 'CI e infraestrutura', 'precisa-da-sua-aprovacao', 'lead-integra'].every((x) => quem.includes(x)), quem.slice(0, 200));
+  checar('034: a decisão 032 aponta a 034', t('decisoes/032-lead-integra-sem-impacto.md').includes('034'));
+  checar('034: decisão registrada', existsSync(join(RAIZ, 'decisoes/034-aprovacao-so-no-que-e-maior.md')));
+  checar('034: VERSION é 21.0.0 ou maior', Number(versao.split('.')[0]) >= 21, versao);
+
+  const base = mkdtempSync(join(tmpdir(), 'metodo-aprovo-'));
+  try {
+    const proj = join(base, 'projeto');
+    mkdirSync(proj);
+    execFileSync('git', ['init', '-q', proj]);
+    execFileSync('git', ['-C', proj, 'symbolic-ref', 'HEAD', 'refs/heads/main']);
+    const gerado = spawnSync('bash', [join(RAIZ, 'scripts/novo-projeto.sh'), proj], { encoding: 'utf8' });
+    checar('034: o gerador conclui', gerado.status === 0, gerado.stderr);
+    const fakeGh = join(base, 'gh-falso.mjs');
+    writeFileSync(fakeGh, "#!/usr/bin/env node\nprocess.stdout.write(process.env.FAKE_PR || '{}');\n");
+    chmodSync(fakeGh, 0o755);
+    const env = (fake) => ({ ...process.env, POLITICA_GH: fakeGh, FAKE_PR: fake, CLAUDE_PROJECT_DIR: proj });
+    const pr = (o = {}) => {
+      const { arquivos = ['src/app.js'], trilha = 'Padrão', aprovacao = 'não precisa (correção de bug)', etiquetas = ['lead-integra'] } = o;
+      const corpo = `${aprovacao === null ? '' : `**Sua aprovação:** ${aprovacao}\n\n`}Impacto e motivo: ${trilha}\n\n**Papel:** builder\n\n**Cenários:** Correção de bug`;
+      return JSON.stringify({ number: 40, headRefOid: 'abc1234def5678', headRefName: 'builder/40-x', body: corpo, files: arquivos.map((path) => ({ path })), additions: 10, deletions: 0, labels: etiquetas.map((name) => ({ name })) });
+    };
+    const pol = (fake) => spawnSync(process.execPath, [join(proj, 'processo/scripts/politica-de-integracao.mjs'), '--pr', '40'], { encoding: 'utf8', env: env(fake) });
+    const json = (r) => { try { return JSON.parse(r.stdout); } catch { return {}; } };
+    const arq = (lista, trilha) => spawnSync(process.execPath, [join(proj, 'processo/scripts/politica-de-integracao.mjs'), '--arquivos', lista, '--trilha', trilha], { encoding: 'utf8' });
+    let r = arq('.github/workflows/ci.yml', 'Profundo');
+    checar('034: workflow do CI leva ao Profundo, mas não pede a pessoa', r.status === 0 && json(r).areas?.some((a) => a.area === 'infraestrutura') && json(r).requer_aprovacao === false, r.stdout + r.stderr);
+    r = arq('src/app.js', 'Profundo');
+    checar('034: Profundo fora da lista não pede a pessoa', r.status === 0 && json(r).requer_aprovacao === false, r.stdout);
+    for (const [caminho, area] of [['src/auth/login.js', 'autenticacao'], ['src/payments/pix.js', 'pagamentos'], ['db/migrations/002.sql', 'dados'], ['config/.env', 'segredos'], ['processo/contrato-api.md', 'contrato'], ['.github/workflows/politica.yml', 'regras']]) {
+      r = arq(caminho, 'Profundo');
+      checar(`034: ${area} pede a pessoa`, r.status === 0 && json(r).requer_aprovacao === true && json(r).motivos.some((m) => m.includes(area)), r.stdout);
+    }
+    r = pol(pr({ aprovacao: null }));
+    checar('034: PR sem "Sua aprovação:" é recusado', r.status === 1 && r.stdout.includes('Sua aprovação'), r.stdout);
+    r = pol(pr({ arquivos: ['db/migrations/002.sql'], trilha: 'Profundo', etiquetas: ['lead-integra'] }));
+    checar('034: "não precisa" num PR que toca dados é recusado', r.status === 1 && /dados/.test(r.stdout) && /precisa/.test(r.stdout), r.stdout);
+    r = pol(pr({ aprovacao: 'precisa (a migração apaga uma coluna e não se desfaz)', etiquetas: ['precisa-da-sua-aprovacao'] }));
+    checar('034: a Lead declara "precisa" e a política passa a pedir a pessoa', r.status === 0 && json(r).requer_aprovacao === true && json(r).motivos.some((m) => /declara/.test(m)), r.stdout);
+    r = pol(pr({ etiquetas: [] }));
+    checar('034: PR sem etiqueta é recusado e diz qual pôr', r.status === 1 && r.stdout.includes('lead-integra'), r.stdout);
+    r = pol(pr({ etiquetas: ['precisa-da-sua-aprovacao'] }));
+    checar('034: etiqueta que não confere com a política é recusada', r.status === 1 && r.stdout.includes('lead-integra'), r.stdout);
+    r = pol(pr({ etiquetas: ['lead-integra', 'precisa-da-sua-aprovacao'] }));
+    checar('034: as duas etiquetas juntas são recusadas', r.status === 1, r.stdout);
+    r = pol(pr());
+    checar('034: correção de bug fora da lista passa sem a pessoa', r.status === 0 && json(r).requer_aprovacao === false, r.stdout);
+    const apProj = join(proj, 'processo/aprovacoes.json');
+    const original = readFileSync(apProj, 'utf8');
+    writeFileSync(apProj, original.replace('"merge_publica": false', '"merge_publica": true'));
+    r = pol(pr());
+    checar('034: com merge_publica, todo PR pede a pessoa', r.status === 1 && json(r).requer_aprovacao === true && json(r).motivos.includes('o merge publica'), r.stdout);
+    writeFileSync(apProj, original);
+    // O guarda: Profundo de CI com a etiqueta lead-integra integra sem o aprovo, com as skills registradas
+    const hook = (nome, entrada, fake) => spawnSync(process.execPath, [join(proj, 'processo/hooks', nome)], { input: JSON.stringify({ cwd: proj, session_id: 's-lead', ...entrada }), encoding: 'utf8', env: env(fake) });
+    const carregar = (skill, sessao) => hook('registrar-skill.mjs', { hook_event_name: 'PostToolUse', session_id: sessao, tool_name: 'Skill', tool_input: { skill: `agent-skills:${skill}` } });
+    execFileSync('git', ['-C', proj, 'symbolic-ref', 'HEAD', 'refs/heads/builder/40-x']);
+    for (const sk of ['context-engineering', 'incremental-implementation', 'test-driven-development', 'code-review-and-quality', 'debugging-and-error-recovery']) carregar(sk, 's-builder');
+    execFileSync('git', ['-C', proj, 'symbolic-ref', 'HEAD', 'refs/heads/main']);
+    for (const sk of ['code-review-and-quality', 'git-workflow-and-versioning']) carregar(sk, 's-lead');
+    for (const p of ['code-reviewer', 'test-engineer', 'security-auditor']) hook('registrar-skill.mjs', { hook_event_name: 'PostToolUse', tool_name: 'Agent', tool_input: { subagent_type: `agent-skills:${p}`, prompt: 'Revise o PR #40.' } });
+    const merge = (fake) => hook('guardar-integracao.mjs', { tool_name: 'Bash', tool_input: { command: 'gh pr merge 40 --merge --match-head-commit abc1234def5678' } }, fake);
+    r = merge(pr({ arquivos: ['.github/workflows/ci.yml'], trilha: 'Profundo' }));
+    checar('034: o guarda deixa a Lead integrar o Profundo de CI sem o aprovo', r.status === 0, r.stderr);
+    r = merge(pr({ arquivos: ['src/auth/login.js'], trilha: 'Profundo', aprovacao: 'precisa (autenticação)', etiquetas: ['precisa-da-sua-aprovacao'] }));
+    checar('034: o guarda segura a autenticação até o aprovo #40', r.status === 2 && r.stderr.includes('aprovo #40'), r.stderr);
   } finally {
     rmSync(base, { recursive: true, force: true });
   }
