@@ -2,6 +2,12 @@
 
 Segue [versionamento semântico](https://semver.org/lang/pt-BR/): **maior** quando a estrutura ou uma regra do núcleo muda de forma incompatível, **menor** quando entra conteúdo novo (cenário, lição, modelo), **correção** para ajustes de texto. Cada versão grande ou média ganha uma tag Git (`v2.0.0`).
 
+## 21.0.1 (2026-12-15)
+
+Fontes de skills atualizadas pela rotina semanal.
+
+- cloudflare/security-audit-skill: c1c8a8c → 15939b9.
+
 ## 21.0.0 (2026-12-07)
 
 O `aprovo #N` vale só no que é maior, e cada PR diz no topo e numa etiqueta se espera por você ([decisão 034](decisoes/034-aprovacao-so-no-que-e-maior.md)). [Plano](planos/2026-12-07-aprovacao-so-no-que-e-maior.md)

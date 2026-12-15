@@ -44,7 +44,7 @@ O `metodo` declara as duas fontes como dependências, então a instalação traz
 |---|---|---|---|
 | `metodo` | [ivygabriell/AI-Development](https://github.com/ivygabriell/AI-Development) | a do [VERSION](VERSION) | As skills do método e a cópia do núcleo, dos modelos e do gerador |
 | `agent-skills` | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | `57d90c8` (0.6.19) | 26 skills, 5 personas e os comandos `/agent-skills:*` |
-| `security-audit` | [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | `c1c8a8c` | A skill `security-audit`, da auditoria completa de segurança |
+| `security-audit` | [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | `15939b9` | A skill `security-audit`, da auditoria completa de segurança |
 
 Os SHAs ficam em [`fontes.json`](fontes.json) e no [marketplace](.claude-plugin/marketplace.json). Toda segunda-feira, a rotina `atualizar-fontes` abre um PR quando o Addy ou a Cloudflare mudam. Se você já tinha o Agent Skills pelo marketplace do Addy, desinstale-o (`/plugin uninstall agent-skills@addy-agent-skills`) para não ter dois plugins `agent-skills`.
 

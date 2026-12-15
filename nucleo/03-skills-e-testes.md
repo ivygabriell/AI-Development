@@ -1,6 +1,6 @@
 # 03 · Testes e auditoria de segurança
 
-Escolha a [trilha por impacto](01-fluxo-de-ponta-a-ponta.md#impacto-da-tarefa) antes de escolher as skills e o alcance da verificação. As práticas vêm do [Agent Skills](https://github.com/addyosmani/agent-skills/tree/57d90c8b288b6d87787e6451f24af6e095ef4488) e, na auditoria completa, da [`security-audit` da Cloudflare](https://github.com/cloudflare/security-audit-skill/tree/c1c8a8c1471069fb0e188eeaff69b8e8db6564a8) ([decisão 023](../decisoes/023-addy-e-cloudflare-como-fontes.md)). Este arquivo diz quando cada uma entra, quem decide e que evidência fica. O passo a passo está nas skills.
+Escolha a [trilha por impacto](01-fluxo-de-ponta-a-ponta.md#impacto-da-tarefa) antes de escolher as skills e o alcance da verificação. As práticas vêm do [Agent Skills](https://github.com/addyosmani/agent-skills/tree/57d90c8b288b6d87787e6451f24af6e095ef4488) e, na auditoria completa, da [`security-audit` da Cloudflare](https://github.com/cloudflare/security-audit-skill/tree/15939b9ecd55c2dcf402c1fb053d370ac94da467) ([decisão 023](../decisoes/023-addy-e-cloudflare-como-fontes.md)). Este arquivo diz quando cada uma entra, quem decide e que evidência fica. O passo a passo está nas skills.
 
 ## Como carregar uma skill
 
