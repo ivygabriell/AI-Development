@@ -14,6 +14,7 @@ A cópia do método instalada pelo plugin está em `${CLAUDE_PLUGIN_ROOT}`. É s
 | Referências e engenharia reversa | `${CLAUDE_PLUGIN_ROOT}/nucleo/04-referencias-e-engenharia-reversa.md` |
 | Git, GitHub e CI | `${CLAUDE_PLUGIN_ROOT}/nucleo/05-git-github-e-ci.md` |
 | Referência de cada papel | `${CLAUDE_PLUGIN_ROOT}/modelos/referencias/<papel>.md` |
+| README e documentação do produto | a skill `metodo:project-showcase` |
 | Modelos (requisitos, critérios de aceite) | `${CLAUDE_PLUGIN_ROOT}/modelos/` |
 | Por que cada regra mudou | `${CLAUDE_PLUGIN_ROOT}/decisoes/` |
 | Versão e mudanças | `${CLAUDE_PLUGIN_ROOT}/VERSION` e `${CLAUDE_PLUGIN_ROOT}/CHANGELOG.md` |

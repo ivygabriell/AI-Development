@@ -15,7 +15,7 @@ O método usa só duas fontes de skills ([decisão 023](../decisoes/023-addy-e-c
 | 5 · Validar | `code-review-and-quality`, `code-simplification`; navegador, segurança ou desempenho conforme o risco | Parecer, resultados dos testes e pendências |
 | 6 · Integrar | `git-workflow-and-versioning` | PR com CI verde e revisão no commit que será integrado |
 | 7 · Publicar | `shipping-and-launch`, `observability-and-instrumentation` e a `security-audit` da Cloudflare antes da primeira publicação | Decisão de prontidão, autorização e verificação após deploy |
-| 8–9 · Manter e fechar | `debugging-and-error-recovery`, `deprecation-and-migration` e `documentation-and-adrs` | Regressões cobertas, memória atualizada e decisões relevantes |
+| 8–9 · Manter e fechar | `debugging-and-error-recovery`, `deprecation-and-migration` e `documentation-and-adrs`; a `metodo:project-showcase`, do próprio método, para o README e a documentação do produto | Regressões cobertas, memória atualizada, decisões relevantes e documentação em dia |
 
 - **Artefatos nos caminhos do Addy.** A spec fica em `SPEC.md` na raiz. A mudança numa spec existente fica em `SPEC-<mudança>.md`. O plano fica em `tasks/plan.md`, e cada tarefa é uma issue que o plano cita. As issues são a lista de tarefas: quando o projeto usa um rastreador, a `planning-and-task-breakdown` manda criar as issues no lugar do arquivo de tarefas. As metas de qualidade ficam em `CONSTRAINTS.md`. Assim os comandos do Addy encontram tudo sem adaptação. O resto do processo continua em `processo/`.
 - **Projeto novo:** defina os requisitos, aprove o desenho e a spec, planeje e entregue um incremento de cada vez.
@@ -202,7 +202,15 @@ Ao mudar o commit ou a base, confirme de novo as verificações e revisões afet
 ## Fase 8 · Manter
 
 - **Passos:** registre pendências e decisões, atualize a memória do projeto, faça uma retrospectiva curta dos erros e transforme cada erro em uma regra ou em um teste. Em incidentes, registre o impacto e escale para a pessoa. Priorize a dívida técnica por impacto, risco e esforço.
-- **Resultado:** pendências visíveis (issues) e a memória em dia.
+- **Resultado:** pendências visíveis (issues), a memória e a documentação em dia.
+
+### Documentação do produto
+
+O README e a pasta `docs/` explicam o produto em texto e em imagem, com a skill `metodo:project-showcase` ([decisão 035](../decisoes/035-project-showcase-no-metodo.md)). As decisões técnicas continuam em ADR, com `documentation-and-adrs`.
+
+1. **Primeira versão.** Depois da primeira entrega integrada, a Lead abre uma issue de documentação, na trilha Básico. O PR traz o README, os diagramas, as demonstrações que fizerem sentido e o mapa `docs/showcase.json`, que liga cada seção ao código que ela explica. Com interface, a identidade visual vem de `processo/telas/`.
+2. **Atualização.** Os hooks do plugin `metodo` leem o mapa. No início da sessão, informam as seções atrasadas. No `git push` e no `gh pr create`, recusam o comando até a seção ser conferida. Quem mudou o código atualiza a seção no mesmo PR, com a skill no modo `sync`.
+3. **Limite.** O hook sabe que o código mudou, não se o texto está certo. A revisão do PR confere o texto. Publicar com a documentação atrasada é decisão da pessoa.
 
 ## Fase 9 · Fechamento (retrospectiva)
 

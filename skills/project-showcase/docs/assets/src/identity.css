@@ -1,0 +1,23 @@
+/* Gerado por identity.mjs a partir de identity.json. Não edite aqui. */
+:root {
+  --bg: #f4f6f9;
+  --surface: #e6eaf0;
+  --ink: #1b2230;
+  --muted: #535d70;
+  --line: #c3cad6;
+  --accent: #c3122f;
+  --on-accent: #ffffff;
+  --font-heading: Charter, Georgia, serif;
+  --font-body: 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: Menlo, monospace;
+  --radius: 4px;
+}
+@media screen and (prefers-color-scheme: dark) { :root {
+  --bg: #141a24;
+  --surface: #1f2735;
+  --ink: #edf1f7;
+  --muted: #a9b3c4;
+  --line: #3a455a;
+  --accent: #ff6b7d;
+  --on-accent: #21060b;
+} }
