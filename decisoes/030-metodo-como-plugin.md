@@ -1,7 +1,7 @@
 # 030 · O método é um plugin do Claude Code
 
 **Data:** 2026-11-28
-**Status:** aceita por pedido explícito da pessoa, sem caso real. Substitui a parte da [decisão 018](018-reduzir-skills-e-plugins.md) que encerrou o plugin.
+**Status:** aceita por pedido explícito da pessoa, sem caso real. A [decisão 035](035-project-showcase-no-metodo.md) acrescenta uma quinta skill e os hooks da documentação. Substitui a parte da [decisão 018](018-reduzir-skills-e-plugins.md) que encerrou o plugin.
 
 ## Contexto
 

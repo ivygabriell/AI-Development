@@ -55,6 +55,7 @@ Os SHAs ficam em [`fontes.json`](fontes.json) e no [marketplace](.claude-plugin/
 | [`/metodo:novo-projeto`](skills/novo-projeto/SKILL.md) | Você | Roda o gerador [`scripts/novo-projeto.sh`](scripts/novo-projeto.sh), que nunca sobrescreve um arquivo existente |
 | [`/metodo:lead`](skills/lead/SKILL.md) | Você | Abre a sessão como Lead, pelo harness `processo/agentes/lead.md` |
 | [`/metodo:atualizar-projeto`](skills/atualizar-projeto/SKILL.md) | Você | Compara a versão do projeto com a do plugin e propõe a atualização numa branch |
+| [`/metodo:project-showcase`](skills/project-showcase/README.md) | Você e as sessões | Cria o README e a documentação do produto com diagramas, capturas, GIFs, vídeos e PDF, na identidade do projeto, e os atualiza com o modo `sync` |
 | [`metodo:consultar`](skills/consultar/SKILL.md) | As sessões, sozinhas | Dá o caminho do núcleo e dos modelos instalados pelo plugin |
 
 O gerador cria no projeto:
@@ -124,7 +125,7 @@ Cada harness segue a anatomia das personas do Addy: identidade, abordagem em pas
 
 ## Skills usadas
 
-Todas as skills vêm das duas fontes. Cada papel carrega só as suas, e a referência de cada papel diz quando usa cada uma.
+As skills de execução vêm das duas fontes, e a `metodo:project-showcase` é do próprio método ([decisão 035](decisoes/035-project-showcase-no-metodo.md)). Cada papel carrega só as suas, e a referência de cada papel diz quando usa cada uma.
 
 | Fase | Skill | Quem usa |
 |---|---|---|
@@ -146,6 +147,7 @@ Todas as skills vêm das duas fontes. Cada papel carrega só as suas, e a refer�
 | Entregar | `ci-cd-and-automation` | Builder |
 | Entregar | `deprecation-and-migration`, `observability-and-instrumentation` | Architect e Builder |
 | Entregar | `documentation-and-adrs` | Lead, Architect e Builder |
+| Entregar | `metodo:project-showcase` (do método) | Lead e Builder |
 | Auditar | `security-audit` (Cloudflare) | Sessão Auditoria, na Fase 7 |
 
 **Personas de revisão**, que a Lead chama com contexto limpo ([detalhes](https://github.com/addyosmani/agent-skills/blob/57d90c8b288b6d87787e6451f24af6e095ef4488/docs/agents.md)):
@@ -167,6 +169,10 @@ Cada sessão carrega a skill pela ferramenta Skill, com o nome completo (`agent-
 - **No PR:** a seção "Skills usadas" mostra cada skill e persona exigida, o motivo e quando ela foi carregada. É a saída de `node processo/scripts/skills-carregadas.mjs --pr N`, não uma lista escrita de memória.
 - **O que o PR exige:** as skills fixas do papel (a linha "Carregue sempre:" do harness), as dos cenários que o PR declara e as personas da trilha.
 - **Sem o registro, o merge não passa:** o `guardar-integracao.mjs` bloqueia e lista o que falta.
+
+### Como a documentação acompanha o código
+
+Depois da primeira documentação, o `docs/showcase.json` liga cada seção aos arquivos que ela explica. Os hooks do plugin avisam no início da sessão e recusam o `git push` e o `gh pr create` enquanto uma seção estiver atrás do código. A sessão atualiza a seção no mesmo PR e repete o comando. Projeto sem esse arquivo não é afetado.
 
 ## Quem aprova o quê
 
@@ -200,7 +206,7 @@ A regra vale sempre, em três camadas ([decisão 027](decisoes/027-politica-de-i
 
 | Onde | O que tem |
 |---|---|
-| [`.claude-plugin/`](.claude-plugin/) e [`skills/`](skills/) | O plugin `metodo`, o marketplace e as quatro skills |
+| [`.claude-plugin/`](.claude-plugin/) e [`skills/`](skills/) | O plugin `metodo`, o marketplace, as cinco skills e os hooks da documentação |
 | [`nucleo/`](nucleo/) | [Fluxo](nucleo/01-fluxo-de-ponta-a-ponta.md), [sessões](nucleo/02-sessoes-e-papeis.md), [testes](nucleo/03-skills-e-testes.md), [referências](nucleo/04-referencias-e-engenharia-reversa.md) e [Git e CI](nucleo/05-git-github-e-ci.md) |
 | [`modelos/`](modelos/) | Harnesses, referências, formulários, hooks e arquivos que vão para o projeto |
 | [`decisoes/`](decisoes/) | Por que cada regra mudou |

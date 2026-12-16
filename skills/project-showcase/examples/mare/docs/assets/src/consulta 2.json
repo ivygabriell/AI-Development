@@ -1,0 +1,2 @@
+{"url":"../../../web/index.html","size":"1280x720","steps":[
+{"caption":"Digite a praia","wait":700},{"type":{"into":"#praia","text":"Praia do Forte"}},{"caption":"Peça as marés"},{"click":"#ver"},{"waitFor":".t"},{"caption":"Três horários, um por linha","wait":700},{"poster":true},{"wait":1500}]}

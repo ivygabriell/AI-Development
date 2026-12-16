@@ -2,6 +2,16 @@
 
 Segue [versionamento semântico](https://semver.org/lang/pt-BR/): **maior** quando a estrutura ou uma regra do núcleo muda de forma incompatível, **menor** quando entra conteúdo novo (cenário, lição, modelo), **correção** para ajustes de texto. Cada versão grande ou média ganha uma tag Git (`v2.0.0`).
 
+## 22.0.0 (2026-12-15)
+
+O README e a documentação do produto entram no fluxo, com a skill `metodo:project-showcase` e os hooks que a mantêm em dia com o código ([decisão 035](decisoes/035-project-showcase-no-metodo.md)). [Plano](planos/2026-12-15-project-showcase-no-metodo.md)
+
+- **Skill nova no plugin:** cria README, documentação técnica, diagramas, capturas, GIFs, vídeos, PDF e slides na identidade do projeto. O modo `sync` atualiza só as seções atrasadas.
+- **Hooks no plugin:** em projeto com `docs/showcase.json`, avisam no início da sessão e recusam `git push` e `gh pr create` enquanto uma seção estiver atrás do código. Projeto sem esse arquivo não é afetado.
+- **Fluxo:** a Fase 8 ganha "Documentação do produto". A Lead cria a primeira versão depois da primeira entrega, e a Builder atualiza a seção no mesmo PR.
+- **Fontes externas:** continuam sendo só o Agent Skills e a `security-audit`.
+- **Versão maior:** o plugin passa a trazer hooks, e o push passa a depender da documentação.
+
 ## 21.0.0 (2026-12-07)
 
 O `aprovo #N` vale só no que é maior, e cada PR diz no topo e numa etiqueta se espera por você ([decisão 034](decisoes/034-aprovacao-so-no-que-e-maior.md)). [Plano](planos/2026-12-07-aprovacao-so-no-que-e-maior.md)
