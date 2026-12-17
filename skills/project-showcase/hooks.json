@@ -1,0 +1,29 @@
+{
+  "description": "Documentação em dia: avisa no início da sessão e segura git push e gh pr create quando uma seção ficou atrás do código. Só age em projeto com docs/showcase.json.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 20,
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/skills/project-showcase/scripts/drift.mjs\" hook; exit 0"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 20,
+            "statusMessage": "Conferindo a documentação",
+            "command": "i=$(cat); case \"$i\" in *push*|*\"pr create\"*) printf %s \"$i\" | node \"${CLAUDE_PLUGIN_ROOT}/skills/project-showcase/scripts/drift.mjs\" hook;; esac; exit 0"
+          }
+        ]
+      }
+    ]
+  }
+}

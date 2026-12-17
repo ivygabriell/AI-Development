@@ -1,5 +1,5 @@
 ---
-description: Dá o caminho da cópia do método AI Development instalada pelo plugin (núcleo, modelos, referências dos papéis, decisões). Use quando uma sessão precisar das regras do método ou o harness mandar ler algo "da cópia do método".
+description: Dá o caminho da cópia do método IvyAIDevelopment instalada pelo plugin (núcleo, modelos, referências dos papéis, decisões). Use quando uma sessão precisar das regras do método ou o harness mandar ler algo "da cópia do método".
 ---
 
 # Consultar o método
@@ -14,6 +14,7 @@ A cópia do método instalada pelo plugin está em `${CLAUDE_PLUGIN_ROOT}`. É s
 | Referências e engenharia reversa | `${CLAUDE_PLUGIN_ROOT}/nucleo/04-referencias-e-engenharia-reversa.md` |
 | Git, GitHub e CI | `${CLAUDE_PLUGIN_ROOT}/nucleo/05-git-github-e-ci.md` |
 | Referência de cada papel | `${CLAUDE_PLUGIN_ROOT}/modelos/referencias/<papel>.md` |
+| README e documentação do produto | a skill `metodo:project-showcase` |
 | Modelos (requisitos, critérios de aceite) | `${CLAUDE_PLUGIN_ROOT}/modelos/` |
 | Por que cada regra mudou | `${CLAUDE_PLUGIN_ROOT}/decisoes/` |
 | Versão e mudanças | `${CLAUDE_PLUGIN_ROOT}/VERSION` e `${CLAUDE_PLUGIN_ROOT}/CHANGELOG.md` |

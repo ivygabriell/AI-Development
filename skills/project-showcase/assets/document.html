@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="{{LANG}}"><head><meta charset="utf-8"><title>{{TITLE}}</title>
+<link rel="stylesheet" href="{{CSS}}">
+<style>
+@page { size: A4; margin: 20mm 18mm 18mm; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: var(--ink); font: 10.5pt/1.55 var(--font-body); }
+h1, h2, h3, h4 { font-family: var(--font-heading); line-height: 1.2; break-after: avoid; text-wrap: balance; }
+h1 { font-size: 24pt; } h2 { font-size: 17pt; margin: 2em 0 .5em; } h3 { font-size: 12.5pt; margin: 1.6em 0 .4em; }
+p, li { orphans: 3; widows: 3; }
+a { color: inherit; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 2px; }
+img { display: block; max-width: 100%; max-height: 190mm; height: auto; margin: 1em auto; break-inside: avoid; }
+pre { padding: 10pt 12pt; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); white-space: pre-wrap; overflow-wrap: anywhere; break-inside: avoid; }
+code { font-family: var(--font-mono); font-size: .9em; }
+table { width: 100%; border-collapse: collapse; margin: 1em 0; font-size: 9.5pt; }
+th, td { padding: 6pt 8pt; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+thead { display: table-header-group; } tr { break-inside: avoid; }
+blockquote { margin: 1em 0; padding: 8pt 12pt; border-radius: var(--radius); background: var(--surface); }
+blockquote > :first-child { margin-top: 0; } blockquote > :last-child { margin-bottom: 0; }
+.cover { min-height: 250mm; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; break-after: page; }
+.cover .logo { width: 30mm; max-height: 30mm; object-fit: contain; object-position: left; margin: 0 0 12mm; }
+.cover .doc-name { margin: 0 0 4mm; font: 600 13pt var(--font-body); color: var(--muted); }
+.cover h1 { margin: 0; font-size: 36pt; line-height: 1.08; }
+.cover .sub { max-width: 130mm; margin: 7mm 0 0; font-size: 14pt; color: var(--muted); }
+.cover .art { width: 100%; max-height: 110mm; object-fit: contain; object-position: left; margin: 16mm 0 0; }
+.toc { break-after: page; } .toc-title { font: 700 17pt var(--font-heading); }
+.toc ol { padding-left: 1.4em; } .toc li { margin: .5em 0; } .toc a { text-decoration: none; }
+</style></head><body>{{COVER}}{{TOC}}<main>{{BODY}}</main></body></html>

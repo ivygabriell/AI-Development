@@ -1,0 +1,14 @@
+{
+  "title": "barbearia, um projeto criado pelo método",
+  "cwd": "../../tmp/demonstracao/barbearia",
+  "fontSize": 21,
+  "pause": 500,
+  "commands": [
+    {
+      "run": "node processo/scripts/politica-de-integracao.mjs --arquivos src/agenda/filtro.js --trilha Padrão --resumo | sed -n 3,5p"
+    },
+    {
+      "run": "node processo/scripts/politica-de-integracao.mjs --arquivos src/auth/login.js --trilha Profundo --resumo | sed -n 3,5p"
+    }
+  ]
+}

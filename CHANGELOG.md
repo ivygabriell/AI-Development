@@ -2,11 +2,26 @@
 
 Segue [versionamento semântico](https://semver.org/lang/pt-BR/): **maior** quando a estrutura ou uma regra do núcleo muda de forma incompatível, **menor** quando entra conteúdo novo (cenário, lição, modelo), **correção** para ajustes de texto. Cada versão grande ou média ganha uma tag Git (`v2.0.0`).
 
-## 21.0.1 (2026-12-15)
+## 22.1.0 (2026-12-17)
 
-Fontes de skills atualizadas pela rotina semanal.
+O README passa a explicar o método do pedido à publicação, com um exemplo só, e o projeto passa a se chamar IvyAIDevelopment em todos os arquivos ativos.
 
-- cloudflare/security-audit-skill: c1c8a8c → 15939b9.
+- **README novo:** o problema, os oito passos e o caminho de um PR, cada fluxo com a figura e o texto nos mesmos números. Os termos técnicos são explicados onde aparecem, com o motivo tirado das decisões.
+- **Imagens:** banner, diagrama do caminho de um PR e uma gravação da política avaliando duas mudanças num projeto criado pelo gerador. `imagens/src/gravar.sh` grava de novo. A etiqueta `lead-integra` de `imagens/aprovacao.svg` não encosta mais na borda.
+- **`docs/reference.md`:** recebe as tabelas de skills, personas, papéis e arquivos gerados que ocupavam o README.
+- **`docs/showcase.json`:** liga cada seção ao código que ela explica. Os hooks da decisão 035 passam a valer neste repositório.
+- **Endereço:** os comandos usam `ivygabriell/IvyAIDevelopment`. O endereço antigo redireciona.
+- **Correção:** três arquivos repetidos pela sincronização saem do exemplo Maré, e o verificador recusa novos.
+
+## 22.0.0 (2026-12-15)
+
+O README e a documentação do produto entram no fluxo, com a skill `metodo:project-showcase` e os hooks que a mantêm em dia com o código ([decisão 035](decisoes/035-project-showcase-no-metodo.md)). [Plano](planos/2026-12-15-project-showcase-no-metodo.md)
+
+- **Skill nova no plugin:** cria README, documentação técnica, diagramas, capturas, GIFs, vídeos, PDF e slides na identidade do projeto. O modo `sync` atualiza só as seções atrasadas.
+- **Hooks no plugin:** em projeto com `docs/showcase.json`, avisam no início da sessão e recusam `git push` e `gh pr create` enquanto uma seção estiver atrás do código. Projeto sem esse arquivo não é afetado.
+- **Fluxo:** a Fase 8 ganha "Documentação do produto". A Lead cria a primeira versão depois da primeira entrega, e a Builder atualiza a seção no mesmo PR.
+- **Fontes externas:** continuam sendo só o Agent Skills e a `security-audit`.
+- **Versão maior:** o plugin passa a trazer hooks, e o push passa a depender da documentação.
 
 ## 21.0.0 (2026-12-07)
 

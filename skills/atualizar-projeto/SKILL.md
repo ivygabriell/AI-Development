@@ -1,5 +1,5 @@
 ---
-description: Traz um projeto que já usa o método AI Development para a versão instalada pelo plugin, comparando os arquivos gerados e aplicando só o que a pessoa aprovar, numa branch.
+description: Traz um projeto que já usa o método IvyAIDevelopment para a versão instalada pelo plugin, comparando os arquivos gerados e aplicando só o que a pessoa aprovar, numa branch.
 disable-model-invocation: true
 ---
 

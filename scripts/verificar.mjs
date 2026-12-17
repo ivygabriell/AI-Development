@@ -94,27 +94,29 @@ for (const arquivo of ANTIGOS) checar(`nome antigo não existe: ${arquivo}`, !ex
 // Decisão 013: fora do histórico, os papéis só têm os nomes novos (Lead, Builders, Architect, Backend, Frontend...)
 const HISTORICO = /\/(planos|decisoes)\/|\/CHANGELOG\.md$/;
 const ARQUIVOS_VIVOS = [...todosMd(), ...['scripts/novo-projeto.sh', 'modelos/nova-tarefa.sh', 'modelos/remover-tarefa.sh', 'modelos/issue-tarefa.yml', 'modelos/issue-bug.yml', 'modelos/ci-node.yml', '.github/workflows/verificar.yml'].map((f) => join(RAIZ, f))].filter((f) => existsSync(f) && !HISTORICO.test(f));
-// Decisão 030: o plugin volta, só com as quatro skills do método; as skills antigas metodo:* continuam proibidas
+// Decisão 030: o plugin volta, só com as skills do método; as skills antigas metodo:* continuam proibidas
+// Decisão 035: a project-showcase, do próprio método, entra ao lado das quatro que só apontam
 const SKILLS_METODO = ['novo-projeto', 'lead', 'atualizar-projeto', 'consultar'];
-const integracoesRemovidas = /\bmetodo:(?!(?:novo-projeto|lead|atualizar-projeto|consultar)\b)[a-z-]+|\b(?:engineering|design|figma):[a-z-]+|\b(?:superpowers|ponytail|reverse-engineer-anything|security-review|rea-agents)\b|\borca skills\b|\bfigma-(?:use|generate-[a-z-]+)\b/i;
+const SKILLS_PLUGIN = [...SKILLS_METODO, 'project-showcase'];
+const integracoesRemovidas = /\bmetodo:(?!(?:novo-projeto|lead|atualizar-projeto|consultar|project-showcase)\b)[a-z-]+|\b(?:engineering|design|figma):[a-z-]+|\b(?:superpowers|ponytail|reverse-engineer-anything|security-review|rea-agents)\b|\borca skills\b|\bfigma-(?:use|generate-[a-z-]+)\b/i;
 const comDependenciasRemovidas = ARQUIVOS_VIVOS.filter((f) => integracoesRemovidas.test(readFileSync(f, 'utf8')));
 checar('018: o fluxo ativo não reintroduz as integrações removidas', comDependenciasRemovidas.length === 0, comDependenciasRemovidas.map((f) => relative(RAIZ, f)).join(', '));
-checar('030: o plugin só distribui as skills do método (as 28 antigas não voltam)', existsSync(join(RAIZ, 'skills')) && readdirSync(join(RAIZ, 'skills')).sort().join(',') === [...SKILLS_METODO].sort().join(','), existsSync(join(RAIZ, 'skills')) ? readdirSync(join(RAIZ, 'skills')).join(', ') : 'sem skills/');
+checar('030: o plugin só distribui as skills do método (as 28 antigas não voltam)', existsSync(join(RAIZ, 'skills')) && readdirSync(join(RAIZ, 'skills')).sort().join(',') === [...SKILLS_PLUGIN].sort().join(','), existsSync(join(RAIZ, 'skills')) ? readdirSync(join(RAIZ, 'skills')).join(', ') : 'sem skills/');
 // Decisão 023: só duas fontes de skills, o Agent Skills do Addy e a security-audit da Cloudflare
 const FONTES = /^(?:https:\/\/github\.com\/)?(?:addyosmani\/agent-skills|cloudflare\/security-audit-skill)\b/;
 const foraDasFontes = ARQUIVOS_VIVOS.filter((f) => [...readFileSync(f, 'utf8').matchAll(/npx\s+skills\s+add\s+(\S+)/g)].some(([, alvo]) => !FONTES.test(alvo)));
 checar('023: o fluxo só instala skills do Addy e da Cloudflare', foraDasFontes.length === 0, foraDasFontes.map((f) => relative(RAIZ, f)).join(', '));
 const NOMES_ANTIGOS = /\b(integradoras?|trabalhadoras?|coordenadoras?|Back e Dados|Design e Front|back-e-dados|design-e-front)\b/i;
-const comNomeAntigo = ARQUIVOS_VIVOS.flatMap((f) => readFileSync(f, 'utf8').split('\n').map((l, i) => (NOMES_ANTIGOS.test(l) ? `${f.slice(RAIZ.length + 1)}:${i + 1}` : null)).filter(Boolean));
+const comNomeAntigo = ARQUIVOS_VIVOS.flatMap((f) => readFileSync(f, 'utf8').split('\n').map((l, i) => (NOMES_ANTIGOS.test(l.replace(/\]\([^)]*decisoes\/[^)]*\)/g, ']')) ? `${f.slice(RAIZ.length + 1)}:${i + 1}` : null)).filter(Boolean));
 checar('nomes antigos dos papéis fora do histórico', comNomeAntigo.length === 0, comNomeAntigo.slice(0, 5).join(', '));
 
 // 2) Conteúdo mínimo de cada documento
 const readme = ler('README.md');
 // 17.6.0: README simples, com quatro imagens do fluxo (SVG acessível, claro e escuro) no lugar dos diagramas Mermaid
 {
-  const IMAGENS = ['imagens/fluxo.svg', 'imagens/trilhas.svg', 'imagens/equipe.svg', 'imagens/aprovacao.svg'];
+  const IMAGENS = ['imagens/banner.svg', 'imagens/caminho-do-pr.svg', 'imagens/fluxo.svg', 'imagens/trilhas.svg', 'imagens/equipe.svg', 'imagens/aprovacao.svg'];
   const imagensReadme = [...readme.matchAll(/!\[([^\]]*)\]\((imagens\/[^)]+\.svg)\)/g)].map(([, alt, cam]) => ({ alt, cam }));
-  checar('README: mostra as quatro imagens do fluxo', IMAGENS.every((c) => imagensReadme.some((i) => i.cam === c)), imagensReadme.map((i) => i.cam).join(', '));
+  checar('README: mostra o banner e as imagens do fluxo', IMAGENS.every((c) => imagensReadme.some((i) => i.cam === c)), imagensReadme.map((i) => i.cam).join(', '));
   for (const { alt, cam } of imagensReadme) {
     checar(`README: a imagem ${cam} tem texto alternativo que a descreve`, alt.trim().length >= 40);
     const svg = existsSync(join(RAIZ, cam)) ? ler(cam) : '';
@@ -126,6 +128,8 @@ const readme = ler('README.md');
   const textoSvg = (c) => (existsSync(join(RAIZ, c)) ? ler(c).replace(/<[^>]+>/g, ' ') : '');
   const conteudo = {
     'imagens/fluxo.svg': ['Você pede', 'Lead', 'Penpot', 'Plano', 'Builder', 'Revisão', 'Integra', 'Publica', 'Você aprova', 'aprovo #N'],
+    'imagens/banner.svg': ['IvyAIDevelopment', 'aprovo #12', 'main'],
+    'imagens/caminho-do-pr.svg': ['A Builder abre o PR', 'O CI confere a política', 'As personas revisam', 'lead-integra', 'precisa-da-sua-aprovacao', 'O hook confere', 'main'],
     'imagens/trilhas.svg': ['Básico', 'Padrão', 'Profundo', 'git revert', 'área sensível'],
     'imagens/equipe.svg': ['Você', 'Lead', 'Designer', 'Builder', 'Auditoria', 'Product', 'Architect', 'Nenhuma sessão abre outra', 'no máximo 4'],
     'imagens/aprovacao.svg': ['A Lead integra sozinha', 'aprovo #N', 'Segurança', 'Pagamentos', 'Dados', 'Contrato da API', 'Publicação em produção', 'git revert', 'regras', 'CI e infraestrutura', 'precisa-da-sua-aprovacao', 'lead-integra', 'GitHub'],
@@ -603,11 +607,19 @@ for (const arquivo of arquivosTexto) {
   checar(`${nome}: sem telefones`, !/\+?55\s?\(?\d{2}\)?\s?9?\d{4}[-\s]?\d{4}/.test(texto));
 
   if (arquivo.endsWith('.md')) {
-    for (const [, alvo] of texto.matchAll(/\[[^\]]*\]\(([^)\s#]+)(?:#[^)]*)?\)/g)) {
+    // Um link dentro de código é exemplo de sintaxe, não link
+    for (const [, alvo] of texto.replace(/`[^`\n]*\]\([^`\n]*`/g, '').matchAll(/\[[^\]]*\]\(([^)\s#]+)(?:#[^)]*)?\)/g)) {
       if (/^(https?:|mailto:)/.test(alvo)) continue;
       checar(`${nome}: link relativo existe (${alvo})`, existsSync(resolve(dirname(arquivo), alvo)));
     }
   }
+}
+
+// 22.0.1: a sincronização de pastas do macOS duplica arquivo como "nome 2.ext"; três entraram na 22.0.0
+{
+  const versionados = spawnSync('git', ['ls-files', '-coz', '--exclude-standard'], { cwd: RAIZ, encoding: 'utf8' }).stdout.split('\0');
+  const repetidos = versionados.filter((f) => / \d+(?=\.[^/]*$|$)/.test(f) && existsSync(join(RAIZ, f)));
+  checar('nenhum arquivo repetido pela sincronização ("nome 2.ext")', repetidos.length === 0, repetidos.join(', '));
 }
 
 // Decisão 016: o processo mora em processo/; fora do histórico, nenhum caminho antigo
@@ -1013,11 +1025,17 @@ checar('030: a Builder constrói uma issue por sessão; a Lead abre a próxima',
   checar('030: o CLAUDE.md do projeto manda consultar o método pela skill metodo:consultar', ler('modelos/CLAUDE-projeto.md').includes('metodo:consultar'));
   checar('030: o prompt da Lead cita /metodo:lead', ler('modelos/prompt-lead.md').includes('/metodo:lead'));
   checar('030: decisão registrada', existsSync(join(RAIZ, 'decisoes/030-metodo-como-plugin.md')));
-  // README técnico: instalação pelo plugin, as fontes e todas as skills usadas
-  for (const t of ['/plugin marketplace add ivygabriell/AI-Development', '/plugin install metodo@metodo-de-desenvolvimento', '/metodo:novo-projeto', '/metodo:lead', '/metodo:atualizar-projeto', 'metodo:consultar', 'https://code.claude.com/docs/en/plugins', 'git clone https://github.com/ivygabriell/AI-Development'])
+  // 22.1.0: as tabelas de consulta saíram do README, que explica e aponta para elas
+  const consulta = existsSync(join(RAIZ, 'docs/reference.md')) ? ler('docs/reference.md') : '';
+  checar('README: aponta para as tabelas de consulta', readme.includes('](docs/reference.md)'));
+  checar('README: mostra a demonstração gravada, com o quadro parado e a origem', readme.includes('](imagens/demonstracao.gif)') && ['imagens/demonstracao.gif', 'imagens/demonstracao-poster.png', 'imagens/src/gravar.sh'].every((f) => existsSync(join(RAIZ, f))));
+  const mapaDoc = existsSync(join(RAIZ, 'docs/showcase.json')) ? JSON.parse(ler('docs/showcase.json')) : { sections: [] };
+  checar('035: o README deste repositório está ligado ao código, e toda seção do mapa foi conferida', mapaDoc.sections.some((s) => s.doc.startsWith('README.md#')) && mapaDoc.sections.every((s) => existsSync(join(RAIZ, s.doc.split('#')[0])) && s.seen));
+  // README técnico: instalação pelo plugin e as fontes
+  for (const t of ['/plugin marketplace add ivygabriell/IvyAIDevelopment', '/plugin install metodo@metodo-de-desenvolvimento', '/metodo:novo-projeto', '/metodo:lead', '/metodo:atualizar-projeto', 'metodo:consultar', 'https://code.claude.com/docs/en/plugins', 'git clone https://github.com/ivygabriell/IvyAIDevelopment'])
     checar(`README técnico: cita ${t}`, readme.includes(t));
-  for (const sk of [...SKILLS_ADDY, 'using-agent-skills', 'security-audit']) checar(`README técnico: lista a skill ${sk}`, readme.includes(`\`${sk}\``));
-  for (const pe of ['code-reviewer', 'test-engineer', 'security-auditor', 'accessibility-auditor', 'web-performance-auditor']) checar(`README técnico: lista a persona ${pe}`, readme.includes(`\`${pe}\``));
+  for (const sk of [...SKILLS_ADDY, 'using-agent-skills', 'security-audit']) checar(`docs/reference.md: lista a skill ${sk}`, consulta.includes(`\`${sk}\``));
+  for (const pe of ['code-reviewer', 'test-engineer', 'security-auditor', 'accessibility-auditor', 'web-performance-auditor']) checar(`docs/reference.md: lista a persona ${pe}`, consulta.includes(`\`${pe}\``));
   checar('README técnico: mostra os SHAs fixados das duas fontes', readme.includes(fontesJ['agent-skills']?.sha?.slice(0, 7)) && readme.includes(fontesJ['security-audit']?.sha?.slice(0, 7)));
 }
 
@@ -1041,7 +1059,7 @@ checar('030: a Builder constrói uma issue por sessão; a Lead abre a próxima',
   const claudeProjM = t('modelos/CLAUDE-projeto.md');
   const precM = (claudeProjM.split('## Quando uma skill do Addy diz outra coisa')[1] || '').split('\n## ')[0];
   // Uma lista de tarefas: as issues (a regra da própria planning-and-task-breakdown)
-  const comTodo = vivos.filter(([n, x]) => /todo\.md/.test(x) && n !== 'modelos/CLAUDE-projeto.md').map(([n]) => n);
+  const comTodo = vivos.filter(([n, x]) => /(?<![\w-])todo\.md/.test(x) && n !== 'modelos/CLAUDE-projeto.md').map(([n]) => n);
   checar('030: as issues são a lista de tarefas; nenhum arquivo ativo pede o tasks/todo.md', comTodo.length === 0, comTodo.join(', '));
   checar('030: a tabela do CLAUDE.md do projeto diz que as issues substituem o tasks/todo.md', /planning-and-task-breakdown[^\n]*\|[^\n]*em vez do `tasks\/todo\.md`/.test(precM));
   // Uma sessão de Builder por issue, aberta pela Lead em sequência
@@ -1362,6 +1380,69 @@ checar('030: a Builder constrói uma issue por sessão; a Lead abre a próxima',
   } finally {
     rmSync(base, { recursive: true, force: true });
   }
+}
+
+// 22.0.0 (decisão 035): a project-showcase entra no plugin, e os hooks dele seguram a documentação atrasada
+{
+  const t = (a) => (existsSync(join(RAIZ, a)) ? ler(a) : '');
+  const base = 'skills/project-showcase';
+  const sk = t(`${base}/SKILL.md`);
+  checar('035: a skill tem nome e descrição', /^---\nname: project-showcase\ndescription: .{40,}\n/.test(sk));
+  checar('035: as sessões podem carregar a skill sozinhas', sk !== '' && !sk.includes('disable-model-invocation: true'));
+  for (const a of ['references/writing.md', 'references/style.md', 'references/sync.md', 'references/identity.md', 'scripts/drift.mjs', 'scripts/check.mjs', 'scripts/prose.mjs', 'tests/drift.test.mjs', 'hooks.json'])
+    checar(`035: existe ${base}/${a}`, existsSync(join(RAIZ, base, a)));
+  const doSkill = existsSync(join(RAIZ, base)) ? todosMd(join(RAIZ, base)).map((f) => readFileSync(f, 'utf8')).join('\n') : '';
+  checar('035: a skill não depende da pasta pessoal de quem a escreveu', doSkill !== '' && !doSkill.includes('.claude/skills/project-showcase'));
+
+  let plugin = {}; let cfg = {};
+  try { plugin = JSON.parse(t('.claude-plugin/plugin.json')); cfg = JSON.parse(t(`${base}/hooks.json`)); } catch { /* as checagens abaixo acusam */ }
+  checar('035: o plugin declara os hooks da documentação', plugin.hooks === `./${base}/hooks.json`, String(plugin.hooks));
+  const comando = (ev) => cfg.hooks?.[ev]?.[0]?.hooks?.[0]?.command || '';
+  checar('035: só SessionStart e PreToolUse no Bash', Object.keys(cfg.hooks || {}).sort().join(',') === 'PreToolUse,SessionStart' && cfg.hooks.PreToolUse[0].matcher === 'Bash');
+  for (const ev of ['SessionStart', 'PreToolUse']) checar(`035: o hook ${ev} usa a cópia do plugin`, comando(ev).includes('"${CLAUDE_PLUGIN_ROOT}/skills/project-showcase/scripts/drift.mjs"'), comando(ev));
+
+  if (existsSync(join(RAIZ, base, 'tests/drift.test.mjs'))) {
+    const r = spawnSync(process.execPath, ['--test', join(RAIZ, base, 'tests/drift.test.mjs')], { encoding: 'utf8' });
+    checar('035: os testes do drift.mjs passam', r.status === 0, (r.stdout + r.stderr).slice(-600));
+  }
+  // Comportamento: os comandos do hooks.json, como o Claude Code os roda, num projeto com código novo e texto velho
+  if (comando('PreToolUse') && existsSync(join(RAIZ, base, 'scripts/drift.mjs'))) {
+    const proj = mkdtempSync(join(tmpdir(), 'metodo-showcase-'));
+    try {
+      const git = (...a) => execFileSync('git', ['-C', proj, '-c', 'user.name=t', '-c', 'user.email=t@exemplo.com', ...a], { encoding: 'utf8', stdio: 'pipe' });
+      const rodar = (ev, command) => spawnSync('sh', ['-c', comando(ev)], { encoding: 'utf8', cwd: proj, env: { ...process.env, CLAUDE_PLUGIN_ROOT: RAIZ }, input: JSON.stringify({ hook_event_name: ev, tool_name: 'Bash', cwd: proj, tool_input: { command } }) });
+      git('init', '-q');
+      mkdirSync(join(proj, 'docs'));
+      writeFileSync(join(proj, 'a.js'), '1');
+      writeFileSync(join(proj, 'README.md'), '# P\n\n## Uso\n\nTexto.\n');
+      git('add', '-A'); git('commit', '-qm', 'x');
+      let r = rodar('PreToolUse', 'git push');
+      checar('035: projeto sem docs/showcase.json não é afetado', r.status === 0 && r.stdout === '', r.stdout + r.stderr);
+      writeFileSync(join(proj, 'docs/showcase.json'), JSON.stringify({ watch: ['*.js'], sections: [{ doc: 'README.md#uso', covers: ['a.js'] }] }));
+      const visto = spawnSync(process.execPath, [join(RAIZ, base, 'scripts/drift.mjs'), 'seen', '--all'], { cwd: proj, encoding: 'utf8' });
+      git('add', '-A'); git('commit', '-qm', 'mapa');
+      r = rodar('PreToolUse', 'git push');
+      checar('035: documentação em dia deixa o push passar', visto.status === 0 && r.status === 0 && r.stdout === '', visto.stderr + r.stdout + r.stderr);
+      writeFileSync(join(proj, 'a.js'), '2'); git('commit', '-qam', 'muda');
+      r = rodar('PreToolUse', 'git push');
+      checar('035: o hook do plugin recusa o push com a documentação atrasada', r.status === 0 && r.stdout.includes('"permissionDecision":"deny"') && r.stdout.includes('README.md#uso'), r.stdout + r.stderr);
+      r = rodar('PreToolUse', 'npm test');
+      checar('035: outro comando passa sem conferência', r.status === 0 && r.stdout === '', r.stdout + r.stderr);
+      r = rodar('SessionStart');
+      checar('035: a sessão começa sabendo o que ficou para trás', r.status === 0 && r.stdout.includes('additionalContext') && r.stdout.includes('README.md#uso'), r.stdout + r.stderr);
+    } finally { rmSync(proj, { recursive: true, force: true }); }
+  }
+
+  const N = '`metodo:project-showcase`';
+  const n1 = t('nucleo/01-fluxo-de-ponta-a-ponta.md');
+  const f8 = (n1.split('## Fase 8')[1] || '').split('\n## ')[0];
+  checar('035: a Fase 8 cria e mantém a documentação do produto com a skill', [N, 'docs/showcase.json', 'processo/telas/'].every((x) => f8.includes(x)));
+  for (const p of ['modelos/agentes/lead.md', 'modelos/agentes/builder.md', 'modelos/CLAUDE-projeto.md', 'README.md', 'skills/consultar/SKILL.md'])
+    checar(`035: ${p} cita a skill`, t(p).includes('metodo:project-showcase'));
+  for (const p of ['modelos/agentes/lead.md', 'modelos/agentes/builder.md'])
+    checar(`035: ${p} não publica sem a documentação por conta própria`, t(p).includes('SHOWCASE_SKIP'));
+  checar('035: decisão registrada e apontada pela 030', existsSync(join(RAIZ, 'decisoes/035-project-showcase-no-metodo.md')) && t('decisoes/030-metodo-como-plugin.md').includes('035-project-showcase-no-metodo.md'));
+  checar('035: VERSION é 22.0.0 ou maior', Number(versao.split('.')[0]) >= 22, versao);
 }
 
 // Resultado

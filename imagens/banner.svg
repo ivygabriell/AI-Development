@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" role="img" aria-labelledby="titulo descricao">
+<title id="titulo">IvyAIDevelopment</title>
+<desc id="descricao">Quatro PRs seguem por linhas paralelas até a main. O filtro, o teste e o texto chegam direto. O login para num selo amarelo, aprovo #12, à espera da pessoa.</desc>
+<style>svg{--bg:#FFFFFF;--ink:#1F2328;--muted:#59636E;--line:#8C959F;--lead:#5B6BD5;--ok:#318458;--okbg:#E8F6EE;--gate:#FFF4CF;--gateln:#93741D}
+.frame{fill:none;stroke:#D0D7DE}.t{font:750 54px -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;letter-spacing:-.02em;fill:var(--ink)}.p{font:400 25px -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;fill:var(--muted)}
+.c text,text.c{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:20px;font-weight:600;fill:var(--ink)}
+.l{stroke:var(--ok);stroke-width:5;fill:none}.w{stroke:var(--gateln);stroke-width:5;fill:none}.f{stroke:var(--line);stroke-width:5;fill:none;stroke-dasharray:3 13;stroke-linecap:round}.m{stroke:var(--lead);stroke-width:9;stroke-linecap:round}
+@media (prefers-color-scheme: dark){svg{--bg:#0D1117;--ink:#E6EDF3;--muted:#9198A1;--line:#6E7681;--lead:#8C9BFF;--ok:#3FB96F;--okbg:#0F2A1C;--gate:#332A0A;--gateln:#D4A72C}.frame{stroke:#30363D}}</style>
+<rect width="1280" height="400" rx="14" style="fill:var(--bg)"/><rect class="frame" x="0.5" y="0.5" width="1279" height="399" rx="14"/>
+<text class="t" x="60" y="158">IvyAIDevelopment</text>
+<text class="p" x="62" y="208">Agentes constroem o seu produto em</text><text class="p" x="62" y="242">tarefas pequenas. O que tem impacto</text><text class="p" x="62" y="276">espera por você.</text>
+<g class="c" transform="translate(16,0)">
+<path class="m" d="M1150 52V348"/>
+<path class="l" d="M640 84H1150M640 156H1150M640 316H1150"/>
+<path class="w" d="M640 236H800"/><path class="f" d="M1030 236H1140"/>
+<g style="fill:var(--bg);stroke:var(--ok)" stroke-width="5"><circle cx="640" cy="84" r="11"/><circle cx="640" cy="156" r="11"/><circle cx="640" cy="316" r="11"/><circle cx="640" cy="236" r="11" style="stroke:var(--gateln)"/></g>
+<g style="fill:var(--lead)"><circle cx="1150" cy="84" r="13"/><circle cx="1150" cy="156" r="13"/><circle cx="1150" cy="316" r="13"/></g><circle style="fill:var(--bg);stroke:var(--lead)" cx="1150" cy="236" r="13" stroke-width="4"/>
+<g><rect style="fill:var(--okbg);stroke:var(--ok)" x="690" y="64" width="208" height="40" rx="20" stroke-width="2"/><text x="794" y="91" text-anchor="middle">#10 filtro</text>
+<rect style="fill:var(--okbg);stroke:var(--ok)" x="740" y="136" width="208" height="40" rx="20" stroke-width="2"/><text x="844" y="163" text-anchor="middle">#11 teste</text>
+<rect style="fill:var(--okbg);stroke:var(--ok)" x="710" y="296" width="208" height="40" rx="20" stroke-width="2"/><text x="814" y="323" text-anchor="middle">#13 texto</text></g>
+<rect style="fill:var(--gate);stroke:var(--gateln)" x="800" y="206" width="230" height="60" rx="30" stroke-width="4"/><text x="915" y="243" text-anchor="middle" font-size="22">aprovo #12</text>
+<text x="686" y="222" text-anchor="start" style="fill:var(--muted);font-size:18px">#12 login</text>
+<text x="1174" y="206" style="fill:var(--lead)">main</text></g></svg>

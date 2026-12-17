@@ -1,0 +1,29 @@
+/* Gerado por identity.mjs a partir de identity.json. Não edite aqui. */
+:root {
+  --bg: #ffffff;
+  --surface: #f6f8fa;
+  --ink: #1f2328;
+  --muted: #59636e;
+  --line: #d0d7de;
+  --accent: #5b6bd5;
+  --on-accent: #ffffff;
+  --gate: #fff4cf;
+  --gate-line: #93741d;
+  --basic: #318458;
+  --font-heading: -apple-system, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif;
+  --font-body: -apple-system, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --radius: 12px;
+}
+@media screen and (prefers-color-scheme: dark) { :root {
+  --bg: #0d1117;
+  --surface: #161b22;
+  --ink: #e6edf3;
+  --muted: #9198a1;
+  --line: #30363d;
+  --accent: #8c9bff;
+  --on-accent: #0d1117;
+  --gate: #332a0a;
+  --gate-line: #d4a72c;
+  --basic: #3fb96f;
+} }
