@@ -107,16 +107,16 @@ const FONTES = /^(?:https:\/\/github\.com\/)?(?:addyosmani\/agent-skills|cloudfl
 const foraDasFontes = ARQUIVOS_VIVOS.filter((f) => [...readFileSync(f, 'utf8').matchAll(/npx\s+skills\s+add\s+(\S+)/g)].some(([, alvo]) => !FONTES.test(alvo)));
 checar('023: o fluxo só instala skills do Addy e da Cloudflare', foraDasFontes.length === 0, foraDasFontes.map((f) => relative(RAIZ, f)).join(', '));
 const NOMES_ANTIGOS = /\b(integradoras?|trabalhadoras?|coordenadoras?|Back e Dados|Design e Front|back-e-dados|design-e-front)\b/i;
-const comNomeAntigo = ARQUIVOS_VIVOS.flatMap((f) => readFileSync(f, 'utf8').split('\n').map((l, i) => (NOMES_ANTIGOS.test(l) ? `${f.slice(RAIZ.length + 1)}:${i + 1}` : null)).filter(Boolean));
+const comNomeAntigo = ARQUIVOS_VIVOS.flatMap((f) => readFileSync(f, 'utf8').split('\n').map((l, i) => (NOMES_ANTIGOS.test(l.replace(/\]\([^)]*decisoes\/[^)]*\)/g, ']')) ? `${f.slice(RAIZ.length + 1)}:${i + 1}` : null)).filter(Boolean));
 checar('nomes antigos dos papéis fora do histórico', comNomeAntigo.length === 0, comNomeAntigo.slice(0, 5).join(', '));
 
 // 2) Conteúdo mínimo de cada documento
 const readme = ler('README.md');
 // 17.6.0: README simples, com quatro imagens do fluxo (SVG acessível, claro e escuro) no lugar dos diagramas Mermaid
 {
-  const IMAGENS = ['imagens/fluxo.svg', 'imagens/trilhas.svg', 'imagens/equipe.svg', 'imagens/aprovacao.svg'];
+  const IMAGENS = ['imagens/banner.svg', 'imagens/caminho-do-pr.svg', 'imagens/fluxo.svg', 'imagens/trilhas.svg', 'imagens/equipe.svg', 'imagens/aprovacao.svg'];
   const imagensReadme = [...readme.matchAll(/!\[([^\]]*)\]\((imagens\/[^)]+\.svg)\)/g)].map(([, alt, cam]) => ({ alt, cam }));
-  checar('README: mostra as quatro imagens do fluxo', IMAGENS.every((c) => imagensReadme.some((i) => i.cam === c)), imagensReadme.map((i) => i.cam).join(', '));
+  checar('README: mostra o banner e as imagens do fluxo', IMAGENS.every((c) => imagensReadme.some((i) => i.cam === c)), imagensReadme.map((i) => i.cam).join(', '));
   for (const { alt, cam } of imagensReadme) {
     checar(`README: a imagem ${cam} tem texto alternativo que a descreve`, alt.trim().length >= 40);
     const svg = existsSync(join(RAIZ, cam)) ? ler(cam) : '';
@@ -128,6 +128,8 @@ const readme = ler('README.md');
   const textoSvg = (c) => (existsSync(join(RAIZ, c)) ? ler(c).replace(/<[^>]+>/g, ' ') : '');
   const conteudo = {
     'imagens/fluxo.svg': ['Você pede', 'Lead', 'Penpot', 'Plano', 'Builder', 'Revisão', 'Integra', 'Publica', 'Você aprova', 'aprovo #N'],
+    'imagens/banner.svg': ['IvyAIDevelopment', 'aprovo #12', 'main'],
+    'imagens/caminho-do-pr.svg': ['A Builder abre o PR', 'O CI confere a política', 'As personas revisam', 'lead-integra', 'precisa-da-sua-aprovacao', 'O hook confere', 'main'],
     'imagens/trilhas.svg': ['Básico', 'Padrão', 'Profundo', 'git revert', 'área sensível'],
     'imagens/equipe.svg': ['Você', 'Lead', 'Designer', 'Builder', 'Auditoria', 'Product', 'Architect', 'Nenhuma sessão abre outra', 'no máximo 4'],
     'imagens/aprovacao.svg': ['A Lead integra sozinha', 'aprovo #N', 'Segurança', 'Pagamentos', 'Dados', 'Contrato da API', 'Publicação em produção', 'git revert', 'regras', 'CI e infraestrutura', 'precisa-da-sua-aprovacao', 'lead-integra', 'GitHub'],
@@ -613,6 +615,13 @@ for (const arquivo of arquivosTexto) {
   }
 }
 
+// 22.0.1: a sincronização de pastas do macOS duplica arquivo como "nome 2.ext"; três entraram na 22.0.0
+{
+  const versionados = spawnSync('git', ['ls-files', '-coz', '--exclude-standard'], { cwd: RAIZ, encoding: 'utf8' }).stdout.split('\0');
+  const repetidos = versionados.filter((f) => / \d+(?=\.[^/]*$|$)/.test(f) && existsSync(join(RAIZ, f)));
+  checar('nenhum arquivo repetido pela sincronização ("nome 2.ext")', repetidos.length === 0, repetidos.join(', '));
+}
+
 // Decisão 016: o processo mora em processo/; fora do histórico, nenhum caminho antigo
 const CAMINHO_ANTIGO = /\bdocs\/(DESENVOLVIMENTO|memoria-do-projeto|requisitos|telas|agentes|referencias|seguranca|contrato-api|arquitetura|specs?)\b|(?<!processo\/)\bscripts\/(nova|remover)-tarefa/;
 const comCaminhoAntigo = ARQUIVOS_VIVOS.flatMap((f) => readFileSync(f, 'utf8').split('\n').map((l, i) => (CAMINHO_ANTIGO.test(l) ? `${f.slice(RAIZ.length + 1)}:${i + 1}` : null)).filter(Boolean));
@@ -1016,11 +1025,17 @@ checar('030: a Builder constrói uma issue por sessão; a Lead abre a próxima',
   checar('030: o CLAUDE.md do projeto manda consultar o método pela skill metodo:consultar', ler('modelos/CLAUDE-projeto.md').includes('metodo:consultar'));
   checar('030: o prompt da Lead cita /metodo:lead', ler('modelos/prompt-lead.md').includes('/metodo:lead'));
   checar('030: decisão registrada', existsSync(join(RAIZ, 'decisoes/030-metodo-como-plugin.md')));
-  // README técnico: instalação pelo plugin, as fontes e todas as skills usadas
-  for (const t of ['/plugin marketplace add ivygabriell/AI-Development', '/plugin install metodo@metodo-de-desenvolvimento', '/metodo:novo-projeto', '/metodo:lead', '/metodo:atualizar-projeto', 'metodo:consultar', 'https://code.claude.com/docs/en/plugins', 'git clone https://github.com/ivygabriell/AI-Development'])
+  // 22.1.0: as tabelas de consulta saíram do README, que explica e aponta para elas
+  const consulta = existsSync(join(RAIZ, 'docs/reference.md')) ? ler('docs/reference.md') : '';
+  checar('README: aponta para as tabelas de consulta', readme.includes('](docs/reference.md)'));
+  checar('README: mostra a demonstração gravada, com o quadro parado e a origem', readme.includes('](imagens/demonstracao.gif)') && ['imagens/demonstracao.gif', 'imagens/demonstracao-poster.png', 'imagens/src/gravar.sh'].every((f) => existsSync(join(RAIZ, f))));
+  const mapaDoc = existsSync(join(RAIZ, 'docs/showcase.json')) ? JSON.parse(ler('docs/showcase.json')) : { sections: [] };
+  checar('035: o README deste repositório está ligado ao código, e toda seção do mapa foi conferida', mapaDoc.sections.some((s) => s.doc.startsWith('README.md#')) && mapaDoc.sections.every((s) => existsSync(join(RAIZ, s.doc.split('#')[0])) && s.seen));
+  // README técnico: instalação pelo plugin e as fontes
+  for (const t of ['/plugin marketplace add ivygabriell/IvyAIDevelopment', '/plugin install metodo@metodo-de-desenvolvimento', '/metodo:novo-projeto', '/metodo:lead', '/metodo:atualizar-projeto', 'metodo:consultar', 'https://code.claude.com/docs/en/plugins', 'git clone https://github.com/ivygabriell/IvyAIDevelopment'])
     checar(`README técnico: cita ${t}`, readme.includes(t));
-  for (const sk of [...SKILLS_ADDY, 'using-agent-skills', 'security-audit']) checar(`README técnico: lista a skill ${sk}`, readme.includes(`\`${sk}\``));
-  for (const pe of ['code-reviewer', 'test-engineer', 'security-auditor', 'accessibility-auditor', 'web-performance-auditor']) checar(`README técnico: lista a persona ${pe}`, readme.includes(`\`${pe}\``));
+  for (const sk of [...SKILLS_ADDY, 'using-agent-skills', 'security-audit']) checar(`docs/reference.md: lista a skill ${sk}`, consulta.includes(`\`${sk}\``));
+  for (const pe of ['code-reviewer', 'test-engineer', 'security-auditor', 'accessibility-auditor', 'web-performance-auditor']) checar(`docs/reference.md: lista a persona ${pe}`, consulta.includes(`\`${pe}\``));
   checar('README técnico: mostra os SHAs fixados das duas fontes', readme.includes(fontesJ['agent-skills']?.sha?.slice(0, 7)) && readme.includes(fontesJ['security-audit']?.sha?.slice(0, 7)));
 }
 

@@ -21,9 +21,9 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helveti
 <text class="s m" x="30" y="70">Você aprova só o que é maior. A Lead integra o resto e lista tudo no resumo por marco.</text>
 <rect class="gate" x="30" y="94" width="435" height="380" rx="12" stroke-width="1.5"/>
 <text class="b" x="52" y="132">Precisa da sua aprovação</text>
-<rect class="pgate" x="52" y="146" width="200" height="24" rx="12"/>
-<text class="code ptext" x="66" y="162">precisa-da-sua-aprovacao</text>
-<text class="s m" x="262" y="163">e você escreve aprovo #N</text>
+<rect class="pgate" x="52" y="146" width="212" height="24" rx="12"/>
+<text class="code ptext" x="158" y="162" text-anchor="middle">precisa-da-sua-aprovacao</text>
+<text class="s m" x="274" y="163">e você escreve aprovo #N</text>
 <circle class="dgate" cx="58" cy="203.5" r="4"/>
 <text class="s" x="72" y="208">Segurança: login, permissões, segredos, vulnerabilidade</text>
 <circle class="dgate" cx="58" cy="235.5" r="4"/>
@@ -41,9 +41,9 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helveti
 <text class="s m" x="52" y="446">Funcionalidade nova continua na aprovação do plano.</text>
 <rect class="basic" x="495" y="94" width="435" height="380" rx="12" stroke-width="1.5"/>
 <text class="b" x="517" y="132">A Lead integra sozinha</text>
-<rect class="pbasic" x="517" y="146" width="106" height="24" rx="12"/>
-<text class="code ptext" x="531" y="162">lead-integra</text>
-<text class="s m" x="633" y="163">todo o resto, mesmo fora do plano</text>
+<rect class="pbasic" x="517" y="146" width="124" height="24" rx="12"/>
+<text class="code ptext" x="579" y="162" text-anchor="middle">lead-integra</text>
+<text class="s m" x="651" y="163">todo o resto, mesmo fora do plano</text>
 <circle class="dbasic" cx="523" cy="203.5" r="4"/>
 <text class="s" x="537" y="208">Bug, refatoração, teste e documentação</text>
 <circle class="dbasic" cx="523" cy="235.5" r="4"/>

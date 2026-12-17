@@ -1,5 +1,5 @@
 ---
-description: Dá o caminho da cópia do método AI Development instalada pelo plugin (núcleo, modelos, referências dos papéis, decisões). Use quando uma sessão precisar das regras do método ou o harness mandar ler algo "da cópia do método".
+description: Dá o caminho da cópia do método IvyAIDevelopment instalada pelo plugin (núcleo, modelos, referências dos papéis, decisões). Use quando uma sessão precisar das regras do método ou o harness mandar ler algo "da cópia do método".
 ---
 
 # Consultar o método

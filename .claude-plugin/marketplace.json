@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "metodo-de-desenvolvimento",
-  "description": "O método AI Development e as duas fontes de skills que ele usa, fixadas pelo SHA de fontes.json.",
+  "description": "O método IvyAIDevelopment e as duas fontes de skills que ele usa, fixadas pelo SHA de fontes.json.",
   "owner": {
     "name": "ivygabriell"
   },
