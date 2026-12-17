@@ -195,7 +195,7 @@ Ao mudar o commit ou a base, confirme de novo as verificações e revisões afet
 
 - **Entrada:** `main` verde.
 - **Passos:** confirme a versão e o alvo da publicação. Para ajuste básico, verifique o ponto alterado após publicar e saiba como voltar. Amplie a verificação conforme o risco: configuração, endereço público, indexação, desempenho, acessibilidade, monitoramento e recuperação. Se houver dados fictícios de exemplo, **uma trava automática** impede a publicação enquanto eles existirem.
-- **Auditoria completa de segurança:** antes da primeira publicação e após mudança relevante de exposição ou controles, a Lead propõe o escopo da `security-audit` da Cloudflare e, com a aprovação, abre a sessão Auditoria. A auditoria custa cota e abre muitos subagentes, então a pessoa aprova o escopo ou registra a dispensa. Achado `confirmed` crítico ou alto bloqueia a publicação até a correção. [Roteiro de segurança](03-skills-e-testes.md#revisão-de-segurança)
+- **Auditoria completa de segurança:** antes da primeira publicação e após mudança relevante de exposição ou controles, a Lead propõe o escopo da `security-audit` da Cloudflare e, com a aprovação, abre a sessão Auditoria. A auditoria custa cota e abre muitos subagentes, então a pessoa aprova o escopo e a estimativa ou registra a dispensa. Achado `critical` ou `high`, confirmado ou ainda sem conferência, bloqueia a publicação, e uma auditoria incompleta não a libera. [Roteiro de segurança](03-skills-e-testes.md#revisão-de-segurança)
 - **Resultado:** o produto no ar.
 - **Portão:** a pessoa autoriza a publicação. Se publicar for efeito do merge, esse portão vem antes de integrar. No Profundo, registre também o que observar após publicar e quando interromper ou reverter.
 

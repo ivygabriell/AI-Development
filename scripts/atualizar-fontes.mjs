@@ -22,7 +22,8 @@ const EXTENSOES = /\.(md|json|sh|yml|yaml|mjs)$/;
 function falhar(msg) { process.stderr.write(`${msg}\n`); process.exit(2); }
 
 function gh(caminho) {
-  const r = spawnSync(process.env.FONTES_GH || 'gh', ['api', caminho], { encoding: 'utf8' });
+  // A comparação traz os diffs e passa fácil de 1 MB, o limite padrão do spawnSync
+  const r = spawnSync(process.env.FONTES_GH || 'gh', ['api', caminho], { encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 });
   if (r.status !== 0) return null;
   try { return JSON.parse(r.stdout); } catch { return null; }
 }
@@ -49,7 +50,8 @@ for (const [nome, f] of Object.entries(fontes)) {
   if (!atual?.sha) falhar(`Não consegui ler o último commit de ${f.repo}.`);
   if (atual.sha === f.sha) continue;
   const release = gh(`repos/${f.repo}/releases/latest`);
-  const comparacao = gh(`repos/${f.repo}/compare/${f.sha}...${atual.sha}`) || {};
+  const comparacao = gh(`repos/${f.repo}/compare/${f.sha}...${atual.sha}`);
+  if (!comparacao) falhar(`Não consegui ler a comparação de ${f.repo}.`);
   mudancas.push({ nome, repo: f.repo, de: f.sha, para: atual.sha, versao: release?.tag_name || f.versao || null, comparacao });
 }
 

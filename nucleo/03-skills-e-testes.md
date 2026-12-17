@@ -1,6 +1,6 @@
 # 03 · Testes e auditoria de segurança
 
-Escolha a [trilha por impacto](01-fluxo-de-ponta-a-ponta.md#impacto-da-tarefa) antes de escolher as skills e o alcance da verificação. As práticas vêm do [Agent Skills](https://github.com/addyosmani/agent-skills/tree/57d90c8b288b6d87787e6451f24af6e095ef4488) e, na auditoria completa, da [`security-audit` da Cloudflare](https://github.com/cloudflare/security-audit-skill/tree/c1c8a8c1471069fb0e188eeaff69b8e8db6564a8) ([decisão 023](../decisoes/023-addy-e-cloudflare-como-fontes.md)). Este arquivo diz quando cada uma entra, quem decide e que evidência fica. O passo a passo está nas skills.
+Escolha a [trilha por impacto](01-fluxo-de-ponta-a-ponta.md#impacto-da-tarefa) antes de escolher as skills e o alcance da verificação. As práticas vêm do [Agent Skills](https://github.com/addyosmani/agent-skills/tree/57d90c8b288b6d87787e6451f24af6e095ef4488) e, na auditoria completa, da [`security-audit` da Cloudflare](https://github.com/cloudflare/security-audit-skill/tree/15939b9ecd55c2dcf402c1fb053d370ac94da467) ([decisão 023](../decisoes/023-addy-e-cloudflare-como-fontes.md)). Este arquivo diz quando cada uma entra, quem decide e que evidência fica. O passo a passo está nas skills.
 
 ## Como carregar uma skill
 
@@ -27,21 +27,42 @@ Uma skill só vale quando é carregada. Citar o nome no harness não basta: o ag
 
 ## Revisão de segurança
 
-São duas fontes com papéis separados. `security-and-hardening` e a persona `security-auditor`, do Addy, cuidam do mapa de riscos e da revisão do dia a dia. A `security-audit` da Cloudflare faz a auditoria completa do repositório: reconhecimento, busca guiada por cobertura, validação adversária de cada candidato e relatório com os vereditos `confirmed`, `needs_validation` e `rejected`. O mapa de riscos sai do guia do Architect, que a Lead aplica. A revisão de cada PR é da persona `security-auditor`, chamada pela Lead. A auditoria completa roda numa sessão que a Lead abre com a skill da Cloudflare.
+São duas fontes com papéis separados. `security-and-hardening` e a persona `security-auditor`, do Addy, cuidam do mapa de riscos e da revisão do dia a dia. A `security-audit` da Cloudflare faz a auditoria completa do repositório, por padrão como revisão por unidades: um revisor lê cada grupo de arquivos, um segundo agente confere cada achado, e uma passagem cruzada resolve o que ficou aberto entre as unidades ([decisão 036](../decisoes/036-auditoria-por-unidades.md)). O mapa de riscos sai do guia do Architect, que a Lead aplica. A revisão de cada PR é da persona `security-auditor`, chamada pela Lead. A auditoria completa roda numa sessão que a Lead abre com a skill da Cloudflare.
 
 | Momento | Fonte | Resultado |
 |---|---|---|
 | Fase 2, primeiro mapa de riscos | `security-and-hardening` | Quem usa, os dados, as fronteiras de confiança e os controles, em `processo/seguranca.md`, e os controles como critérios de aceite. |
 | Revisão de PR sensível ou correção de vulnerabilidade | `security-and-hardening` e a persona `security-auditor` | Veredito, achados com gravidade e correção verificável. |
-| Fase 7, antes da primeira publicação e após mudança relevante de exposição ou controles | `security-audit` da Cloudflare, com escopo e custo aprovados pela pessoa ou dispensa registrada | Relatório privado, ledger de cobertura e triagem dos achados no mapa de riscos. |
+| Fase 7, antes da primeira publicação e após mudança relevante de exposição ou controles | `security-audit` da Cloudflare, com escopo e custo aprovados pela pessoa ou dispensa registrada | Relatório privado, com os achados, os vereditos e as lacunas, e a triagem no mapa de riscos. |
 
 **Na auditoria completa:**
 
-- A Lead leva motivo, escopo, commit e limite ao portão da pessoa. A skill abre muitos subagentes, então é gatilho de custo.
-- O relatório fica fora do repositório. O padrão da Cloudflare é `~/security-audit-skill/<repo>/run-<N>`, e evidência sensível só circula em canal privado.
-- A skill só executa código do projeto numa sandbox imposta pelo sistema: sem rede, com ambiente limpo e limites de recurso. Sem essa sandbox, o que depender de execução fica como `needs_validation`.
-- Cada achado `confirmed` vira uma issue de correção com teste defensivo. Um achado `confirmed` crítico ou alto bloqueia a publicação até a correção. Um `needs_validation` vira pendência com o fato que falta conferir, e o de infraestrutura vai para uma Builder de CI e publicação.
-- Rodadas novas somam cobertura. Registre no mapa de riscos o commit e o que cada rodada cobriu.
+- **Custo.** A skill abre muitos subagentes, então é gatilho de custo. A Lead carrega a `security-audit:security-audit` e roda o `advise.cjs` dela no commit a auditar. O script só lê o repositório e devolve os passos, a estimativa de agentes e horas e as perguntas para a pessoa. A Lead leva isso ao portão, com o motivo, o escopo e o limite.
+- **O que só a pessoa autoriza, além do custo:**
+  - a consulta de dependências, que envia nomes e versões de pacotes públicos ao OSV e aos registros de pacotes;
+  - seguir ou pular links simbólicos, quando o script os encontrar;
+  - ler outro repositório.
+- **Entrada.** O mapa `processo/seguranca.md` entra como modelo de ameaças (`--threat-model`).
+- **Saída.** Tudo fica fora do repositório, em `~/security-audit-skill/<repo>/run-<N>`. Evidência sensível só circula em canal privado. O relatório é o `FINAL-REPORT.md`.
+- **Execução.** A revisão por unidades só lê o código e não executa nada do projeto.
+
+**Triagem do `FINAL-REPORT.md`.** Vale a gravidade dada pela conferência. Sem ela, vale a do revisor.
+
+| Veredito | O que a Lead faz |
+|---|---|
+| `confirmed` | Abre uma issue de correção com teste defensivo. Se for `critical` ou `high`, bloqueia a publicação até a correção. |
+| `unclear` ou sem conferência | Se for `critical` ou `high`, bloqueia do mesmo jeito, até a correção ou até uma conferência que o refute. Os demais viram pendência. |
+| `primitive` | Fraqueza real que sozinha não dá ataque. Vira pendência com o que falta para virar um. Bloqueia se a etapa de cadeia (*chain step*) a ligar a um ataque `critical` ou `high`. |
+| `refuted` ou `not-security` | Lê o motivo e a linha citada antes de fechar. A conferência também é feita por um modelo e pode errar. |
+| Fatos para quem mantém | Pendência com o fato a conferir fora do código. O de infraestrutura vai para uma Builder de CI e publicação. |
+
+- **Auditoria incompleta não libera a publicação.** O relatório lista as lacunas: unidade sem revisão, achado sem conferência, passo indicado que não rodou. A Lead completa o passo ou leva a lacuna à pessoa, que decide.
+- **Só quem decide aceitar um achado `critical` ou `high` sem correção é a pessoa.** A Lead registra o motivo no mapa de riscos.
+- **As próximas rodadas partem do `baseline.json`.** Com ele, a skill relê só as unidades que mudaram. O arquivo lista defeitos ainda abertos e fica junto do relatório, nunca no repositório. Registre no mapa de riscos o commit e o escopo de cada rodada.
+
+**Auditoria em seis fases.** É o modo mais caro da skill: pela medição dela, de 120 a 150 agentes e de 6 a 9 horas. Use só quando a pessoa pedir ou quando um achado `critical` ou `high` precisar ser reproduzido, com escopo limitado e aprovação própria. Nela, código do projeto só roda numa sandbox imposta pelo sistema: sem rede, com ambiente limpo e limites de recurso. Sem essa sandbox, o que depende de execução nas seis fases fica como `needs_validation` e segue a regra do `unclear`.
+
+A skill também revisa um PR isolado. O método não usa esse modo: a revisão de cada PR continua com a persona `security-auditor`.
 
 ## Testes: micro e macro
 

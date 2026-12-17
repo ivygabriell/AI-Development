@@ -25,7 +25,7 @@
       "source": {
         "source": "github",
         "repo": "cloudflare/security-audit-skill",
-        "sha": "c1c8a8c1471069fb0e188eeaff69b8e8db6564a8"
+        "sha": "15939b9ecd55c2dcf402c1fb053d370ac94da467"
       },
       "description": "A skill security-audit, da Cloudflare, para a auditoria completa de segurança, no SHA que o método usa."
     }

@@ -29,7 +29,7 @@ O dono de uma barbearia pede um site de agendamento com login dos clientes. O pe
 5. **Builder constrói.** Cada issue ganha uma sessão nova, a **Builder**. Ela trabalha numa **worktree**, uma pasta separada do mesmo repositório, para não pisar nos arquivos de outra sessão. O teste vem primeiro e precisa falhar antes do código, porque um teste que já passava não mostra que o código novo funciona.
 6. **Revisão.** Quem revisa são as **personas**, especialistas em código, testes ou segurança que começam sem ter visto a conversa de quem construiu.
 7. **Integra.** A Lead junta os pareceres e leva a mudança para a `main`, a versão oficial do projeto.
-8. **Publica.** O site vai ao ar quando você autoriza. Antes da primeira publicação, a Lead propõe uma auditoria completa de segurança, feita com a `security-audit` da Cloudflare.
+8. **Publica.** O site vai ao ar quando você autoriza. Antes da primeira publicação, a Lead propõe uma auditoria completa de segurança, feita com a `security-audit` da Cloudflare, e mostra a estimativa de custo. Um achado de gravidade `critical` ou `high` segura a publicação.
 
 Se a tarefa revela algo que o plano não cobre, a Builder para e pergunta à Lead. [Fases e portões](nucleo/01-fluxo-de-ponta-a-ponta.md)
 
@@ -119,7 +119,7 @@ A instalação traz três plugins. As duas fontes externas vêm numa versão fix
 |---|---|---|---|
 | `metodo` | [ivygabriell/IvyAIDevelopment](https://github.com/ivygabriell/IvyAIDevelopment) | a do [VERSION](VERSION) | As skills do método e a cópia do núcleo, dos modelos e do gerador |
 | `agent-skills` | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | `57d90c8` (0.6.19) | 26 skills, 5 personas e os comandos `/agent-skills:*` |
-| `security-audit` | [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | `c1c8a8c` | A skill `security-audit`, da auditoria completa de segurança |
+| `security-audit` | [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | `15939b9` | A skill `security-audit`, da auditoria completa de segurança |
 
 Depois do `/metodo:novo-projeto`, ajuste os caminhos sensíveis em `processo/aprovacoes.json` à sua stack. Se houver tela, conecte o Penpot pelo [servidor MCP oficial](https://help.penpot.app/mcp/). No [Orca](https://github.com/stablyai/orca), mantenha **Nested worker depth = 1**, porque só a Lead abre sessões. [O que o gerador cria](docs/reference.md#o-que-o-gerador-cria)
 
