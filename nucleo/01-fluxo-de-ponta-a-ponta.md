@@ -6,7 +6,7 @@ As dez fases (0 a 9) são a referência da ideia ao fechamento. O impacto da tar
 
 O método usa só duas fontes de skills ([decisão 023](../decisoes/023-addy-e-cloudflare-como-fontes.md)). O [Agent Skills](https://github.com/addyosmani/agent-skills) do Addy Osmani orienta todas as fases. A [`security-audit` da Cloudflare](https://github.com/cloudflare/security-audit-skill) faz a auditoria completa de segurança. Este núcleo não reescreve as skills: ele diz quando cada uma entra, quem decide e onde fica a evidência.
 
-| Fase do AI Development | Prática do Addy | Entrega |
+| Fase do IvyAIDevelopment | Prática do Addy | Entrega |
 |---|---|---|
 | 0–1 · Entender e investigar | `interview-me`, `idea-refine`, `context-engineering` e `source-driven-development`, conforme a lacuna | Intenção, estado atual e referências verificadas |
 | 2 · Definir | `spec-driven-development`, `constraint-driven-development` e, se houver fronteira sensível, `security-and-hardening` | `SPEC.md`, `CONSTRAINTS.md` e riscos, conforme a trilha |

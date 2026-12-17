@@ -1,12 +1,12 @@
 {
   "name": "metodo",
-  "version": "22.0.0",
-  "description": "AI Development: o método de desenvolvimento para o Claude Code. Prepara o projeto, abre a Lead, mantém o README e a documentação em dia com o código e instala o Agent Skills e a security-audit nas versões fixadas pelo método.",
+  "version": "22.1.0",
+  "description": "IvyAIDevelopment: o método de desenvolvimento para o Claude Code. Prepara o projeto, abre a Lead, mantém o README e a documentação em dia com o código e instala o Agent Skills e a security-audit nas versões fixadas pelo método.",
   "author": {
     "name": "ivygabriell"
   },
-  "homepage": "https://github.com/ivygabriell/AI-Development",
-  "repository": "https://github.com/ivygabriell/AI-Development",
+  "homepage": "https://github.com/ivygabriell/IvyAIDevelopment",
+  "repository": "https://github.com/ivygabriell/IvyAIDevelopment",
   "keywords": [
     "metodo",
     "lead",

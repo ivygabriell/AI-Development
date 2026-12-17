@@ -1,0 +1,12 @@
+{
+  "name": "IvyAIDevelopment",
+  "tagline": "Agentes constroem o seu produto em tarefas pequenas. O que tem impacto espera por você.",
+  "lang": "pt-BR",
+  "tone": "direto e neutro, com termos técnicos explicados",
+  "motif": "linhas de PR que chegam à main, com um selo amarelo onde a pessoa aprova",
+  "colors": { "bg": "#ffffff", "surface": "#f6f8fa", "ink": "#1f2328", "muted": "#59636e", "line": "#d0d7de", "accent": "#5b6bd5", "onAccent": "#ffffff", "gate": "#fff4cf", "gateLine": "#93741d", "basic": "#318458" },
+  "dark": { "bg": "#0d1117", "surface": "#161b22", "ink": "#e6edf3", "muted": "#9198a1", "line": "#30363d", "accent": "#8c9bff", "onAccent": "#0d1117", "gate": "#332a0a", "gateLine": "#d4a72c", "basic": "#3fb96f" },
+  "fonts": { "heading": "-apple-system, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif", "body": "-apple-system, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif", "mono": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" },
+  "radius": "12px",
+  "sources": { "colors": "imagens/fluxo.svg", "fonts": "imagens/fluxo.svg", "motif": "imagens/fluxo.svg (selos Você aprova) e decisoes/034-aprovacao-so-no-que-e-maior.md" }
+}

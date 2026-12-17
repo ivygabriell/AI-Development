@@ -1,0 +1,229 @@
+{
+  "watch": [
+    "modelos/**",
+    "nucleo/**",
+    "scripts/**",
+    "skills/**",
+    ".claude-plugin/**"
+  ],
+  "ignore": [
+    "scripts/verificar.mjs",
+    ".claude-plugin/plugin.json",
+    "modelos/agentes/_modelo-harness.md",
+    "skills/project-showcase/{README.md,assets/**,docs/**,examples/**,references/**,scripts/**,tests/**}"
+  ],
+  "sections": [
+    {
+      "doc": "README.md#como-funciona",
+      "covers": [
+        "nucleo/01-fluxo-de-ponta-a-ponta.md",
+        "nucleo/03-skills-e-testes.md"
+      ],
+      "media": [
+        "imagens/fluxo.svg"
+      ],
+      "seen": {
+        "nucleo/01-fluxo-de-ponta-a-ponta.md": "a805694ac226",
+        "nucleo/03-skills-e-testes.md": "a0fe931af598"
+      },
+      "text": "d73a8b47ed2b"
+    },
+    {
+      "doc": "README.md#o-caminho-de-um-pr",
+      "covers": [
+        "modelos/aprovacoes.json",
+        "modelos/politica-de-integracao.mjs",
+        "modelos/ci-politica.yml",
+        "modelos/hooks/{guardar-integracao,registrar-aprovacao,registro}.mjs",
+        "nucleo/05-git-github-e-ci.md"
+      ],
+      "media": [
+        "imagens/caminho-do-pr.svg",
+        "imagens/banner.svg",
+        "imagens/src/demonstracao.json"
+      ],
+      "seen": {
+        "modelos/aprovacoes.json": "a617cc23e2ee",
+        "modelos/ci-politica.yml": "3fcf6dcdf8f1",
+        "modelos/hooks/guardar-integracao.mjs": "c519be14da45",
+        "modelos/hooks/registrar-aprovacao.mjs": "930067b6e301",
+        "modelos/hooks/registro.mjs": "e42ff2d898ba",
+        "modelos/politica-de-integracao.mjs": "9e744c6671ea",
+        "nucleo/05-git-github-e-ci.md": "42824850e083"
+      },
+      "text": "6de6667b6347"
+    },
+    {
+      "doc": "README.md#quanto-cuidado-cada-tarefa-recebe",
+      "covers": [
+        "nucleo/01-fluxo-de-ponta-a-ponta.md"
+      ],
+      "media": [
+        "imagens/trilhas.svg"
+      ],
+      "seen": {
+        "nucleo/01-fluxo-de-ponta-a-ponta.md": "a805694ac226"
+      },
+      "text": "cb368c6af73b"
+    },
+    {
+      "doc": "README.md#quem-faz-o-quê",
+      "covers": [
+        "modelos/agentes/**",
+        "nucleo/02-sessoes-e-papeis.md"
+      ],
+      "media": [
+        "imagens/equipe.svg"
+      ],
+      "seen": {
+        "modelos/agentes/architect.md": "cda1546877a0",
+        "modelos/agentes/builder.md": "574ebbc21e46",
+        "modelos/agentes/designer.md": "df3811ec8909",
+        "modelos/agentes/lead.md": "9b7068174cb0",
+        "modelos/agentes/product.md": "90d7ae4f2bbc",
+        "nucleo/02-sessoes-e-papeis.md": "a402ea2bee7f"
+      },
+      "text": "08ac266cf211"
+    },
+    {
+      "doc": "README.md#como-saber-que-as-skills-foram-usadas",
+      "covers": [
+        "modelos/skills-carregadas.mjs",
+        "modelos/hooks/registrar-skill.mjs"
+      ],
+      "seen": {
+        "modelos/hooks/registrar-skill.mjs": "7663e1868c37",
+        "modelos/skills-carregadas.mjs": "7b308dbe34c8"
+      },
+      "text": "caf056418379"
+    },
+    {
+      "doc": "README.md#como-a-documentação-acompanha-o-código",
+      "covers": [
+        "skills/project-showcase/SKILL.md",
+        "skills/project-showcase/hooks.json"
+      ],
+      "seen": {
+        "skills/project-showcase/SKILL.md": "b88dce1bb878",
+        "skills/project-showcase/hooks.json": "0ee6050a6dfa"
+      },
+      "text": "c6a0e042f008"
+    },
+    {
+      "doc": "README.md#quem-aprova-o-quê",
+      "covers": [
+        "modelos/aprovacoes.json",
+        "nucleo/01-fluxo-de-ponta-a-ponta.md"
+      ],
+      "media": [
+        "imagens/aprovacao.svg"
+      ],
+      "seen": {
+        "modelos/aprovacoes.json": "a617cc23e2ee",
+        "nucleo/01-fluxo-de-ponta-a-ponta.md": "a805694ac226"
+      },
+      "text": "ce42939fc7bf"
+    },
+    {
+      "doc": "README.md#como-usar",
+      "covers": [
+        "skills/{lead,novo-projeto}/SKILL.md",
+        "modelos/prompt-*.md"
+      ],
+      "seen": {
+        "modelos/prompt-auditoria-de-referencia.md": "eba5447bec6a",
+        "modelos/prompt-builder.md": "a21e8d90ae79",
+        "modelos/prompt-lead-orca.md": "ef9e305e23f1",
+        "modelos/prompt-lead.md": "ec9c6d802023",
+        "modelos/prompt-sessao-do-metodo.md": "798012d23e00",
+        "skills/lead/SKILL.md": "f73fe89551fe",
+        "skills/novo-projeto/SKILL.md": "1f6d209cd2d9"
+      },
+      "text": "9d982ab9ada5"
+    },
+    {
+      "doc": "README.md#adotar-em-um-projeto-novo",
+      "covers": [
+        ".claude-plugin/marketplace.json",
+        "fontes.json",
+        "scripts/atualizar-fontes.mjs",
+        "scripts/novo-projeto.sh",
+        "skills/{atualizar-projeto,consultar,novo-projeto}/SKILL.md"
+      ],
+      "seen": {
+        ".claude-plugin/marketplace.json": "c86818a9be8e",
+        "fontes.json": "8093d1265256",
+        "scripts/atualizar-fontes.mjs": "9c908d04de81",
+        "scripts/novo-projeto.sh": "c60d0a533e76",
+        "skills/atualizar-projeto/SKILL.md": "1460654102df",
+        "skills/consultar/SKILL.md": "6e2fe1a43556",
+        "skills/novo-projeto/SKILL.md": "1f6d209cd2d9"
+      },
+      "text": "ed1a8662a1ca"
+    },
+    {
+      "doc": "README.md#como-este-repositório-cresce",
+      "covers": [
+        "nucleo/04-referencias-e-engenharia-reversa.md",
+        "CLAUDE.md"
+      ],
+      "seen": {
+        "CLAUDE.md": "2322dc06904b",
+        "nucleo/04-referencias-e-engenharia-reversa.md": "607f2f619299"
+      },
+      "text": "d4182555b166"
+    },
+    {
+      "doc": "docs/reference.md#skills",
+      "covers": [
+        "modelos/referencias/**",
+        "fontes.json"
+      ],
+      "seen": {
+        "fontes.json": "8093d1265256",
+        "modelos/referencias/architect.md": "2d1750b52b99",
+        "modelos/referencias/builder.md": "24a077ff995f",
+        "modelos/referencias/designer.md": "3c9def4560f4",
+        "modelos/referencias/lead.md": "8de107adc3ed",
+        "modelos/referencias/product.md": "ba3b687df5d4"
+      },
+      "text": "fdcd22312e3a"
+    },
+    {
+      "doc": "docs/reference.md#o-que-o-gerador-cria",
+      "covers": [
+        "scripts/novo-projeto.sh",
+        "modelos/{CLAUDE-projeto,memoria-do-projeto,modelo-*,pull_request_template}.md",
+        "modelos/*.{yml,sh}",
+        "modelos/claude-settings.json"
+      ],
+      "seen": {
+        "modelos/CLAUDE-projeto.md": "d92e3cf4a943",
+        "modelos/ci-node.yml": "d7876c2e5bbe",
+        "modelos/ci-politica.yml": "3fcf6dcdf8f1",
+        "modelos/claude-settings.json": "861cbc0fc905",
+        "modelos/issue-bug.yml": "f03229b963fa",
+        "modelos/issue-config.yml": "190ceaeeb200",
+        "modelos/issue-tarefa.yml": "57ba4db7da01",
+        "modelos/memoria-do-projeto.md": "1df69937e159",
+        "modelos/modelo-criterios-de-aceite.md": "9c3925f47a27",
+        "modelos/modelo-requisitos.md": "2c6a0fff3d98",
+        "modelos/nova-tarefa.sh": "31f775022b46",
+        "modelos/pull_request_template.md": "7c6cea4f0b67",
+        "modelos/remover-tarefa.sh": "d368a413a717",
+        "scripts/novo-projeto.sh": "c60d0a533e76"
+      },
+      "text": "40017e4466a5"
+    },
+    {
+      "doc": "imagens/src/identity.json",
+      "covers": [
+        "imagens/fluxo.svg"
+      ],
+      "seen": {
+        "imagens/fluxo.svg": "4129347e7f4d"
+      },
+      "text": "4b12da7130c9"
+    }
+  ]
+}

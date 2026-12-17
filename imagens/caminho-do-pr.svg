@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="590" viewBox="0 0 960 590" role="img" aria-labelledby="titulo descricao">
+<title id="titulo">O caminho de um PR até a main</title>
+<desc id="descricao">Cinco passos com dois PRs da barbearia. 1: a Builder abre o PR e declara a trilha. 2: o CI compara os arquivos tocados com a política. 3: as personas revisam com contexto limpo. 4: os caminhos se separam. O PR 10, do filtro, recebe a etiqueta lead-integra e segue. O PR 12, do login, recebe a etiqueta precisa-da-sua-aprovacao e espera a pessoa escrever aprovo #12. 5: no merge, um hook confere o commit, as skills e as personas exigidas e a aprovação, quando pedida. Só então o PR entra na main.</desc>
+<style>
+.bg{fill:#FFFFFF}.frame{fill:none;stroke:#D0D7DE}
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;fill:#1F2328}
+.m{fill:#59636E}.h{font-size:22px;font-weight:700}.b{font-size:16px;font-weight:650}.s{font-size:13.5px}.x{font-size:11px;font-weight:700;letter-spacing:.06em}.n{font-size:14px;font-weight:700;fill:#FFFFFF}
+.card{fill:#F6F8FA;stroke:#D0D7DE}.lead{fill:#EEF1FF;stroke:#5B6BD5}.you{fill:#FFFFFF;stroke:#1F2328}
+.basic{fill:#E8F6EE;stroke:#318458}.std{fill:#E8F1FC;stroke:#326CB0}.deep{fill:#FCECE8;stroke:#B44936}.gate{fill:#FFF4CF;stroke:#93741D}
+.dot{fill:#5B6BD5}.dbasic{fill:#318458}.dgate{fill:#93741D}
+.arrow{stroke:#8C959F;stroke-width:2;fill:none}.ah{fill:#8C959F}
+.code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;font-weight:600}.pgate{fill:#B60205}.pbasic{fill:#0E8A16}.ptext{fill:#FFFFFF}.main{stroke:#5B6BD5;stroke-width:6;stroke-linecap:round}.mt{fill:#5B6BD5}
+@media (prefers-color-scheme: dark){
+.pgate{fill:#DA3633}.pbasic{fill:#238636}.ptext{fill:#FFFFFF}.main{stroke:#8C9BFF}.mt{fill:#8C9BFF}
+.bg{fill:#0D1117}.frame{stroke:#30363D}text{fill:#E6EDF3}.m{fill:#9198A1}.n{fill:#0D1117}
+.card{fill:#161B22;stroke:#30363D}.lead{fill:#1B2045;stroke:#8C9BFF}.you{fill:#0D1117;stroke:#E6EDF3}
+.basic{fill:#0F2A1C;stroke:#3FB96F}.std{fill:#0E2340;stroke:#58A6FF}.deep{fill:#3A1712;stroke:#F07B65}.gate{fill:#332A0A;stroke:#D4A72C}
+.dot{fill:#8C9BFF}.dbasic{fill:#3FB96F}.dgate{fill:#D4A72C}
+.arrow{stroke:#6E7681}.ah{fill:#6E7681}}
+</style>
+<rect class="bg" width="960" height="590" rx="14"/><rect class="frame" x="0.5" y="0.5" width="959" height="589" rx="14"/>
+<text class="h" x="30" y="44">O caminho de um PR até a main</text><text class="s m" x="30" y="70">Na barbearia, o filtro da agenda segue sozinho. O login espera você.</text>
+<rect class="card" x="30" y="96" width="280" height="112" rx="12" stroke-width="1.5"/>
+<circle class="dot" cx="56" cy="126" r="14"/><text class="n" x="56" y="131" text-anchor="middle">1</text>
+<text class="b" x="80" y="132">A Builder abre o PR</text>
+<text class="s m" x="46" y="162">Diz a trilha da tarefa e traz</text>
+<text class="s m" x="46" y="181">o teste junto com o código.</text>
+<rect class="card" x="340" y="96" width="280" height="112" rx="12" stroke-width="1.5"/>
+<circle class="dot" cx="366" cy="126" r="14"/><text class="n" x="366" y="131" text-anchor="middle">2</text>
+<text class="b" x="390" y="132">O CI confere a política</text>
+<text class="s m" x="356" y="162">Compara os arquivos tocados</text>
+<text class="s m" x="356" y="181">com processo/aprovacoes.json.</text>
+<rect class="card" x="650" y="96" width="280" height="112" rx="12" stroke-width="1.5"/>
+<circle class="dot" cx="676" cy="126" r="14"/><text class="n" x="676" y="131" text-anchor="middle">3</text>
+<text class="b" x="700" y="132">As personas revisam</text>
+<text class="s m" x="666" y="162">Outra leitura, sem a conversa</text>
+<text class="s m" x="666" y="181">de quem construiu.</text>
+<path class="arrow" d="M312,152 H337"/><polygon class="ah" points="338,152 329,147 329,157"/>
+<path class="arrow" d="M622,152 H647"/><polygon class="ah" points="648,152 639,147 639,157"/>
+<path class="arrow" d="M790,210 V236 H247"/>
+<path class="arrow" d="M247,235 V263"/><polygon class="ah" points="247,264 242,255 252,255"/>
+<path class="arrow" d="M712,236 V263"/><polygon class="ah" points="712,264 707,255 717,255"/>
+<rect class="basic" x="30" y="266" width="435" height="118" rx="12" stroke-width="1.5"/>
+<circle class="dot" cx="56" cy="296" r="14"/><text class="n" x="56" y="301" text-anchor="middle">4</text>
+<text class="b" x="80" y="302">#10 filtro</text>
+<text class="s m" x="46" y="332">Nenhuma área da lista.</text>
+<text class="s m" x="46" y="351">A Lead integra sem esperar.</text>
+<rect class="gate" x="495" y="266" width="435" height="118" rx="12" stroke-width="1.5"/>
+<circle class="dot" cx="521" cy="296" r="14"/><text class="n" x="521" y="301" text-anchor="middle">4</text>
+<text class="b" x="545" y="302">#12 login</text>
+<text class="s m" x="511" y="332">Autenticação está na lista.</text>
+<text class="s m" x="511" y="351">Espera você escrever aprovo #12.</text>
+<rect class="pbasic" x="325" y="284" width="124" height="24" rx="12"/><text class="code ptext" x="387" y="300" text-anchor="middle">lead-integra</text>
+<rect class="pgate" x="702" y="346" width="212" height="24" rx="12" transform="translate(0,-62)"/><text class="code ptext" x="808" y="300" text-anchor="middle">precisa-da-sua-aprovacao</text>
+<path class="arrow" d="M247,386 V433"/><polygon class="ah" points="247,434 242,425 252,425"/>
+<path class="arrow" d="M712,386 V433"/><polygon class="ah" points="712,434 707,425 717,425"/>
+<rect class="lead" x="30" y="436" width="730" height="112" rx="12" stroke-width="1.5"/>
+<circle class="dot" cx="56" cy="466" r="14"/><text class="n" x="56" y="471" text-anchor="middle">5</text>
+<text class="b" x="80" y="472">O hook confere e o merge acontece</text>
+<text class="s m" x="46" y="502">O commit é o que foi verificado, as skills e as personas exigidas estão no registro</text>
+<text class="s m" x="46" y="521">e, no #12, existe a sua aprovação para esse commit. Faltou algo, o merge é recusado.</text>
+<path class="arrow" d="M762,492 H835"/><polygon class="ah" points="836,492 827,487 827,497"/>
+<path class="main" d="M850,436 V548"/><circle class="dot" cx="850" cy="492" r="10"/><text class="b mt" x="870" y="497">main</text>
+</svg>

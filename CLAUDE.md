@@ -4,7 +4,7 @@ Este arquivo é lido automaticamente por qualquer sessão do Claude Code aberta 
 
 ## Objetivo deste repositório
 
-Este repositório mantém o fluxo de desenvolvimento do AI Development para o Claude Code ([decisão 024](decisoes/024-so-claude-code.md)). O método usa só duas fontes de skills: o Agent Skills do Addy Osmani, que fornece as práticas de execução, e a `security-audit` da Cloudflare, na auditoria completa de segurança ([decisão 023](decisoes/023-addy-e-cloudflare-como-fontes.md)). A única skill de execução própria é a `project-showcase`, do README e da documentação do produto ([decisão 035](decisoes/035-project-showcase-no-metodo.md)). O núcleo define as trilhas, os responsáveis e os portões. Aqui mantemos apenas o método, os modelos, os scripts de apoio e o plugin que os distribui ([decisão 030](decisoes/030-metodo-como-plugin.md)).
+Este repositório mantém o fluxo de desenvolvimento do IvyAIDevelopment para o Claude Code ([decisão 024](decisoes/024-so-claude-code.md)). O método usa só duas fontes de skills: o Agent Skills do Addy Osmani, que fornece as práticas de execução, e a `security-audit` da Cloudflare, na auditoria completa de segurança ([decisão 023](decisoes/023-addy-e-cloudflare-como-fontes.md)). A única skill de execução própria é a `project-showcase`, do README e da documentação do produto ([decisão 035](decisoes/035-project-showcase-no-metodo.md)). O núcleo define as trilhas, os responsáveis e os portões. Aqui mantemos apenas o método, os modelos, os scripts de apoio e o plugin que os distribui ([decisão 030](decisoes/030-metodo-como-plugin.md)).
 
 ## Como esta sessão trabalha
 
@@ -29,7 +29,8 @@ decisoes/    por que uma regra do método mudou (NNN-slug.md)
 modelos/     o que se copia para um projeto: issue, PR, CI, CLAUDE.md do projeto, scripts de worktree, prompts, gabaritos
 planos/      os planos de implementação das mudanças do método (AAAA-MM-DD-slug.md)
 scripts/     verificar.mjs, novo-projeto.sh, atualizar-fontes.mjs
-imagens/     as figuras do README (SVG, tema claro e escuro)
+docs/        as tabelas de consulta (reference.md) e o mapa que liga o README ao código (showcase.json)
+imagens/     as figuras do README (SVG, tema claro e escuro) e a gravação; as origens ficam em imagens/src/
 fontes.json  o SHA fixado das duas fontes de skills (Agent Skills e security-audit), o mesmo do marketplace
 CHANGELOG.md e VERSION   versão do método (semver)
 ```

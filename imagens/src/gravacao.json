@@ -1,0 +1,28 @@
+{
+  "url": "terminal.html",
+  "size": "1280x560",
+  "waitFor": "#t",
+  "gif": {
+    "width": 1000,
+    "fps": 12,
+    "colors": 96
+  },
+  "steps": [
+    {
+      "wait": 8000
+    },
+    {
+      "waitFor": "#done"
+    },
+    {
+      "caption": "O filtro segue. O login espera você.",
+      "wait": 300
+    },
+    {
+      "poster": true
+    },
+    {
+      "wait": 1500
+    }
+  ]
+}
