@@ -613,6 +613,13 @@ for (const arquivo of arquivosTexto) {
   }
 }
 
+// 22.0.1: a sincronização de pastas do macOS duplica arquivo como "nome 2.ext"; três entraram na 22.0.0
+{
+  const versionados = spawnSync('git', ['ls-files', '-coz', '--exclude-standard'], { cwd: RAIZ, encoding: 'utf8' }).stdout.split('\0');
+  const repetidos = versionados.filter((f) => / \d+(?=\.[^/]*$|$)/.test(f) && existsSync(join(RAIZ, f)));
+  checar('nenhum arquivo repetido pela sincronização ("nome 2.ext")', repetidos.length === 0, repetidos.join(', '));
+}
+
 // Decisão 016: o processo mora em processo/; fora do histórico, nenhum caminho antigo
 const CAMINHO_ANTIGO = /\bdocs\/(DESENVOLVIMENTO|memoria-do-projeto|requisitos|telas|agentes|referencias|seguranca|contrato-api|arquitetura|specs?)\b|(?<!processo\/)\bscripts\/(nova|remover)-tarefa/;
 const comCaminhoAntigo = ARQUIVOS_VIVOS.flatMap((f) => readFileSync(f, 'utf8').split('\n').map((l, i) => (CAMINHO_ANTIGO.test(l) ? `${f.slice(RAIZ.length + 1)}:${i + 1}` : null)).filter(Boolean));
