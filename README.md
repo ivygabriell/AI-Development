@@ -29,7 +29,7 @@ O dono de uma barbearia pede um site de agendamento com login dos clientes. O pe
 5. **Builder constrói.** Cada issue ganha uma sessão nova, a **Builder**. Ela trabalha numa **worktree**, uma pasta separada do mesmo repositório, para não pisar nos arquivos de outra sessão. O teste vem primeiro e precisa falhar antes do código, porque um teste que já passava não mostra que o código novo funciona.
 6. **Revisão.** Quem revisa são as **personas**, especialistas em código, testes ou segurança que começam sem ter visto a conversa de quem construiu.
 7. **Integra.** A Lead junta os pareceres e leva a mudança para a `main`, a versão oficial do projeto.
-8. **Publica.** O site vai ao ar quando você autoriza. Antes da primeira publicação, a Lead propõe uma auditoria completa de segurança, feita com a `security-audit` da Cloudflare.
+8. **Publica.** O site vai ao ar quando você autoriza. Antes da primeira publicação, a Lead propõe uma auditoria completa de segurança, feita com a `security-audit` da Cloudflare, e mostra a estimativa de custo. Um achado de gravidade `critical` ou `high` segura a publicação.
 
 Se a tarefa revela algo que o plano não cobre, a Builder para e pergunta à Lead. [Fases e portões](nucleo/01-fluxo-de-ponta-a-ponta.md)
 

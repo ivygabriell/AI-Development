@@ -225,7 +225,7 @@ const HARNESS_PARTES = ['## Abordagem', '## Formato da resposta', '## Regras', '
 const HARNESSES = ['lead', 'architect', 'designer', 'product', 'builder'];
 const HARNESS_PROPRIO = {
   architect: ['contrato da API', 'portão', 'mapa de riscos', '`security-and-hardening`', 'STRIDE', 'processo/seguranca.md', 'guia que a Lead aplica'],
-  builder: ['contrato da API', 'design system', 'processo/telas/', 'accessibility-auditor', 'web-performance-auditor', 'merge_ready', 'recuperação', 'branch da tarefa', 'não abre outras sessões', 'needs_validation', 'mobile-first', '## Mapa de cenários'],
+  builder: ['contrato da API', 'design system', 'processo/telas/', 'accessibility-auditor', 'web-performance-auditor', 'merge_ready', 'recuperação', 'branch da tarefa', 'não abre outras sessões', 'fatos para quem mantém', 'mobile-first', '## Mapa de cenários'],
   designer: ['processo/telas/', 'tokens.json', 'design system', 'não tem Builders', 'nunca escreve código do produto', 'do token à tela', 'processo/telas/design-system.md', 'Penpot', 'export_shape', 'W3C DTCG'],
   product: ['critérios de aceite', 'entrevista', 'guia que a Lead aplica'],
   lead: ['gate-create', 'gate-resolve', 'code-reviewer', 'test-engineer', 'Básico', 'Padrão', 'Profundo'],
@@ -590,7 +590,20 @@ for (const termo of ['Impacto e motivo:', '## Aceite e evidências', '## Valida�
   }
 }
 
-checar('Builder: recebe os needs_validation de infraestrutura da auditoria', ler('modelos/agentes/builder.md').includes('needs_validation'));
+checar('Builder: recebe os fatos de infraestrutura que a auditoria deixar', ler('modelos/agentes/builder.md').includes('fatos para quem mantém'));
+// 23.0.0 (decisão 036): a auditoria completa é a revisão por unidades; achado alto sem conferência também segura a publicação
+{
+  const n03 = ler('nucleo/03-skills-e-testes.md');
+  const f7 = (ler('nucleo/01-fluxo-de-ponta-a-ponta.md').split('## Fase 7')[1] || '').split('## Fase 8')[0];
+  const ld = ler('modelos/agentes/lead.md');
+  checar('036: decisão registrada', existsSync(join(RAIZ, 'decisoes/036-auditoria-por-unidades.md')));
+  for (const t of ['`advise.cjs`', '`FINAL-REPORT.md`', '`confirmed`', '`primitive`', '`unclear`', '`refuted`', '`not-security`', 'sem conferência', 'incompleta', 'OSV', '`baseline.json`', 'seis fases'])
+    checar(`036: o núcleo 03 trata ${t} na auditoria`, n03.includes(t));
+  checar('036: a Fase 7 segura a publicação com achado alto confirmado ou sem conferência', f7.includes('sem conferência') && f7.includes('incompleta'));
+  checar('036: a Lead leva a estimativa do advise.cjs e tria pelos vereditos novos', ['`advise.cjs`', 'sem conferência', '`primitive`', 'incompleta'].every((t) => ld.includes(t)));
+  checar('036: a sessão Auditoria pergunta antes de consultar o OSV e de seguir links', /--name auditoria [^\n]*OSV[^\n]*links simbólicos/.test(ld));
+  checar('036: needs_validation só aparece ligado às seis fases', [n03, f7, ld, ler('modelos/agentes/builder.md')].every((t) => t.split('\n').filter((l) => l.includes('needs_validation')).every((l) => l.includes('seis fases'))));
+}
 checar('Designer: usa o roteiro de estudo de referência', ler('modelos/agentes/designer.md').includes('04-referencias-e-engenharia-reversa.md'));
 
 // 4) Consistência geral
@@ -645,7 +658,7 @@ checar('023: comandos do Addy com o prefixo /agent-skills: no Claude Code', coma
 checar('023: README instala a Cloudflare e o Agent Skills pelos repositórios oficiais', readme.includes('https://github.com/cloudflare/security-audit-skill') && readme.includes('https://github.com/addyosmani/agent-skills'));
 const fase7 = (fluxo023.split('## Fase 7')[1] || '').split('## Fase 8')[0];
 checar('023: a Fase 7 usa a security-audit da Cloudflare com o portão da pessoa', fase7.includes('`security-audit`') && fase7.includes('Cloudflare') && fase7.includes('aprova'));
-checar('023: o núcleo 03 separa o Addy (mapa e PR) da Cloudflare (auditoria completa)', ['security-and-hardening', 'security-auditor', '`security-audit`', 'cloudflare/security-audit-skill', 'needs_validation'].every((t) => testes023.includes(t)));
+checar('023: o núcleo 03 separa o Addy (mapa e PR) da Cloudflare (auditoria completa)', ['security-and-hardening', 'security-auditor', '`security-audit`', 'cloudflare/security-audit-skill'].every((t) => testes023.includes(t)));
 checar('023: o núcleo 03 aponta para a Cloudflare na auditoria completa', ler('nucleo/03-skills-e-testes.md').includes('cloudflare/security-audit-skill'));
 const SKILLS_ADDY = ['interview-me', 'idea-refine', 'spec-driven-development', 'constraint-driven-development', 'planning-and-task-breakdown', 'incremental-implementation', 'test-driven-development', 'context-engineering', 'source-driven-development', 'doubt-driven-development', 'frontend-ui-engineering', 'api-and-interface-design', 'browser-testing-with-devtools', 'debugging-and-error-recovery', 'code-review-and-quality', 'code-simplification', 'security-and-hardening', 'performance-optimization', 'accessibility-engineering', 'git-workflow-and-versioning', 'ci-cd-and-automation', 'deprecation-and-migration', 'documentation-and-adrs', 'observability-and-instrumentation', 'shipping-and-launch'];
 const textoVivo = vivos.map(([, t]) => t).join('\n');
@@ -840,6 +853,8 @@ checar('atualizar-fontes: o verificador aceita workflow_dispatch', ler('.github/
       [`repos/addyosmani/agent-skills/compare/${velho}...${NOVO_ADDY}`]: { html_url: 'https://github.com/addyosmani/agent-skills/compare/x', total_commits: 2, commits: [{ sha: NOVO_ADDY, commit: { message: 'feat: nova skill\n\ncorpo' } }], files: [{ filename: 'skills/code-review-and-quality/SKILL.md', status: 'modified' }, { filename: 'skills/interview-me/SKILL.md', status: 'removed' }] },
       [`repos/addyosmani/agent-skills/git/trees/${NOVO_ADDY}?recursive=1`]: { tree: [] },
     };
+    // A comparação com os diffs passa de 1 MB numa fonte que mudou muito (PR #52 saiu com "Commits: 0")
+    respostas[`repos/addyosmani/agent-skills/compare/${velho}...${NOVO_ADDY}`].files[0].patch = 'x'.repeat(3 * 1024 * 1024);
     const fakeGh = join(base, 'gh-falso.mjs');
     writeFileSync(fakeGh, `#!/usr/bin/env node\nconst r = ${JSON.stringify(respostas)};\nconst a = process.argv.slice(2);\nconst alvo = a.find((x) => x.startsWith('repos/'));\nif (!(alvo in r)) { process.stderr.write('sem resposta para ' + alvo); process.exit(1); }\nprocess.stdout.write(JSON.stringify(r[alvo]));\n`);
     chmodSync(fakeGh, 0o755);
@@ -863,7 +878,7 @@ checar('atualizar-fontes: o verificador aceita workflow_dispatch', ler('.github/
     checar('atualizar-fontes --aplicar sobe a versão do plugin junto com o VERSION', plugCopia.version === readFileSync(join(copia, 'VERSION'), 'utf8').trim(), plugCopia.version);
     checar('atualizar-fontes --aplicar sobe a versão de correção e registra no CHANGELOG', v === versao.replace(/\.(\d+)$/, (m, n) => `.${Number(n) + 1}`) && readFileSync(join(copia, 'CHANGELOG.md'), 'utf8').includes(`## ${v}`), v);
     const corpoTxt = existsSync(corpo) ? readFileSync(corpo, 'utf8') : '';
-    checar('atualizar-fontes: o corpo do PR traz o que mudou e os links que deixaram de existir', ['compare/x', 'feat: nova skill', 'skills/code-review-and-quality/SKILL.md', 'interview-me', 'não existem mais'].every((t) => corpoTxt.includes(t)), corpoTxt.slice(0, 300));
+    checar('atualizar-fontes: o corpo do PR traz o que mudou e os links que deixaram de existir', ['compare/x', 'Commits: 2', 'feat: nova skill', 'skills/code-review-and-quality/SKILL.md', 'interview-me', 'não existem mais'].every((t) => corpoTxt.includes(t)), corpoTxt.slice(0, 300));
     r = rodarF('--verificar');
     checar('atualizar-fontes sem novidade diz que está em dia', r.status === 0 && /em dia/.test(r.stdout), r.stdout + r.stderr);
   } finally {

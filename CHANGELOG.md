@@ -2,6 +2,16 @@
 
 Segue [versionamento semântico](https://semver.org/lang/pt-BR/): **maior** quando a estrutura ou uma regra do núcleo muda de forma incompatível, **menor** quando entra conteúdo novo (cenário, lição, modelo), **correção** para ajustes de texto. Cada versão grande ou média ganha uma tag Git (`v2.0.0`).
 
+## 23.0.0 (2026-12-17)
+
+A `security-audit` da Cloudflare sobe de `c1c8a8c` para `15939b9`, e a triagem da auditoria acompanha os vereditos novos ([decisão 036](decisoes/036-auditoria-por-unidades.md)).
+
+- **Auditoria completa:** passa a ser a revisão por unidades, que só lê o código. As seis fases ficam para casos com aprovação própria.
+- **Bloqueio da publicação:** achado `critical` ou `high` bloqueia quando está confirmado, incerto ou sem conferência. Auditoria incompleta não libera.
+- **Portão de custo:** a Lead leva à pessoa a estimativa do `advise.cjs`. A consulta de dependências, que envia dados para fora, tem autorização à parte.
+- **Rotina das fontes:** o PR semanal volta a listar os commits e os arquivos quando a comparação é grande. O #52 tinha saído com "Commits: 0".
+- **Versão maior:** muda a regra que libera a publicação.
+
 ## 22.1.0 (2026-12-17)
 
 O README passa a explicar o método do pedido à publicação, com um exemplo só, e o projeto passa a se chamar IvyAIDevelopment em todos os arquivos ativos.

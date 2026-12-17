@@ -23,10 +23,10 @@
         "imagens/fluxo.svg"
       ],
       "seen": {
-        "nucleo/01-fluxo-de-ponta-a-ponta.md": "a805694ac226",
-        "nucleo/03-skills-e-testes.md": "a0fe931af598"
+        "nucleo/01-fluxo-de-ponta-a-ponta.md": "f74547d05cb2",
+        "nucleo/03-skills-e-testes.md": "7abd76faf2df"
       },
-      "text": "d73a8b47ed2b"
+      "text": "41c941a5b5ab"
     },
     {
       "doc": "README.md#o-caminho-de-um-pr",
@@ -62,9 +62,10 @@
         "imagens/trilhas.svg"
       ],
       "seen": {
-        "nucleo/01-fluxo-de-ponta-a-ponta.md": "a805694ac226"
+        "nucleo/01-fluxo-de-ponta-a-ponta.md": "f74547d05cb2"
       },
-      "text": "cb368c6af73b"
+      "text": "cb368c6af73b",
+      "note": "a mudança no núcleo 01 é a regra da auditoria na Fase 7, que esta seção não descreve"
     },
     {
       "doc": "README.md#quem-faz-o-quê",
@@ -77,13 +78,14 @@
       ],
       "seen": {
         "modelos/agentes/architect.md": "cda1546877a0",
-        "modelos/agentes/builder.md": "574ebbc21e46",
+        "modelos/agentes/builder.md": "417b245084a0",
         "modelos/agentes/designer.md": "df3811ec8909",
-        "modelos/agentes/lead.md": "9b7068174cb0",
+        "modelos/agentes/lead.md": "00bed1b72a4b",
         "modelos/agentes/product.md": "90d7ae4f2bbc",
         "nucleo/02-sessoes-e-papeis.md": "a402ea2bee7f"
       },
-      "text": "08ac266cf211"
+      "text": "08ac266cf211",
+      "note": "nos harnesses mudou só a triagem da auditoria; os papéis e as sessões continuam os mesmos"
     },
     {
       "doc": "README.md#como-saber-que-as-skills-foram-usadas",
@@ -120,9 +122,10 @@
       ],
       "seen": {
         "modelos/aprovacoes.json": "a617cc23e2ee",
-        "nucleo/01-fluxo-de-ponta-a-ponta.md": "a805694ac226"
+        "nucleo/01-fluxo-de-ponta-a-ponta.md": "f74547d05cb2"
       },
-      "text": "ce42939fc7bf"
+      "text": "ce42939fc7bf",
+      "note": "a mudança no núcleo 01 é a regra da auditoria na Fase 7, que esta seção não descreve"
     },
     {
       "doc": "README.md#como-usar",
@@ -151,15 +154,15 @@
         "skills/{atualizar-projeto,consultar,novo-projeto}/SKILL.md"
       ],
       "seen": {
-        ".claude-plugin/marketplace.json": "c86818a9be8e",
-        "fontes.json": "8093d1265256",
-        "scripts/atualizar-fontes.mjs": "9c908d04de81",
+        ".claude-plugin/marketplace.json": "f6fa95d6b672",
+        "fontes.json": "558906a312ca",
+        "scripts/atualizar-fontes.mjs": "37563d07743e",
         "scripts/novo-projeto.sh": "c60d0a533e76",
         "skills/atualizar-projeto/SKILL.md": "1460654102df",
         "skills/consultar/SKILL.md": "6e2fe1a43556",
         "skills/novo-projeto/SKILL.md": "1f6d209cd2d9"
       },
-      "text": "ed1a8662a1ca"
+      "text": "cf1eb12fd9fe"
     },
     {
       "doc": "README.md#como-este-repositório-cresce",
@@ -180,14 +183,15 @@
         "fontes.json"
       ],
       "seen": {
-        "fontes.json": "8093d1265256",
+        "fontes.json": "558906a312ca",
         "modelos/referencias/architect.md": "2d1750b52b99",
         "modelos/referencias/builder.md": "24a077ff995f",
         "modelos/referencias/designer.md": "3c9def4560f4",
-        "modelos/referencias/lead.md": "8de107adc3ed",
+        "modelos/referencias/lead.md": "23d3db399005",
         "modelos/referencias/product.md": "ba3b687df5d4"
       },
-      "text": "fdcd22312e3a"
+      "text": "fdcd22312e3a",
+      "note": "a security-audit continua na mesma fase e com o mesmo dono; só o SHA e a triagem mudaram"
     },
     {
       "doc": "docs/reference.md#o-que-o-gerador-cria",
